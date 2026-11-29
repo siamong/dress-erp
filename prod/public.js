@@ -21,6 +21,10 @@
     'a[href^="#/login/"],a[href^="#/creator"],a[href="#/partners"],a[href^="#/admin"],a[href^="#/staff"]{display:none!important}'+
     '.d7load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#fbf9f6;z-index:9999;letter-spacing:.3em;color:#8C8478;font:15px "Cormorant Garamond",serif}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  if(CFG.test){ var tb = function(){ if(document.getElementById('d7test')) return; var b = document.createElement('div'); b.id = 'd7test';
+      b.setAttribute('style', 'position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9998;background:#2a2622;color:#fff;font:12.5px/1.4 system-ui,sans-serif;padding:7px 14px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:calc(100% - 32px);text-align:center');
+      b.textContent = '테스트 운영 중 · 사업자 정보는 가상이며 예약 · 문의는 실제로 처리되지 않을 수 있어요'; document.body.appendChild(b); };
+    if(document.body) tb(); else document.addEventListener('DOMContentLoaded', tb); }
 
   function rpc(fn, args){ return sb.rpc(fn, args || {}).then(function(r){ if(r.error) throw r.error; if(r.data && !Array.isArray(r.data) && r.data.error) throw new Error(r.data.error); return r.data; }); }
   function msgOf(e){ var m = String((e && (e.message || e.msg)) || e || '');

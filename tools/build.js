@@ -22,7 +22,7 @@ function build(kind){
   // 2) 저장소 정의(script #2) 바로 뒤에 운영 레이어 삽입
   const k = h.indexOf("var DB_KEY = "); must(k > 0, 'DB_KEY not found');
   const e = h.indexOf('</script>', k); must(e > k, 'script end not found');
-  const conf = 'window.D7CFG=' + JSON.stringify({url: cfg.url, anon: cfg.anon, adminPath: '/admin/', sitePath: '/'}) + ';';
+  const conf = 'window.D7CFG=' + JSON.stringify({url: cfg.url, anon: cfg.anon, adminPath: '/admin/', sitePath: '/', test: !!cfg.test}) + ';';
   const layer = script(conf) + script(SUPA) + (kind === 'admin' ? script(SYNC) + script(ADMIN) : script(PUBLIC));
   h = h.slice(0, e + 9) + layer + h.slice(e + 9);
 
