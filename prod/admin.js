@@ -6,7 +6,8 @@
 (function(){
   'use strict';
   var CFG = window.D7CFG, SY = window.D7SYNC;
-  var sb = window.supabase.createClient(CFG.url, CFG.anon, {auth:{storage:window.sessionStorage, persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, flowType:'pkce'}});
+  var LINK = String(location.hash || '');   /* 초대 · 비밀번호 재설정 메일 링크(Supabase 가 곧 지움) */
+  var sb = window.supabase.createClient(CFG.url, CFG.anon, {auth:{storage:window.sessionStorage, persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, flowType:'implicit'}});
   window.D7SB = sb;
 
   var ST = {rev:0, base:null, me:null, queue:[], busy:false, myRevs:{}, poll:null, idle:0, ready:false, cbs:[], err:0, pending:0};
@@ -46,7 +47,7 @@
     if(/Invalid TOTP|invalid.*code|expired/i.test(m)) return '인증 코드가 맞지 않거나 만료됐어요.';
     if(/not_staff/.test(m)) return '직원으로 등록되지 않은 계정이에요. 대표에게 문의해 주세요.';
     if(/mfa_required/.test(m)) return '2단계 인증이 필요해요.';
-    if(/weak|Password should/i.test(m)) return '비밀번호가 너무 약해요. 12자 이상, 영문·숫자·기호를 섞어 주세요.';
+    if(/weak|Password should/i.test(m)) return '비밀번호가 너무 약해요. 12자 이상, 영문 대문자·소문자·숫자·기호를 모두 넣어 주세요.';
     if(/Failed to fetch|NetworkError/i.test(m)) return '서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.';
     return '문제가 생겼어요: '+m; }
 
@@ -62,10 +63,10 @@
   }
 
   function showNewPassword(after){
-    screen('<form id="d7np"><p class="t">새 비밀번호를 정해 주세요. 12자 이상, 영문·숫자·기호를 섞어 주세요.</p><label>새 비밀번호</label><input id="d7n1" type="password" autocomplete="new-password" required minlength="12">'+
+    screen('<form id="d7np"><p class="t">새 비밀번호를 정해 주세요. 12자 이상, 영문 대문자·소문자·숫자·기호를 모두 넣어 주세요.</p><label>새 비밀번호</label><input id="d7n1" type="password" autocomplete="new-password" required minlength="12">'+
       '<label>새 비밀번호 확인</label><input id="d7n2" type="password" autocomplete="new-password" required minlength="12"><button type="submit">저장</button></form>');
     document.getElementById('d7np').onsubmit = function(ev){ ev.preventDefault(); var a = document.getElementById('d7n1').value, b = document.getElementById('d7n2').value;
-      if(a !== b){ err('두 비밀번호가 달라요.'); return; } if(!(a.length >= 12 && /[A-Za-z]/.test(a) && /\d/.test(a) && /[^A-Za-z0-9]/.test(a))){ err('12자 이상, 영문·숫자·기호를 섞어 주세요.'); return; }
+      if(a !== b){ err('두 비밀번호가 달라요.'); return; } if(!(a.length >= 12 && /[a-z]/.test(a) && /[A-Z]/.test(a) && /\d/.test(a) && /[^A-Za-z0-9]/.test(a))){ err('12자 이상, 영문 대문자·소문자·숫자·기호를 모두 넣어 주세요.'); return; }
       busy(true); sb.auth.updateUser({password:a}).then(function(r){ if(r.error) throw r.error; (after || afterPassword)(); }).catch(function(e){ busy(false); err(msgOf(e)); }); };
   }
 
@@ -281,7 +282,9 @@
   function boot(){
     var wasIdle = /[?&]idle=1/.test(location.search);
     if(wasIdle){ try{ history.replaceState(null, '', location.pathname); }catch(e){} }
-    sb.auth.getSession().then(function(r){ if(recovering) return; if(r.data && r.data.session) afterPassword().catch(function(e){ showLogin(); err(msgOf(e)); }); else { showLogin(); if(wasIdle) err('30분 동안 사용하지 않아 로그아웃했어요.'); } });
+    var fromLink = /type=(invite|recovery)/.test(LINK);
+    if(fromLink){ try{ history.replaceState(null, '', location.pathname); }catch(e){} }
+    sb.auth.getSession().then(function(r){ if(recovering) return; if(r.data && r.data.session && fromLink){ recovering = true; return showNewPassword(); } if(r.data && r.data.session) afterPassword().catch(function(e){ showLogin(); err(msgOf(e)); }); else { showLogin(); if(wasIdle) err('30분 동안 사용하지 않아 로그아웃했어요.'); } });
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
 })();
