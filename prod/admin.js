@@ -243,7 +243,7 @@
 
   /* ── 위쪽 바로가기 바: 로그인한 직원에게만 ──
      예약 일간 · 대표 · 고객 · 자원 = ERP 화면 이동, 홈페이지 · 웹 예약 = 공개 홈페이지 새 창
-     1차에서 숨긴 화면(발주 접수 · 상품 발송)과 데모용 계정 전환(파트너사 · 신부님 · 플래너 · 로그인 · 분할)은 버튼을 뺌 */
+     발주 접수 · 상품 발송 = ERP 화면 이동, 데모용 계정 전환(파트너사 · 신부님 · 플래너 · 로그인 · 분할)은 버튼을 뺌 */
   var BAR = {day:'#/room/day', owner:'#/home/dash', order:'#/crm/order', cust:'#/crm/search', offer:'#/est/offer', dress:'#/dress/costume'};
   function topbar(u){
     var bar = document.getElementById('adbar'); if(!bar) return;
@@ -264,9 +264,9 @@
     ptn:'*', crt:'*',
     chat:['planner','partner','cust','shared','dev'],
     room:['board'],
-    crm:['order','reward'],
+    crm:['reward'],
     dress:['planner'],
-    est:['offer','sdm'],
+    est:['sdm'],
     stl:['partner','items','out','reward'],
     sta:['agency'],
     cms:['partners'],
