@@ -14,10 +14,10 @@ function script(js){ must(!/<\/script/i.test(js), 'inline script contains </scri
 
 function build(kind, env){
   let h = SRC;
-  // 1) 데모 상단바 제거
+  // 1) 상단 바로가기 바: 홈페이지에서는 통째로 제거(직원 ERP에서는 로그인 뒤에만 보임)
   const a0 = h.indexOf('<div id="adbar">'); must(a0 > 0, 'adbar not found');
   const a1 = h.indexOf('</div></div>', a0); must(a1 > a0, 'adbar end not found');
-  h = h.slice(0, a0) + h.slice(a1 + '</div></div>'.length);
+  if(kind !== 'admin') h = h.slice(0, a0) + h.slice(a1 + '</div></div>'.length);
 
   // 2) 저장소 정의(script #2) 바로 뒤에 운영 레이어 삽입
   const k = h.indexOf("var DB_KEY = "); must(k > 0, 'DB_KEY not found');

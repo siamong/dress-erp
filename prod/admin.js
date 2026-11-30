@@ -31,7 +31,7 @@
     '#d7a code{display:block;word-break:break-all;background:#f6f3ee;border-radius:6px;padding:8px;font-size:12px;text-align:center}#d7a p.t{font-size:13px;color:#6b645b;margin:6px 0}'+
     '#d7acct{position:fixed;right:10px;bottom:10px;z-index:9000;display:flex;gap:6px}#d7acct button{border:1px solid #d9d1c5;background:#fff;border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer;color:#2a2622}'+
     '#d7sync{position:fixed;left:10px;bottom:10px;z-index:9000;font-size:12px;background:#fff;border:1px solid #d9d1c5;border-radius:20px;padding:5px 12px;display:none}#d7sync.on{display:block}#d7sync.bad{border-color:#b3261e;color:#b3261e}'+
-    '#adbar{display:none!important}:root{--adh:0px!important}#site-root{display:none!important}';
+    'body:not(.d7in) #adbar{display:none!important}body:not(.d7in){--adh:0px!important}#site-root{display:none!important}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   if(CFG.test || CFG.env === 'dev'){ document.addEventListener('DOMContentLoaded', function(){ var b = document.createElement('div'); b.setAttribute('style', 'position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:10001;background:#b3261e;color:#fff;font:12px system-ui,sans-serif;padding:5px 12px;border-radius:14px'); b.textContent = CFG.env === 'dev' ? 'DEV · 개발용' : '테스트 운영'; document.body.appendChild(b); }); }
 
@@ -109,7 +109,7 @@
       var u = (DB.users || []).filter(function(u){ return u.id === ST.me.erp_user_id; })[0];
       if(!u) throw new Error('ERP 직원 목록에 이 계정('+ST.me.erp_user_id+')이 없어요.');
       S.user = {id:u.id};
-      hideScreen(); account(); startPoll(); armIdle();
+      hideScreen(); account(); startPoll(); armIdle(); topbar(u);
       ST.ready = true; Store.ready = true;
       var cbs = ST.cbs; ST.cbs = []; cbs.forEach(function(cb){ try{ cb(); }catch(e){ console.error(e); } });
       if(!/^#\/erp\//.test(location.hash)) ROUTE.h = '#/home/dash';
@@ -236,10 +236,28 @@
     ['as', 'custAs', 'webGo', 'custLogin', 'staffLogin', 'sitePortalLogin', 'siteCustLogin', 'crViewAs'].forEach(function(n){ if(typeof window[n] === 'function') window[n] = function(){ return false; }; });
     /* 주소: ERP 화면만 */
     var _go = window.addrGo; window.addrGo = function(hh){ if(hh && hh.indexOf('#/erp/') === 0) return _go(hh); return false; };
-    window.mode = (function(m0){ return function(){ return m0('erp'); }; })(window.mode);
-    try{ document.body.className = 'm-erp'; }catch(e){}
+    window.mode = (function(m0){ return function(){ var on = document.body.classList.contains('d7in'); var r = m0('erp'); if(on) document.body.classList.add('d7in'); return r; }; })(window.mode);
+    try{ document.body.classList.remove('m-site', 'm-split'); document.body.classList.add('m-erp'); }catch(e){}
     hideMenus();
   };
+
+  /* ── 위쪽 바로가기 바: 로그인한 직원에게만 ──
+     예약 일간 · 대표 · 고객 · 자원 = ERP 화면 이동, 홈페이지 · 웹 예약 = 공개 홈페이지 새 창
+     1차에서 숨긴 화면(발주 접수 · 상품 발송)과 데모용 계정 전환(파트너사 · 신부님 · 플래너 · 로그인 · 분할)은 버튼을 뺌 */
+  var BAR = {day:'#/room/day', owner:'#/home/dash', order:'#/crm/order', cust:'#/crm/search', offer:'#/est/offer', dress:'#/dress/costume'};
+  function topbar(u){
+    var bar = document.getElementById('adbar'); if(!bar) return;
+    var who = document.getElementById('who'); if(who) who.textContent = (u.name || u.id) + ' 님';
+    Array.prototype.slice.call(bar.querySelectorAll('.seg button')).forEach(function(b){
+      var k = b.getAttribute('data-m'), to = BAR[k];
+      if(to){ var m = /^#\/([^/]+)\/([^/?]+)/.exec(to); if(hidden(m[1], m[2])){ b.remove(); return; }
+        b.removeAttribute('onclick'); b.onclick = function(){ try{ closeDw(); }catch(e){} ROUTE.h = to; seg(k); }; return; }
+      if(k === 'site' || k === 'reserve'){ b.removeAttribute('onclick'); b.onclick = function(){ window.open(CFG.sitePath + (k === 'reserve' ? '#/reserve' : '#/'), '_blank', 'noopener'); }; return; }
+      b.remove();
+    });
+    document.body.classList.add('d7in'); try{ adbarFit(); }catch(e){}
+    window.addEventListener('resize', function(){ try{ adbarFit(); }catch(e){} });
+  }
 
   /* ── 1차 출시에서 쓰지 않는 메뉴: 메뉴에서 빼고, 주소로도 못 들어가게 ── */
   var HIDE = {
@@ -276,7 +294,7 @@
 
   /* ── 시작 ── */
   Store.init = function(cb){ if(ST.ready){ cb && cb(); } else if(cb) ST.cbs.push(cb); };
-  window.D7ADMIN = {ST:ST, flush:flush, poll:pollOnce};
+  window.D7ADMIN = {ST:ST, flush:flush, poll:pollOnce, topbar:topbar};
 
   var recovering = false;
   sb.auth.onAuthStateChange(function(ev){ if(ev === 'PASSWORD_RECOVERY'){ recovering = true; showNewPassword(); } });
