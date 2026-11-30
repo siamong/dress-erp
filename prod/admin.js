@@ -33,7 +33,7 @@
     '#d7sync{position:fixed;left:10px;bottom:10px;z-index:9000;font-size:12px;background:#fff;border:1px solid #d9d1c5;border-radius:20px;padding:5px 12px;display:none}#d7sync.on{display:block}#d7sync.bad{border-color:#b3261e;color:#b3261e}'+
     '#adbar{display:none!important}:root{--adh:0px!important}#site-root{display:none!important}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  if(CFG.test){ document.addEventListener('DOMContentLoaded', function(){ var b = document.createElement('div'); b.setAttribute('style', 'position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:10001;background:#b3261e;color:#fff;font:12px system-ui,sans-serif;padding:5px 12px;border-radius:14px'); b.textContent = '테스트 운영'; document.body.appendChild(b); }); }
+  if(CFG.test || CFG.env === 'dev'){ document.addEventListener('DOMContentLoaded', function(){ var b = document.createElement('div'); b.setAttribute('style', 'position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:10001;background:#b3261e;color:#fff;font:12px system-ui,sans-serif;padding:5px 12px;border-radius:14px'); b.textContent = CFG.env === 'dev' ? 'DEV · 개발용' : '테스트 운영'; document.body.appendChild(b); }); }
 
   function el(html){ var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }
   function h(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }

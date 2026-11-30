@@ -1,6 +1,2 @@
-{
- "url": "https://wlqwcuvlbolmdgdgopqn.supabase.co",
- "anon": "sb_publishable_iq3SW5FXUIaky4RE7KkP3g_bS9UL8ir",
- "domain": "dress.greenroot.im",
- "test": true
-}
+{"url":"https://wlqwcuvlbolmdgdgopqn.supabase.co","anon":"sb_publishable_iq3SW5FXUIaky4RE7KkP3g_bS9UL8ir","test":true,
+ "sites":{"public":"dress.greenroot.im","admin":"dress-admin.greenroot.im","dev":"dress-dev.greenroot.im"}}
