@@ -11,6 +11,8 @@
   window.D7SB = sb;
 
   var ORIG = {};
+  var WANT = (/[?&]as=(ag|p1|cu|cr)\b/.exec(location.search) || [])[1] || '';
+  if(WANT){ try{ history.replaceState(null, '', location.pathname + location.hash); }catch(e){} }
   var ST = {rev:0, base:null, me:null, queue:[], busy:false, myRevs:{}, poll:null, idle:0, ready:false, cbs:[], err:0, pending:0};
   var IDLE_MS = 30 * 60 * 1000, POLL_MS = 4000;
 
@@ -39,7 +41,7 @@
   function el(html){ var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }
   function h(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var box = null;
-  function screen(inner){ if(!box){ box = el('<div id="d7a"></div>'); document.body.appendChild(box); } box.style.display = 'flex'; box.innerHTML = '<div class="bx"><h1>BELLE EPOQUE</h1><p class="sub">'+(CFG.test ? '직원 · 파트너사 · 플래너 · 신부님 · 크리에이터 로그인' : '직원 전용 ERP')+'</p>'+inner+'<div class="er" id="d7er"></div></div>'; var f = box.querySelector('input'); if(f) f.focus(); }
+  function screen(inner){ if(!box){ box = el('<div id="d7a"></div>'); document.body.appendChild(box); } box.style.display = 'flex'; box.innerHTML = '<div class="bx"><h1>BELLE EPOQUE</h1><p class="sub">'+(CFG.test ? ({ag:'파트너사 화면 로그인', p1:'플래너 화면 로그인', cu:'신부님 화면 로그인', cr:'크리에이터 화면 로그인'}[WANT] || '직원 · 파트너사 · 플래너 · 신부님 · 크리에이터 로그인') : '직원 전용 ERP')+'</p>'+inner+'<div class="er" id="d7er"></div></div>'; var f = box.querySelector('input'); if(f) f.focus(); }
   function hideScreen(){ if(box) box.style.display = 'none'; }
   function err(m){ var e = document.getElementById('d7er'); if(e) e.textContent = m || ''; }
   function busy(on){ if(!box) return; Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){ b.disabled = !!on; }); }
@@ -126,6 +128,8 @@
       var cbs = ST.cbs; ST.cbs = []; cbs.forEach(function(cb){ try{ cb(); }catch(e){ console.error(e); } });
       if(role === 'creator'){ var _sr = window.sRender; window.sRender = function(){ if(!CRME){ window.logout(); return; } return _sr.apply(this, arguments); }; CRME = cr.id; CRT = cr.st === '활동' ? 'home' : 'me'; ORIG.mode('site'); ST.cr = true; document.body.classList.add('d7cr'); SITE.h = '#/creator'; sRender(false); return; }
       if(portal){ ROUTE.h = portal; try{ mode('erp'); }catch(e){} render(); return; }
+      /* 테스트 운영: 홈페이지 하단 '파트너 · 플래너 · 신부님 · 크리에이터 로그인'으로 들어온 대표 · 직원은 그 화면을 바로 미리보기 */
+      if(CFG.test && WANT && PV[WANT]){ var w = WANT; WANT = ''; if(!/^#\/erp\//.test(location.hash)) ROUTE.h = '#/home/dash'; try{ mode('erp'); }catch(e){} render(); preview(w); return; }
       if(!/^#\/erp\//.test(location.hash)) ROUTE.h = '#/home/dash';
       try{ mode('erp'); }catch(e){} render();
     }).catch(function(e){ var m = msgOf(e); if(/not_staff|mfa_required|not_authenticated/.test(String(e && e.message))){ sb.auth.signOut(); } screen('<p class="t">'+h(m)+'</p><button id="d7rt">다시 로그인</button>'); document.getElementById('d7rt').onclick = function(){ sb.auth.signOut().then(showLogin); }; });

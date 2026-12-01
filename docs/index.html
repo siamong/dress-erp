@@ -3703,7 +3703,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     function footLinks(){
       var bt = document.querySelector('#site-root footer .be-ft-bt'); if(!bt || bt.querySelector('.d7lg')) return;
       var s = document.createElement('span'); s.className = 'be-ft-lg d7lg';
-      (CFG.test ? [['신부님', CFG.adminPath, true], ['파트너', CFG.adminPath, true], ['플래너', CFG.adminPath, true], ['크리에이터', CFG.adminPath, true], ['관리자', CFG.adminPath, true]] : [['관리자', CFG.adminPath, true], ['파트너', '#/soon/partner'], ['크리에이터', '#/soon/creator']]).forEach(function(x){
+      (CFG.test ? [['신부님', CFG.adminPath + '?as=cu', true], ['파트너', CFG.adminPath + '?as=ag', true], ['플래너', CFG.adminPath + '?as=p1', true], ['크리에이터', CFG.adminPath + '?as=cr', true], ['관리자', CFG.adminPath, true]] : [['관리자', CFG.adminPath, true], ['파트너', '#/soon/partner'], ['크리에이터', '#/soon/creator']]).forEach(function(x){
         var a = document.createElement('a'); a.textContent = x[0] + ' 로그인'; a.href = x[1]; if(x[2]) a.rel = 'noopener'; s.appendChild(a);
       });
       bt.appendChild(s);
