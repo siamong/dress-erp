@@ -362,6 +362,11 @@
      · 정산 › 월별 통합 정산: 고객 수납(통장 · 카드 · 현금) − 카드 수수료 = 실수령, + 거래처 수금 − 지급(입출금 장부) = 순현금, 월 마감 */
   var PAYM = ['통장입금', '카드', '현금', '간편결제'], CARDS = ['신한', '삼성', '현대', 'KB국민', '롯데', '하나', '우리', 'BC', 'NH농협', '기타'];
   function cardRate(){ var r = DB.shop && DB.shop.cardRate; return r == null ? 2.5 : +r; }
+  /* 등록한 카드사 · 간편결제 (설정 › 카드 · 수수료). 처음엔 예시 수수료율 — 실제 가맹점 계약 수수료로 바꿔 쓰기 */
+  var CARD_DEF = [['신한',2.2],['삼성',2.3],['현대',2.3],['KB국민',2.2],['롯데',2.3],['하나',2.2],['우리',2.2],['BC',2.3],['NH농협',2.2]].map(function(x, i){ return {id:'CD' + (i + 1), kind:'카드', name:x[0], rate:x[1], on:true}; })
+    .concat([['카카오페이',2.5],['네이버페이',2.5],['토스페이',2.5]].map(function(x, i){ return {id:'EZ' + (i + 1), kind:'간편결제', name:x[0], rate:x[1], on:true}; }));
+  function cards(kind){ var L = (DB.shop && DB.shop.cards) || CARD_DEF; return kind ? L.filter(function(c){ return c.kind === kind && c.on !== false; }) : L; }
+  function cardOpts(kind, sel){ var L = cards(kind); return L.map(function(c){ return '<option value="' + esc(c.name) + '" data-r="' + c.rate + '"' + (c.name === sel ? ' selected' : '') + '>' + esc(c.name) + ' · ' + c.rate + '%</option>'; }).join('') + '<option value="기타" data-r="' + cardRate() + '">기타 · ' + cardRate() + '%</option>'; }
   function normM(m){ m = String(m || ''); if(!m || /계좌|통장|이체|무통장/.test(m)) return '통장입금'; if(/간편/.test(m)) return '간편결제'; if(/카드/.test(m)) return '카드'; if(/현금/.test(m)) return '현금'; if(/상계/.test(m)) return '상계'; return m; }
   function hasFee(m){ return m === '카드' || m === '간편결제'; }
   function installPayments(){
@@ -374,13 +379,14 @@
         '<div class="frm"><div class="f w"><div class="okbox" style="margin:0">' + esc(p.k) + (p.t ? ' · ' + esc(p.t) : '') + ' · <b>' + won(p.amt) + '원</b>' + (p.due ? ' · 예정일 ' + esc(p.due) : '') + (agency ? ' · 파트너사가 보내는 돈' : ' · 신부님이 보내는 돈') + '</div></div>' +
         '<div class="f w"><label>결제 수단</label><div class="seg6" id="pm_m">' + PAYM.map(function(m){ return '<button type="button" class="' + (m === m0 ? 'on' : '') + '" data-m="' + m + '" onclick="d7PmSet(\'' + m + '\')">' + m + '</button>'; }).join('') + '</div></div>' +
         '<div class="f"><label>받은 날</label><input class="inp" type="date" id="pm_d" value="' + TODAY + '" max="' + TODAY + '"></div><div class="f"><label>받은 금액 (원)</label><input class="inp" type="number" step="1000" id="pm_a" value="' + p.amt + '" oninput="d7PmCalc()"></div>' +
-        '<div class="f d7card"><label>카드사</label><select class="inp" id="pm_c">' + opts(CARDS, '신한') + '</select></div><div class="f d7card"><label>카드 수수료율 (%)</label><input class="inp" type="number" step="0.01" id="pm_r" value="' + r0 + '" oninput="d7PmCalc()"></div>' +
+        '<div class="f d7card"><label id="pm_cl">카드사</label><select class="inp" id="pm_c" onchange="var o=this.options[this.selectedIndex];document.getElementById(\'pm_r\').value=o.getAttribute(\'data-r\');d7PmCalc()"></select></div><div class="f d7card"><label>카드 수수료율 (%)</label><input class="inp" type="number" step="0.01" id="pm_r" value="' + r0 + '" oninput="d7PmCalc()"></div>' +
         '<div class="f w d7card"><div id="pm_fee" class="okbox" style="margin:0"></div></div>' +
         '<div class="f w"><label>메모</label><input class="inp" id="pm_o" placeholder="입금자명 · 승인번호 · 할부 등"></div></div>',
         '<button class="btn g" onclick="' + (OPEN && OPEN.kind === 'c' ? 'openClient(\'' + ct.client + '\')' : 'closeDw()') + '">취소</button><button class="btn" onclick="d7PmSave(\'' + ctid + '\',' + i + ')">입금 확인</button>');
       d7PmSet(m0);
     };
     window.d7PmSet = function(m){ Array.prototype.forEach.call(document.querySelectorAll('#pm_m button'), function(b){ b.classList.toggle('on', b.getAttribute('data-m') === m); });
+      var sel = document.getElementById('pm_c'); if(sel && hasFee(m)){ sel.innerHTML = cardOpts(m); var o = sel.options[0]; if(o){ document.getElementById('pm_r').value = o.getAttribute('data-r'); } var cl = document.getElementById('pm_cl'); if(cl) cl.textContent = m === '카드' ? '카드사' : '간편결제'; }
       Array.prototype.forEach.call(document.querySelectorAll('.d7card'), function(e){ e.style.display = hasFee(m) ? '' : 'none'; }); d7PmCalc(); };
     window.d7PmCalc = function(){ var el = document.getElementById('pm_fee'); if(!el) return; var a = +(document.getElementById('pm_a') || {}).value || 0, r = +(document.getElementById('pm_r') || {}).value || 0, fee = Math.round(a * r / 100);
       el.innerHTML = '카드 수수료 <b>' + won(fee) + '원</b> · 실입금 <b>' + won(a - fee) + '원</b> <small>(카드사에서 보통 2~3영업일 뒤 통장으로 들어와요)</small>'; };
@@ -446,7 +452,7 @@
         '<button class="btn g" onclick="d7MsCsv(\'' + (MS.ym || '') + '\')">엑셀(CSV)' + (MS.ym ? ' · ' + MS.ym : ' · 전체') + '</button>');
       h += '<div class="kpis" style="grid-template-columns:repeat(4,1fr)">' + [[y + '년 수납', won(tot.gross) + '원', '통장 ' + won(tot.bank) + ' · 카드 ' + won(tot.card + tot.easy) + ' · 현금 ' + won(tot.cash)], ['카드 수수료', won(tot.fee) + '원', '기본 ' + cardRate() + '%'], ['실수령', won(tot.net) + '원', '수납 − 카드 수수료'], ['순현금', won(tot.cashflow) + '원', '실수령 + 거래처 수금 − 지급']].map(function(x){ return '<div class="kpi"><label>' + x[0] + '</label><b>' + x[1] + '</b><small>' + x[2] + '</small></div>'; }).join('') + '</div>';
       h += '<div class="flt" style="display:flex;gap:8px;align-items:center;margin:12px 0"><select class="inp" onchange="d7Ms(\'y\',this.value)">' + opts(Object.keys(years).sort().reverse().map(function(x){ return [x, x + '년']; }), y) + '</select>' +
-        (w ? '<label style="margin-left:auto;font-size:13px">기본 카드 수수료율</label><input class="inp" type="number" step="0.01" value="' + cardRate() + '" style="width:80px" data-money="0" onchange="d7MsRate(this.value)"><span>%</span>' : '') + '</div>';
+        '<button class="btn g sm" style="margin-left:auto" onclick="go(\'#/ops/cards\')">카드 · 수수료 설정</button>' + '</div>';
       h += '<div class="box bd0"><div class="tw"><table class="t"><tr><th>월</th><th class="num">수납 합계</th><th class="num">통장입금</th><th class="num">카드 · 간편</th><th class="num">현금</th><th class="num">카드 수수료</th><th class="num">실수령</th><th class="num">거래처 수금</th><th class="num">지급</th><th class="num">순현금</th><th>마감</th></tr>' + rowsH +
         '<tr style="font-weight:600;border-top:2px solid var(--ink)"><td>합계</td><td class="num">' + won(tot.gross) + '</td><td class="num">' + won(tot.bank) + '</td><td class="num">' + won(tot.card + tot.easy) + '</td><td class="num">' + won(tot.cash) + '</td><td class="num" style="color:#A2412B">−' + won(tot.fee) + '</td><td class="num">' + won(tot.net) + '</td><td class="num">' + won(tot.ins) + '</td><td class="num">−' + won(tot.outs) + '</td><td class="num">' + won(tot.cashflow) + '</td><td></td></tr></table></div></div>';
       if(MS.ym){ var ym = MS.ym, D = R.filter(function(r){ return r.date.slice(0, 7) === ym; }), DL = Lg.filter(function(l){ return String(l.date).slice(0, 7) === ym; }), t = monthTotals(ym, R, Lg), cl = CL[ym];
@@ -464,6 +470,68 @@
     };
     if(window.VIEWS) VIEWS['stl/monthly'] = window.vMonthly;
     if(typeof MENU !== 'undefined') MENU.forEach(function(m){ if(m.k === 'stl' && m.subs && !m.subs.some(function(s){ return s[0] === 'monthly'; })) m.subs.unshift(['monthly', '월별 통합 정산']); });
+
+    /* 설정 › 카드 · 수수료 */
+    function cardsW(){ DB.shop.cards = DB.shop.cards || JSON.parse(JSON.stringify(CARD_DEF)); return DB.shop.cards; }
+    window.d7CardEdit = function(id, kind){
+      if(!canWrite('ops')){ toast('설정을 바꿀 권한이 없어요', true); return; }
+      var c = id ? cardsW().filter(function(x){ return x.id === id; })[0] : {kind:kind || '카드', name:'', rate:cardRate(), on:true, days:2, memo:''};
+      modal(id ? '수수료 수정 · ' + esc(c.name) : (c.kind === '카드' ? '카드사 등록' : '간편결제 등록'),
+        '<div class="frm"><div class="f"><label>종류</label><select class="inp" id="cd_k">' + opts(['카드', '간편결제'], c.kind) + '</select></div><div class="f"><label>이름 *</label><input class="inp" id="cd_n" value="' + esc(c.name) + '" placeholder="예: 신한카드"></div>' +
+        '<div class="f"><label>수수료율 (%) *</label><input class="inp" type="number" step="0.01" id="cd_r" value="' + c.rate + '"></div><div class="f"><label>입금까지 (영업일)</label><input class="inp" type="number" id="cd_d" value="' + (c.days == null ? 2 : c.days) + '"></div>' +
+        '<div class="f"><label>상태</label><select class="inp" id="cd_o">' + opts([['1', '사용'], ['0', '사용 안 함']], c.on === false ? '0' : '1') + '</select></div><div class="f w"><label>메모</label><input class="inp" id="cd_m" value="' + esc(c.memo || '') + '" placeholder="가맹점 번호 · 계약 기간 · 우대 수수료 등"></div></div>',
+        '<button class="btn g" onclick="closeDw()">취소</button><button class="btn" onclick="d7CardSave(\'' + (id || '') + '\')">' + (id ? '저장' : '등록') + '</button>');
+    };
+    window.d7CardSave = function(id){
+      var v = function(k){ var e = document.getElementById(k); return e ? e.value.trim() : ''; }, L = cardsW(), name = v('cd_n'), rate = +v('cd_r');
+      if(!name){ toast('이름을 입력해 주세요', true); return; } if(!(rate >= 0 && rate < 20)){ toast('수수료율을 확인해 주세요 (0~20%)', true); return; }
+      if(L.some(function(x){ return x.id !== id && x.name === name; })){ toast('같은 이름이 이미 있어요', true); return; }
+      var c = id ? L.filter(function(x){ return x.id === id; })[0] : null, old = c ? c.rate : null;
+      if(!c){ c = {id:uid('CD')}; L.push(c); }
+      c.kind = v('cd_k'); c.name = name; c.rate = rate; c.days = Math.max(0, +v('cd_d') || 0); c.on = v('cd_o') !== '0'; c.memo = v('cd_m');
+      c.hist = c.hist || []; if(old !== rate) c.hist.push({at:nowStr(), by:(me() || {}).id || '', from:old, to:rate});
+      dlog((old == null ? '결제 수수료 등록 · ' : '결제 수수료 수정 · ') + name + ' ' + (old == null ? '' : old + '% → ') + rate + '%');
+      closeDw(); save('cards', id ? '저장했어요' : '등록했어요');
+    };
+    window.d7CardDel = function(id){ if(!canWrite('ops')) return; var L = cardsW(), c = L.filter(function(x){ return x.id === id; })[0]; if(!c) return;
+      if(!confirm(c.name + '을(를) 목록에서 지울까요? 이미 기록된 결제의 수수료는 그대로 남아요.')) return;
+      DB.shop.cards = L.filter(function(x){ return x !== c; }); dlog('결제 수수료 삭제 · ' + c.name); save('cards', '지웠어요'); };
+    window.d7CardDef = function(v){ if(!canWrite('ops')) return; window.d7MsRate(v); };
+    window.vCards = function(){
+      var w = canWrite('ops'), L = cards(), used = {};
+      (DZ().contracts || []).forEach(function(ct){ (ct.pays || []).forEach(function(p){ if(p.done && p.card){ var u = used[p.card] = used[p.card] || {n:0, a:0, f:0}; u.n++; u.a += p.amt; u.f += p.cardFee || 0; } }); });
+      var tbl = function(kind){ var A = L.filter(function(c){ return c.kind === kind; });
+        return '<div class="box mb" style="margin-top:12px"><h3 style="display:flex;align-items:center">' + (kind === '카드' ? '카드사' : '간편결제') + ' <small style="margin-left:6px">' + A.length + '</small>' + (w ? '<button class="btn sm" style="margin-left:auto" onclick="d7CardEdit(\'\',\'' + kind + '\')">+ ' + (kind === '카드' ? '카드사 등록' : '간편결제 등록') + '</button>' : '') + '</h3><div class="bd0"><table class="t"><tr><th>이름</th><th class="num">수수료율</th><th class="num">입금까지</th><th class="num">결제 건수</th><th class="num">결제 금액</th><th class="num">낸 수수료</th><th>메모</th><th>상태</th><th></th></tr>' +
+          (A.length ? A.map(function(c){ var u = used[c.name] || {n:0, a:0, f:0}; return '<tr><td><b>' + esc(c.name) + '</b></td><td class="num"><b>' + c.rate + '%</b></td><td class="num">D+' + (c.days == null ? 2 : c.days) + '</td><td class="num">' + (u.n || '-') + '</td><td class="num">' + (u.a ? won(u.a) : '-') + '</td><td class="num">' + (u.f ? won(u.f) : '-') + '</td><td style="font-size:12px;color:var(--g2)">' + esc(c.memo || '') + '</td><td>' + (c.on === false ? '<span class="b">사용 안 함</span>' : '<span class="b ok">사용</span>') + '</td><td style="white-space:nowrap">' + (w ? '<button class="btn g sm" onclick="d7CardEdit(\'' + c.id + '\')">수정</button> <button class="btn g sm" onclick="d7CardDel(\'' + c.id + '\')">삭제</button>' : '') + '</td></tr>'; }).join('') : '<tr><td colspan="9"><div class="empty">등록된 항목이 없어요.</div></td></tr>') + '</table></div></div>'; };
+      var h = head('카드 · 수수료', '입금 확인에서 카드사 · 간편결제를 고르면 여기 수수료율이 자동으로 들어가요. 처음 값은 예시예요 — 가맹점 계약 수수료로 바꿔 주세요.');
+      if(!(DB.shop && DB.shop.cards)) h += '<div class="warnbox">아직 예시 수수료율이에요. 실제 카드사 가맹점 수수료로 수정하면 저장돼요.</div>';
+      h += '<div class="box" style="margin-top:12px"><div class="bd" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>기본 수수료율</b><span style="font-size:12.5px;color:var(--g2)">목록에 없는 카드(기타) · 예전 피팅비 카드 결제에 써요</span>' + (w ? '<input class="inp" type="number" step="0.01" value="' + cardRate() + '" style="width:90px;margin-left:auto" data-money="0" onchange="d7CardDef(this.value)"><span>%</span>' : '<b style="margin-left:auto">' + cardRate() + '%</b>') + '</div></div>';
+      return h + tbl('카드') + tbl('간편결제');
+    };
+
+    /* 설정 › 파트너사 수수료 */
+    var PF = {open:''};
+    window.d7PfOpen = function(id){ PF.open = PF.open === id ? '' : id; render(); };
+    window.d7PfRate = function(aid, v){ if(!canWrite('ops')) return; var a = agencyOf(aid); v = +v; if(!a || !(v >= 0 && v < 100)){ toast('수수료율을 확인해 주세요 (0~99%)', true); return; }
+      var old = a.rate; a.rate = v; a.rateHist = a.rateHist || []; a.rateHist.push({at:nowStr(), by:(me() || {}).id || '', from:old, to:v}); dlog(a.name + ' 기본 수수료율 ' + old + '% → ' + v + '%'); save('agency-rate', a.name + ' 기본 수수료율을 ' + v + '%로 바꿨어요'); };
+    function ptnYear(aid){ var y = TODAY.slice(0, 4), t = {sale:0, ag:0, shop:0, n:0}; (DB.orders || []).forEach(function(o){ if(o.agency !== aid || o.st !== '승인' || String((o.decided || {}).at || o.at || '').slice(0, 4) !== y) return; t.n++; (o.items || []).forEach(function(it){ var k = itemCalc(it); t.sale += k.sale; t.ag += k.agency; t.shop += k.shop; }); }); return t; }
+    window.vPtnFee = function(){
+      var w = canWrite('ops'), A = (DB.agencies || []).slice().sort(function(a, b){ return (a.st === '활성' ? 0 : 1) - (b.st === '활성' ? 0 : 1) || String(a.name).localeCompare(String(b.name)); });
+      var all = A.map(function(a){ var O = (DB.offers || []).filter(function(o){ return o.agency === a.id; }), y = ptnYear(a.id); return {a:a, O:O, y:y, sup:O.filter(function(o){ return o.mode === 'supply'; }), com:O.filter(function(o){ return o.mode !== 'supply'; })}; });
+      var tot = all.reduce(function(s, x){ s.sale += x.y.sale; s.ag += x.y.ag; s.n += x.y.n; return s; }, {sale:0, ag:0, n:0});
+      var h = head('파트너사 수수료', '파트너사마다 기본 수수료율과 상품별 정산 방식(납품가 · 수수료)을 한눈에 봐요. 상품별 금액 · 요율은 상품 · 계약 › 파트너사 발송 · 단가에서 바꾸고 파트너사가 수락해야 적용돼요.', '<button class="btn g" onclick="go(\'#/est/offer\')">파트너사 발송 · 단가</button>');
+      h += '<div class="kpis" style="grid-template-columns:repeat(3,1fr)">' + [['파트너사', A.length + '곳', '활성 ' + A.filter(function(a){ return a.st === '활성'; }).length], [TODAY.slice(0, 4) + '년 승인 발주', won(tot.sale) + '원', tot.n + '건'], ['파트너사 몫 (수수료 · 마진)', won(tot.ag) + '원', tot.sale ? Math.round(tot.ag / tot.sale * 1000) / 10 + '% · 업그레이드는 샵 직접 수납' : '-']].map(function(x){ return '<div class="kpi"><label>' + x[0] + '</label><b>' + x[1] + '</b><small>' + x[2] + '</small></div>'; }).join('') + '</div>';
+      h += '<div class="box bd0" style="margin-top:12px"><div class="tw"><table class="t"><tr><th>파트너사</th><th>분류</th><th>상태</th><th class="num">기본 수수료율</th><th class="num">상품</th><th class="num">납품형</th><th class="num">수수료형</th><th>수수료율 범위</th><th class="num">올해 발주</th><th class="num">파트너사 몫</th><th></th></tr>' +
+        (all.length ? all.map(function(x){ var a = x.a, R = x.com.map(function(o){ return +o.rate || 0; }), rg = R.length ? (Math.min.apply(null, R) === Math.max.apply(null, R) ? Math.min.apply(null, R) + '%' : Math.min.apply(null, R) + '~' + Math.max.apply(null, R) + '%') : '-', diff = x.com.filter(function(o){ return +o.rate !== +a.rate; }).length;
+          var r = '<tr><td><a onclick="d7PfOpen(\'' + a.id + '\')"><b>' + esc(a.name) + '</b></a></td><td>' + esc(a.cat || a.biz || '') + '</td><td>' + (a.st === '활성' ? '<span class="b ok">활성</span>' : '<span class="b">' + esc(a.st || '-') + '</span>') + '</td><td class="num">' + (w ? '<input class="inp" type="number" step="0.5" value="' + (a.rate == null ? '' : a.rate) + '" style="width:70px;text-align:right" data-money="0" onchange="d7PfRate(\'' + a.id + '\',this.value)"> %' : (a.rate == null ? '-' : a.rate + '%')) + '</td><td class="num">' + x.O.length + '</td><td class="num">' + x.sup.length + '</td><td class="num">' + x.com.length + '</td><td>' + rg + (diff ? ' <small style="color:#A2412B">기본과 다른 ' + diff + '개</small>' : '') + '</td><td class="num">' + (x.y.n ? won(x.y.sale) + ' <small>' + x.y.n + '건</small>' : '-') + '</td><td class="num">' + (x.y.ag ? won(x.y.ag) : '-') + '</td><td><button class="btn g sm" onclick="d7PfOpen(\'' + a.id + '\')">' + (PF.open === a.id ? '접기' : '상품별') + '</button></td></tr>';
+          if(PF.open === a.id) r += '<tr><td colspan="11" style="background:var(--mist);padding:10px"><table class="t" style="background:#fff"><tr><th>상품</th><th>유형</th><th>정산 방식</th><th class="num">판매가</th><th class="num">납품가</th><th class="num">수수료율</th><th class="num">파트너사 몫</th><th class="num">샵 몫</th><th>상태</th></tr>' +
+            (x.O.length ? x.O.map(function(o){ var p = productOf(o.product) || {}, k = itemCalc({sale:o.sale, supply:o.supply, rate:o.rate, mode:o.mode, qty:1}); return '<tr><td>' + esc(p.name || o.product) + '</td><td>' + esc(p.type || '') + '</td><td>' + (o.mode === 'supply' ? '납품가' : '수수료') + '</td><td class="num">' + won(o.sale) + '</td><td class="num">' + (o.mode === 'supply' ? won(o.supply) : '-') + '</td><td class="num">' + (o.mode === 'supply' ? '-' : (o.rate || 0) + '%' + (+o.rate !== +a.rate ? ' <small style="color:#A2412B">기본 ' + a.rate + '%</small>' : '')) + '</td><td class="num">' + won(k.agency) + '</td><td class="num">' + won(k.shop) + '</td><td>' + esc(o.st || '') + '</td></tr>'; }).join('') : '<tr><td colspan="9"><div class="empty">보낸 상품 단가가 없어요.</div></td></tr>') + '</table></td></tr>';
+          return r; }).join('') : '<tr><td colspan="11"><div class="empty">등록된 파트너사가 없어요.</div></td></tr>') + '</table></div></div>';
+      h += '<p class="mut" style="font-size:12px;margin-top:8px">기본 수수료율은 새 상품을 파트너사에 보낼 때 쓰는 기준이에요. 이미 수락한 상품 단가는 바뀌지 않아요. 업그레이드(추가상품)는 벨에포크가 신부님께 직접 받으니 파트너사 몫은 발주 단가의 수수료로만 계산돼요.</p>';
+      return h;
+    };
+    if(window.VIEWS){ VIEWS['ops/cards'] = window.vCards; VIEWS['ops/ptnfee'] = window.vPtnFee; }
+    if(typeof MENU !== 'undefined') MENU.forEach(function(m){ if(m.k === 'ops' && m.subs){ [['cards', '카드 · 수수료'], ['ptnfee', '파트너사 수수료']].forEach(function(x){ if(!m.subs.some(function(s){ return s[0] === x[0]; })) m.subs.push(x); }); } });
   }
 
   /* ── 금액 입력칸: 천 단위 콤마 ──
