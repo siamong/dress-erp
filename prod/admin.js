@@ -39,7 +39,7 @@
   function el(html){ var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }
   function h(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var box = null;
-  function screen(inner){ if(!box){ box = el('<div id="d7a"></div>'); document.body.appendChild(box); } box.style.display = 'flex'; box.innerHTML = '<div class="bx"><h1>BELLE EPOQUE</h1><p class="sub">직원 전용 ERP</p>'+inner+'<div class="er" id="d7er"></div></div>'; var f = box.querySelector('input'); if(f) f.focus(); }
+  function screen(inner){ if(!box){ box = el('<div id="d7a"></div>'); document.body.appendChild(box); } box.style.display = 'flex'; box.innerHTML = '<div class="bx"><h1>BELLE EPOQUE</h1><p class="sub">'+(CFG.test ? '직원 · 파트너사 · 플래너 · 신부님 · 크리에이터 로그인' : '직원 전용 ERP')+'</p>'+inner+'<div class="er" id="d7er"></div></div>'; var f = box.querySelector('input'); if(f) f.focus(); }
   function hideScreen(){ if(box) box.style.display = 'none'; }
   function err(m){ var e = document.getElementById('d7er'); if(e) e.textContent = m || ''; }
   function busy(on){ if(!box) return; Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){ b.disabled = !!on; }); }
@@ -109,12 +109,23 @@
     return rpc('erp_me').then(function(me){ ST.me = me; return rpc('erp_load'); }).then(function(x){
       if(!x || !x.doc) throw new Error('서버에 ERP 데이터가 없어요. 관리자에게 문의해 주세요.');
       installDoc(x.doc, x.rev);
-      var u = (DB.users || []).filter(function(u){ return u.id === ST.me.erp_user_id; })[0];
-      if(!u) throw new Error('ERP 직원 목록에 이 계정('+ST.me.erp_user_id+')이 없어요.');
-      S.user = {id:u.id};
-      hideScreen(); account(); startPoll(); armIdle(); topbar(u);
+      var role = ST.me.role, eid = ST.me.erp_user_id, portal = PORTAL[role], u = null, cr = null;
+      if(role === 'cust'){
+        var cid = eid.replace(/^CU-/, ''); if(!(DB.clients || []).some(function(c){ return c.id === cid && !c.deleted; })) throw new Error('신부님 정보('+cid+')를 찾을 수 없어요. 매장에 문의해 주세요.');
+        S.user = {id:eid};
+      } else if(role === 'creator'){
+        cr = crOf(eid.replace(/^CR:/, '')); if(!cr) throw new Error('크리에이터 정보를 찾을 수 없어요. 매장에 문의해 주세요.');
+        S.user = null;
+      } else {
+        u = (DB.users || []).filter(function(u){ return u.id === eid; })[0];
+        if(!u) throw new Error('ERP 직원 목록에 이 계정('+eid+')이 없어요.');
+        S.user = {id:u.id};
+      }
+      hideScreen(); account(); startPoll(); armIdle(); if(!portal) topbar(u);
       ST.ready = true; Store.ready = true;
       var cbs = ST.cbs; ST.cbs = []; cbs.forEach(function(cb){ try{ cb(); }catch(e){ console.error(e); } });
+      if(role === 'creator'){ var _sr = window.sRender; window.sRender = function(){ if(!CRME){ window.logout(); return; } return _sr.apply(this, arguments); }; CRME = cr.id; CRT = cr.st === '활동' ? 'home' : 'me'; ORIG.mode('site'); ST.cr = true; document.body.classList.add('d7cr'); SITE.h = '#/creator'; sRender(false); return; }
+      if(portal){ ROUTE.h = portal; try{ mode('erp'); }catch(e){} render(); return; }
       if(!/^#\/erp\//.test(location.hash)) ROUTE.h = '#/home/dash';
       try{ mode('erp'); }catch(e){} render();
     }).catch(function(e){ var m = msgOf(e); if(/not_staff|mfa_required|not_authenticated/.test(String(e && e.message))){ sb.auth.signOut(); } screen('<p class="t">'+h(m)+'</p><button id="d7rt">다시 로그인</button>'); document.getElementById('d7rt').onclick = function(){ sb.auth.signOut().then(showLogin); }; });
@@ -270,6 +281,8 @@
 
   /* ── 테스트 운영: 대표가 파트너사 · 플래너 · 신부님 · 크리에이터 화면을 미리 보기 ──
      실제 그 사람으로 로그인하는 게 아니라, 대표 권한 그대로 화면만 바꿔 보여 줌 */
+  /* 포털 계정(파트너사 · 플래너 · 신부님 · 크리에이터): 위쪽 바 없이 자기 화면으로 바로 */
+  var PORTAL = {agency:'#/ag/dash', planner:'#/po/list', cust:'#/cu/home', creator:'#/creator'};
   var PV = {ag:'agency', p1:'planner', cu:'cust', cr:'creator'};
   function siteOff(){ ST.cr = false; document.body.classList.remove('d7cr'); }
   function preview(k){
@@ -333,7 +346,7 @@
 
   /* ── 시작 ── */
   Store.init = function(cb){ if(ST.ready){ cb && cb(); } else if(cb) ST.cbs.push(cb); };
-  window.D7ADMIN = {ST:ST, flush:flush, poll:pollOnce, topbar:topbar};
+  window.D7ADMIN = {ST:ST, flush:flush, poll:pollOnce, topbar:topbar, enter:enter};
 
   var recovering = false;
   sb.auth.onAuthStateChange(function(ev){ if(ev === 'PASSWORD_RECOVERY'){ recovering = true; showNewPassword(); } });

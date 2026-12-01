@@ -97,11 +97,11 @@
     window.siteUbar = function(){ return ''; };
     window.siteLoginLink = function(){ return ''; };
     var HIDE_SEL = 'a[href^="#/login"],a[href*="/login"],a[href="#/partners"],a[href^="#/creator"],a[href^="#/admin"],a[href^="#/staff"],a[href^="#/partner/"],a[href^="#/planner/"],.lgrow,.lgalt,section.be-cust,.custhome';
-    /* 하단 로그인 링크: 관리자는 직원 ERP 주소로, 파트너 · 크리에이터는 준비 중 안내로 */
+    /* 하단 로그인 링크: 테스트 운영에선 모두 같은 로그인 화면(관리자 주소)으로. 실제 운영에선 파트너 · 크리에이터는 준비 중 안내 */
     function footLinks(){
       var bt = document.querySelector('#site-root footer .be-ft-bt'); if(!bt || bt.querySelector('.d7lg')) return;
       var s = document.createElement('span'); s.className = 'be-ft-lg d7lg';
-      [['관리자', CFG.adminPath, true], ['파트너', '#/soon/partner'], ['크리에이터', '#/soon/creator']].forEach(function(x){
+      (CFG.test ? [['신부님', CFG.adminPath, true], ['파트너', CFG.adminPath, true], ['플래너', CFG.adminPath, true], ['크리에이터', CFG.adminPath, true], ['관리자', CFG.adminPath, true]] : [['관리자', CFG.adminPath, true], ['파트너', '#/soon/partner'], ['크리에이터', '#/soon/creator']]).forEach(function(x){
         var a = document.createElement('a'); a.textContent = x[0] + ' 로그인'; a.href = x[1]; if(x[2]) a.rel = 'noopener'; s.appendChild(a);
       });
       bt.appendChild(s);
