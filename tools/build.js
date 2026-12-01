@@ -4,7 +4,14 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'prod/config.json'), 'utf8'));
-const SRC = fs.readFileSync(path.join(ROOT, 'src/D7_7.11.2_belle-epoque.html'), 'utf8');
+const SRC0 = fs.readFileSync(path.join(ROOT, 'src/D7_7.11.2_belle-epoque.html'), 'utf8');
+// 추가상품 = 업그레이드: 상품 종류 '옵션'을 '업그레이드'로 (화면 글자 · 내부 값 모두). 인쇄 방향 '옵션' 안내 문구만 그대로 둠
+const KEEP = '\\uC704\\uCABD \\uC635\\uC158\\uC5D0\\uC11C', KEEP_TMP = '@@D7KEEP@@';
+const SRC = SRC0.split(KEEP).join(KEEP_TMP)
+  .split('\\uC635\\uC158').join('\\uC5C5\\uADF8\\uB808\\uC774\\uB4DC')
+  .split('\\uc635\\uc158').join('\\uC5C5\\uADF8\\uB808\\uC774\\uB4DC')
+  .split('옵션').join('업그레이드')
+  .split(KEEP_TMP).join(KEEP);
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const SUPA = read('tools/vendor/supabase-2.118.0.umd.js');
 const SYNC = read('prod/sync.js'), ADMIN = read('prod/admin.js'), PUBLIC = read('prod/public.js');

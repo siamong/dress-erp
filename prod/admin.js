@@ -126,6 +126,7 @@
       hideScreen(); account(); startPoll(); armIdle(); if(!portal) topbar(u);
       ST.ready = true; Store.ready = true;
       var cbs = ST.cbs; ST.cbs = []; cbs.forEach(function(cb){ try{ cb(); }catch(e){ console.error(e); } });
+      if(!portal && ['owner', 'manager', 'office'].indexOf(role) >= 0){ try{ upgradeMigrate(); }catch(e){ console.error(e); } }
       if(role === 'creator'){ var _sr = window.sRender; window.sRender = function(){ if(!CRME){ window.logout(); return; } return _sr.apply(this, arguments); }; CRME = cr.id; CRT = cr.st === '활동' ? 'home' : 'me'; ORIG.mode('site'); ST.cr = true; document.body.classList.add('d7cr'); SITE.h = '#/creator'; sRender(false); return; }
       if(portal){ ROUTE.h = portal; try{ mode('erp'); }catch(e){} render(); return; }
       /* 테스트 운영: 홈페이지 하단 '파트너 · 플래너 · 신부님 · 크리에이터 로그인'으로 들어온 대표 · 직원은 그 화면을 바로 미리보기 */
@@ -350,6 +351,108 @@
     if(window.VIEWS) VIEWS['crm/dup'] = window.vDup;
     installRegGuard(live, nm);
     installBookForm();
+    installUpgrade();
+  }
+
+  /* ── 추가상품 = 업그레이드 상품 ──
+     · 상품 종류 '옵션'은 빌드에서 '업그레이드'로 바뀜(tools/build.js). 예전 서버 데이터는 upgradeMigrate()가 한 번 바꿔 저장
+     · 발주 승인 → 계약: 기본 상품(리허설 · 본식 · 패키지)은 패키지 금액, 업그레이드 상품은 계약의 업그레이드 항목으로 나눔
+     · 고객카드 › 계약 · 결제: 업그레이드 추가 · 삭제, 업그레이드마다 결제 줄(입금 확인)을 따로 둠
+     · 계약 · 결제 목록: 패키지 · 업그레이드 · 기타 추가 금액과 업그레이드 미수를 따로 보여 줌 */
+  var UPG = '업그레이드';
+  function isUpItem(it){ return !!(it && (it.up || /업그레이드/.test(String(it.t || '')))); }
+  function upgradeMigrate(){
+    var n = 0;
+    function walk(o, d){ if(!o || typeof o !== 'object' || d > 8) return;
+      if(Array.isArray(o)){ o.forEach(function(x){ walk(x, d + 1); }); return; }
+      Object.keys(o).forEach(function(k){ var v = o[k];
+        if(typeof v === 'string'){ if(v === '옵션' && (k === 'type' || k === 'pty')){ o[k] = UPG; n++; } else if(v.indexOf('옵션 · 소품') >= 0){ o[k] = v.split('옵션 · 소품').join('업그레이드 · 소품'); n++; } }
+        else walk(v, d + 1); }); }
+    ['products', 'orders', 'offers', 'contracts', 'rw', 'creators'].forEach(function(k){ if(DB[k]) walk(DB[k], 0); });
+    if(n){ try{ Store.save('upgrade-type'); }catch(e){} }
+    return n;
+  }
+  function installUpgrade(){
+    /* 발주 승인 → 계약에서 업그레이드 상품을 따로 */
+    var _ap = window.approveOrder;
+    if(_ap) window.approveOrder = function(o){
+      var c = _ap.apply(this, arguments); if(!c || !o || !o.items) return c;
+      var ct = (DB.contracts || []).filter(function(x){ return x.order === o.id; })[0]; if(!ct) return c;
+      var U = o.items.filter(function(it){ return it.type === UPG; }); if(!U.length) return c;
+      var sum = 0; ct.items = (ct.items || []).filter(function(it){ return !it.fromOrder; });
+      U.forEach(function(it){ var a = itemCalc(it).sale; sum += a; ct.items.push({t:'업그레이드 · ' + it.name + ((it.qty || 1) > 1 ? ' ×' + it.qty : ''), amt:a, up:true, prod:it.product || it.id || '', fromOrder:true}); });
+      ct.base = (ct.base || 0) - sum;
+      ct.pkg = o.items.filter(function(it){ return it.type !== UPG; }).map(function(it){ return it.name + ((it.qty || 1) > 1 ? ' ×' + it.qty : ''); }).join(' + ');
+      return c;
+    };
+    /* 고객카드 › 계약 · 결제 */
+    function upProducts(){ return (DB.products || []).filter(function(p){ return p.type === UPG && p.active !== false; }); }
+    window.d7UpAdd = function(ctid){
+      if(!canWrite('est')){ toast('계약을 바꿀 권한이 없어요', true); return; }
+      var ct = (DB.contracts || []).filter(function(x){ return x.id === ctid; })[0]; if(!ct) return;
+      var P = upProducts(); if(!P.length){ toast('등록된 업그레이드 상품이 없어요 · 계약 › 상품 등록에서 먼저 만들어 주세요', true); return; }
+      var c = clientOf(ct.client), due = c && c.wdate ? addDays(c.wdate, -7) : addDays(TODAY, 7); if(due < TODAY) due = TODAY;
+      modal('업그레이드 추가 · ' + esc(c ? c.bride : ''), '<div class="frm"><div class="f w"><label>업그레이드 상품</label><select class="inp" id="upp" onchange="var p=productOf(this.value);if(p)document.getElementById(\'upa\').value=p.price;">' + P.map(function(p){ return '<option value="' + p.id + '">' + esc(p.name) + ' · ' + won(p.price) + '원</option>'; }).join('') + '</select></div>' +
+        '<div class="f"><label>수량</label><input class="inp" type="number" id="upq" value="1" min="1"></div><div class="f"><label>단가 (원)</label><input class="inp" type="number" id="upa" step="10000" value="' + P[0].price + '"></div>' +
+        '<div class="f"><label>결제 예정일</label><input class="inp" type="date" id="upd" value="' + due + '"></div><div class="f"><label>결제</label><select class="inp" id="upst"><option value="0">결제 예정</option><option value="1">오늘 입금 확인</option></select></div>' +
+        '<div class="f w"><label>메모</label><input class="inp" id="upm" placeholder="예: 투어 당일 결정"></div></div>',
+        '<button class="btn g" onclick="openClient(\'' + ct.client + '\')">취소</button><button class="btn" onclick="d7UpSave(\'' + ct.id + '\')">추가</button>');
+    };
+    window.d7UpSave = function(ctid){
+      var ct = (DB.contracts || []).filter(function(x){ return x.id === ctid; })[0], p = productOf((document.getElementById('upp') || {}).value); if(!ct || !p) return;
+      var qn = Math.max(1, +(document.getElementById('upq') || {}).value || 1), unit = Math.max(0, +(document.getElementById('upa') || {}).value || 0), amt = unit * qn, done = (document.getElementById('upst') || {}).value === '1';
+      if(!amt){ toast('금액을 입력해 주세요', true); return; }
+      var pid = uid('UP'), memo = ((document.getElementById('upm') || {}).value || '').trim(), name = p.name + (qn > 1 ? ' ×' + qn : '');
+      ct.items = ct.items || []; ct.items.push({t:'업그레이드 · ' + name, amt:amt, up:true, prod:p.id, pay:pid, at:nowStr(), memo:memo});
+      ct.pays = ct.pays || []; ct.pays.push({k:'업그레이드', id:pid, up:true, from:'bride', amt:amt, done:done, at:done ? TODAY : '', due:(document.getElementById('upd') || {}).value || '', t:name});
+      ct.total = (ct.total || 0) + amt;
+      var c = clientOf(ct.client); try{ cHist(ct.client, '계약', '업그레이드 추가 · ' + name + ' · ' + won(amt) + '원' + (done ? ' · 입금 확인' : '')); }catch(e){}
+      dlog((c ? c.bride : '') + ' 업그레이드 추가 · ' + name + ' ' + won(amt) + '원');
+      closeDw(); save('upgrade-add', '업그레이드를 추가했어요'); openClient(ct.client);
+    };
+    window.d7UpDel = function(ctid, i){
+      if(!canWrite('est')){ toast('계약을 바꿀 권한이 없어요', true); return; }
+      var ct = (DB.contracts || []).filter(function(x){ return x.id === ctid; })[0], it = ct && ct.items[i]; if(!it || !isUpItem(it)) return;
+      if(!it.pay){ toast(it.fromOrder ? '발주로 들어온 업그레이드예요 · 발주에서 바꿔 주세요' : '드레스 선택으로 정해진 업그레이드예요 · 드레스 칸에서 바꿔 주세요', true); return; }
+      var pay = it.pay && (ct.pays || []).filter(function(p){ return p.id === it.pay; })[0];
+      if(pay && pay.done){ toast('이미 입금된 업그레이드예요 · 환불 처리 후 지워 주세요', true); return; }
+      if(!confirm(it.t + ' (' + won(it.amt) + '원)을 계약에서 뺄까요?')) return;
+      ct.items.splice(i, 1); if(pay) ct.pays = ct.pays.filter(function(p){ return p !== pay; }); ct.total = (ct.total || 0) - (it.amt || 0);
+      try{ cHist(ct.client, '계약', '업그레이드 삭제 · ' + it.t); }catch(e){}
+      dlog('업그레이드 삭제 · ' + it.t); save('upgrade-del', '뺐어요'); openClient(ct.client);
+    };
+    function upBox(ct){
+      var w = canWrite('est'), L = (ct.items || []).map(function(it, i){ return {it:it, i:i}; }).filter(function(x){ return isUpItem(x.it); });
+      var sum = L.reduce(function(s, x){ return s + (x.it.amt || 0); }, 0), unpaid = (ct.pays || []).filter(function(p){ return p.up && !p.done; }).reduce(function(s, p){ return s + p.amt; }, 0);
+      return '<div class="d7up" style="margin-top:10px;padding:10px 12px;border:1px solid var(--mist);border-radius:8px"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1">업그레이드 상품 <small style="color:#8A857C">' + L.length + '건 · ' + won(sum) + '원' + (unpaid ? ' · 미수 ' + won(unpaid) + '원' : '') + '</small></b>' + (w ? '<button class="btn sm" onclick="d7UpAdd(\'' + ct.id + '\')">+ 업그레이드 추가</button>' : '') + '</div>' +
+        (L.length ? L.map(function(x){ var it = x.it, pay = it.pay && (ct.pays || []).filter(function(p){ return p.id === it.pay; })[0];
+          return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--mist);font-size:13px"><span style="flex:1">' + esc(String(it.t).replace(/^업그레이드 · /, '')) + (it.memo ? ' <small style="color:#8A857C">' + esc(it.memo) + '</small>' : '') + '</span><span class="mono">' + won(it.amt) + '원</span>' +
+            (pay ? (pay.done ? '<span class="b ok">입금 ' + esc(pay.at || '') + '</span>' : '<span class="b warn">예정 ' + esc(pay.due || '') + '</span>') : '<span class="b">' + (it.fromOrder ? '발주 포함' : '계약 포함') + '</span>') +
+            (w && pay && !pay.done ? '<button class="btn g sm" onclick="d7UpDel(\'' + ct.id + '\',' + x.i + ')">빼기</button>' : '') + '</div>'; }).join('') : '<p style="font-size:12.5px;color:#8A857C;margin:6px 0 0">아직 업그레이드가 없어요. 라인 업그레이드 · 2부 드레스 · 헬퍼 연장 같은 추가 상품을 여기서 넣어요.</p>') + '</div>';
+    }
+    var _oc = window.openClient;
+    if(_oc) window.openClient = function(id){
+      var r = _oc.apply(this, arguments);
+      try{ var ct = contractOf(id); if(!ct || isP()) return r;
+        var h = Array.prototype.slice.call(document.querySelectorAll('#modal .sec h4')).filter(function(x){ return x.textContent.indexOf('계약 ' + ct.id) === 0; })[0];
+        if(h){ var sec = h.parentNode, inn = sec.querySelector('.in') || sec; if(!sec.querySelector('.d7up')){ var d = document.createElement('div'); d.innerHTML = upBox(ct); inn.appendChild(d.firstChild); }
+          Array.prototype.slice.call(sec.querySelectorAll('dt')).forEach(function(dt){ var dd = dt.nextElementSibling; if(dt.textContent === '추가' && dd && /^업그레이드 · /.test(dd.textContent)){ dt.textContent = '업그레이드'; dd.textContent = dd.textContent.replace(/^업그레이드 · /, ''); } }); }
+      }catch(e){ console.error(e); }
+      return r;
+    };
+    /* 계약 · 결제 목록 */
+    window.vContracts = function(){
+      var z = DZ(), L = z.contracts.slice().sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+      var S0 = function(f){ return L.reduce(function(a, c){ return a + f(c); }, 0); };
+      var upOf = function(ct){ return (ct.items || []).filter(isUpItem).reduce(function(a, b){ return a + (b.amt || 0); }, 0); };
+      var etcOf = function(ct){ return (ct.items || []).filter(function(it){ return !isUpItem(it); }).reduce(function(a, b){ return a + (b.amt || 0); }, 0); };
+      var upDue = function(ct){ return (ct.pays || []).filter(function(p){ return p.up && !p.done; }).reduce(function(a, p){ return a + p.amt; }, 0); };
+      var tot = S0(function(c){ return c.total; }), paid = S0(paidOf), upT = S0(upOf), upU = S0(upDue);
+      var h = head('계약 · 결제', L.length + '건 · 계약 ' + won(tot) + '원 · 수납 ' + won(paid) + '원 · 미수 ' + won(tot - paid) + '원 · 업그레이드 ' + won(upT) + '원' + (upU ? ' (미수 ' + won(upU) + '원)' : ''));
+      return h + '<div class="box bd0"><div class="tw"><table class="t"><tr><th>계약번호</th><th>일자</th><th>고객</th><th>경로</th><th>본식</th><th class="num">패키지</th><th class="num">업그레이드</th><th class="num">기타 추가</th><th class="num">합계</th><th class="num">수납</th><th>잔금</th><th>상태</th></tr>' + L.map(function(ct){ var c = clientOf(ct.client), pd = paidOf(ct), open = (ct.pays || []).filter(function(p){ return !p.done; }), u = upOf(ct), ud = upDue(ct), od = open.reduce(function(a, p){ return a + p.amt; }, 0);
+        return '<tr class="ck" onclick="openClient(\'' + ct.client + '\')"><td class="mono">' + ct.id + '</td><td class="mono">' + ct.date + '</td><td>' + (c ? esc(c.bride) + ' ' + agTag(c.agency) : '') + '</td><td>' + (c ? esc(c.src || '') : '') + '</td><td>' + (c && c.wdate ? fmtD(c.wdate) : '-') + '</td><td class="num">' + won(ct.base) + '</td><td class="num">' + (u ? won(u) + (ud ? '<br><small style="color:#A2412B">미수 ' + won(ud) + '</small>' : '') : '-') + '</td><td class="num">' + (etcOf(ct) ? won(etcOf(ct)) : '-') + '</td><td class="num"><b>' + won(ct.total) + '</b></td><td class="num">' + won(pd) + '</td><td>' + (open.length ? '<span class="b ' + (open[0].due && dday(open[0].due) < 0 ? 'bad' : 'warn') + '">' + won(od) + (open[0].due ? ' · ' + String(open[0].due).slice(5) : '') + '</span>' : '<span class="b ok">완납</span>') + '</td><td>' + stBadge(ct.st) + '</td></tr>'; }).join('') + '</table></div></div>';
+    };
+    if(window.VIEWS) VIEWS['est/contract'] = window.vContracts;
   }
 
   /* ── 예약등록 창: 예약 경로 선택 + 날짜 · 시간에 맞춘 피팅룸 빈 칸 표시 ── */
