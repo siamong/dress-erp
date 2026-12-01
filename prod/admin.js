@@ -257,8 +257,98 @@
     var _go = window.addrGo; window.addrGo = function(hh){ if(hh && hh.indexOf('#/erp/') === 0) return _go(hh); return false; };
     window.mode = (function(m0){ return function(){ if(ST.cr) return; var on = document.body.classList.contains('d7in'); var r = m0('erp'); if(on) document.body.classList.add('d7in'); return r; }; })(window.mode);
     try{ document.body.classList.remove('m-site', 'm-split'); document.body.classList.add('m-erp'); }catch(e){}
+    installDup();
     hideMenus();
   };
+
+  /* ── 고객관리 › DB 중복체크 보강 ──
+     · 삭제한 카드는 검사 · 자동 연결에서 빼요
+     · 남길 카드를 고르고, 확인을 받은 뒤 합쳐요
+     · 예약 · 계약 · 발주 · 대여 · 수선 · 정산 · 회원 계정 등 DB 전체에서 옛 카드 번호를 새 번호로 바꿔요 */
+  function installDup(){
+    var MID = /^CL-[A-Za-z0-9]+$/;
+    function live(){ return (DB.clients || []).filter(function(c){ return !c.deleted; }); }
+    function nm(s){ return String(s || '').replace(/\s+/g, ''); }
+    window.clientByPhone = function(phone){ var p = digits(phone); if(p.length < 9) return null; return live().filter(function(c){ return digits(c.phone) === p; })[0] || null; };
+    function refs(id){ var n = {bk:0, ct:0, od:0};
+      (DB.bookings || []).forEach(function(x){ if(x.client === id) n.bk++; });
+      (DB.contracts || []).forEach(function(x){ if(x.client === id) n.ct++; });
+      (DB.orders || []).forEach(function(x){ if(x.client === id) n.od++; });
+      return n; }
+    function score(c){ var n = refs(c.id); return n.ct * 1000 + n.od * 100 + n.bk * 10 + (custAcc(c.id) ? 5 : 0) + (c.agency ? 1 : 0); }
+    function groups(){
+      var g = {}; live().forEach(function(c){ var k = digits(c.phone); if(k.length >= 9) (g[k] = g[k] || []).push(c); });
+      return Object.keys(g).filter(function(k){ return g[k].length > 1; }).map(function(k){
+        return g[k].slice().sort(function(a, b){ return score(b) - score(a) || String(a.created || '').localeCompare(String(b.created || '')) || String(a.id).localeCompare(String(b.id)); }); });
+    }
+    function empty(v){ return v == null || v === '' || v === '미정' || (Array.isArray(v) && !v.length); }
+    /* DB 안의 카드 번호를 모두 바꿈 (값 'CL-5', 'CU-CL-5', 'ref:CL-5' 같은 키 조각, 객체 키) */
+    function remap(map){
+      function fix(v){ if(typeof v !== 'string' || v.indexOf('CL-') < 0) return v; if(map[v]) return map[v];
+        if(v.slice(0, 3) === 'CU-' && map[v.slice(3)]) return 'CU-' + map[v.slice(3)];
+        return v.replace(/(^|:)(CL-[A-Za-z0-9]+)(?=$|:)/g, function(m, a, id){ return map[id] ? a + map[id] : m; }); }
+      function walk(o, d){ if(!o || typeof o !== 'object' || d > 14) return;
+        if(Array.isArray(o)){ for(var i = 0; i < o.length; i++){ if(typeof o[i] === 'string') o[i] = fix(o[i]); else walk(o[i], d + 1); } return; }
+        Object.keys(o).forEach(function(k){ var v = o[k];
+          if(typeof v === 'string') o[k] = fix(v); else walk(v, d + 1);
+          var nk = fix(k); if(nk !== k){ if(!(nk in o)) o[nk] = o[k]; delete o[k]; } }); }
+      Object.keys(DB).forEach(function(k){ if(k === 'log' || k === 'seq' || k === 'savedAt') return; walk(DB[k], 0); });
+    }
+    function mergeInto(keep, others){
+      var map = {}; others.forEach(function(c){ map[c.id] = keep.id; });
+      others.forEach(function(c){
+        /* 회원 계정: 남길 카드에 없을 때만 옮김 */
+        DB.cust = DB.cust || {}; if(DB.cust[c.id] && !DB.cust[keep.id]) DB.cust[keep.id] = DB.cust[c.id]; delete DB.cust[c.id];
+        Object.keys(c).forEach(function(k){ var v = c[k];
+          if(k === 'id' || k === 'created' || k === 'deleted' || k === 'stage') return;
+          if(k === 'hist' && Array.isArray(v)){ keep.hist = (keep.hist || []).concat(v).sort(function(a, b){ return String(a.at).localeCompare(String(b.at)); }); return; }
+          if(k === 'note'){ if(v && String(keep.note || '').indexOf(v) < 0) keep.note = keep.note ? keep.note + ' / ' + v : v; return; }
+          if(v && typeof v === 'object' && !Array.isArray(v) && keep[k] && typeof keep[k] === 'object'){ Object.keys(v).forEach(function(s){ if(empty(keep[k][s]) && !empty(v[s])) keep[k][s] = v[s]; }); return; }
+          if(empty(keep[k]) && !empty(v)) keep[k] = v; });
+        if(!keep.agency && c.agency){ keep.agency = c.agency; keep.planner = c.planner; keep.src = c.src; }
+        var SG = window.CSTAGE || ['투어','계약','촬영','가봉','본식','완료']; if(SG.indexOf(c.stage) > SG.indexOf(keep.stage)) keep.stage = c.stage;
+      });
+      DB.clients = DB.clients.filter(function(x){ return !map[x.id]; });
+      remap(map);
+      try{ cHist(keep.id, '병합', '중복 카드 합침 · ' + others.map(function(c){ return c.id; }).join(', ') + ' → ' + keep.id); }catch(e){}
+    }
+    window.mergeClients = function(ids, keepId){
+      if(!canWrite('crm/dup')){ toast('합칠 권한이 없어요', true); return; }
+      var a = String(ids || '').split(',').filter(function(x){ return MID.test(x); }), L = a.map(clientOf).filter(function(c){ return c && !c.deleted; });
+      if(L.length < 2){ toast('합칠 카드가 없어요. 화면을 새로 열어 주세요.', true); render(); return; }
+      var ph = digits(L[0].phone); if(L.some(function(c){ return digits(c.phone) !== ph; })){ toast('연락처가 달라 합칠 수 없어요', true); render(); return; }
+      var keep = clientOf(keepId) || L[0]; if(L.indexOf(keep) < 0) keep = L[0];
+      var others = L.filter(function(c){ return c !== keep; });
+      if(!confirm(keep.bride + ' 신부님 카드 ' + L.length + '개를 ' + keep.id + ' 하나로 합칠까요? (' + others.map(function(c){ return c.id; }).join(', ') + ' 삭제) 예약 · 계약 · 발주 기록은 모두 옮겨지고, 되돌릴 수 없어요.')) return;
+      mergeInto(keep, others);
+      dlog(keep.bride + ' 카드 ' + L.length + '개 병합 → ' + keep.id);
+      save('merge', L.length + '개 카드를 ' + keep.id + '로 합쳤어요');
+    };
+    window.mergeAllDups = function(){
+      if(!canWrite('crm/dup')){ toast('합칠 권한이 없어요', true); return; }
+      var G = groups(); if(!G.length){ toast('합칠 중복이 없어요'); return; }
+      var n = G.reduce(function(s, g){ return s + g.length - 1; }, 0);
+      if(!confirm('연락처 중복 ' + G.length + '건(카드 ' + n + '개)을 추천 카드로 모두 합칠까요? 되돌릴 수 없어요.')) return;
+      G.forEach(function(g){ mergeInto(g[0], g.slice(1)); });
+      dlog('중복 카드 일괄 병합 ' + G.length + '건 · ' + n + '개'); save('merge', G.length + '건 · 카드 ' + n + '개를 합쳤어요');
+    };
+    function card(c, i, gk, w){ var n = refs(c.id), a = custAcc(c.id);
+      return '<label style="display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer">' + (w ? '<input type="radio" name="dk_' + gk + '" value="' + c.id + '"' + (i === 0 ? ' checked' : '') + ' style="margin-top:3px">' : '') +
+        '<span><b>' + esc(c.bride || '(이름 없음)') + '</b>' + (c.groom ? ' · ' + esc(c.groom) : '') + ' <span class="mono">' + c.id + '</span> ' + (agTag(c.agency) || esc(c.src || '')) + (i === 0 ? ' <span class="b">추천</span>' : '') +
+        '<br><small style="color:#8A857C">' + esc(c.stage || '') + (c.wdate ? ' · 예식 ' + esc(c.wdate) : '') + ' · 예약 ' + n.bk + ' · 계약 ' + n.ct + ' · 발주 ' + n.od + (a ? ' · 회원' : '') + (c.created ? ' · 등록 ' + esc(c.created) : '') + '</small></span></label>'; }
+    window.vDup = function(){
+      var G = groups(), w = canWrite('crm/dup');
+      var nameDup = {}; live().forEach(function(c){ var k = nm(c.bride); if(k) (nameDup[k] = nameDup[k] || []).push(c); });
+      var nd = Object.keys(nameDup).filter(function(k){ return nameDup[k].length > 1 && nameDup[k].some(function(c, i, L){ return digits(c.phone) !== digits(L[0].phone); }); });
+      var bad = live().filter(function(c){ return digits(c.phone).length < 9; });
+      return head('DB 중복체크', '연락처가 같은 신부 카드를 찾아 합칩니다. 남길 카드를 고르고 합치기를 누르세요. 삭제한 카드는 검사에서 빠져요.', w && G.length > 1 ? '<button class="btn" onclick="mergeAllDups()">추천대로 모두 합치기</button>' : '') +
+        '<div class="box mb"><h3>연락처 중복 <small>' + G.length + '</small></h3>' + (G.length ? '<div class="bd0"><table class="t">' + G.map(function(g, gi){ var ids = g.map(function(c){ return c.id; }).join(',');
+          return '<tr><td>' + g.map(function(c, i){ return card(c, i, gi, w); }).join('') + '</td><td class="mono">' + esc(g[0].phone) + '</td><td>' + (w ? '<button class="btn sm" onclick="var r=document.querySelector(\'input[name=dk_' + gi + ']:checked\');mergeClients(\'' + ids + '\', r?r.value:\'\')">합치기</button>' : '') + '</td></tr>'; }).join('') + '</table></div>' : '<div class="empty">중복된 연락처가 없어요.</div>') + '</div>' +
+        '<div class="box mb"><h3>동명이인 확인 <small>' + nd.length + '</small></h3>' + (nd.length ? '<div class="bd0"><table class="t">' + nd.map(function(n){ return '<tr><td>' + esc(nameDup[n][0].bride) + '</td><td>' + nameDup[n].map(function(c){ return '<a href="javascript:void 0" onclick="openClient(\'' + c.id + '\')">' + esc(c.phone || '연락처 없음') + ' <span class="mono">' + c.id + '</span></a>'; }).join(' · ') + '</td></tr>'; }).join('') + '</table></div>' : '<div class="empty">동명이인이 없어요.</div>') + '</div>' +
+        '<div class="box"><h3>연락처 확인 필요 <small>' + bad.length + '</small></h3>' + (bad.length ? '<div class="bd0"><table class="t">' + bad.map(function(c){ return '<tr><td><a href="javascript:void 0" onclick="openClient(\'' + c.id + '\')">' + esc(c.bride || '(이름 없음)') + ' <span class="mono">' + c.id + '</span></a></td><td class="mono">' + esc(c.phone || '없음') + '</td></tr>'; }).join('') + '</table></div>' : '<div class="empty">연락처가 빠진 카드가 없어요.</div>') + '</div>';
+    };
+    if(window.VIEWS) VIEWS['crm/dup'] = window.vDup;
+  }
 
   /* ── 위쪽 바로가기 바: 로그인한 직원에게만 ──
      예약 일간 · 대표 · 고객 · 자원 = ERP 화면 이동, 홈페이지 · 웹 예약 = 공개 홈페이지 새 창
