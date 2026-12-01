@@ -352,6 +352,42 @@
     installRegGuard(live, nm);
     installBookForm();
     installUpgrade();
+    installMoneyInputs();
+  }
+
+  /* ── 금액 입력칸: 천 단위 콤마 ──
+     금액 칸(단위가 1,000 이상이거나 이름에 원 · 금액 · 가격 · 단가 등이 들어간 칸)을 글자 칸으로 바꿔 입력하는 동안 1,234,000 처럼 보여 주고,
+     코드가 .value 로 읽을 때는 콤마 없는 숫자를 돌려줌 (기존 계산 · 저장 그대로) */
+  function installMoneyInputs(){
+    var NV = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    var YES = /(\(원\)|원\)|금액|가격|판매가|납품가|단가|매입가|원가|비용|요금|패키지가|고객가|지급액|보증금|위약금|피팅비|한도|포인트|결제|입금|환불|잔금|계약금|수수료(?!율| *%)|가 \*$|가$)/;
+    var NO = /(%|율|%p|벌|며칠|일\)|\(일\)|일수|건\)|\(건\)|인원|횟수|사진|글자|매월|수량|시간|분\b|개수|명\b|기한|기간)/;
+    function fmt(v){ v = String(v == null ? '' : v).replace(/,/g, '').trim(); if(v === '' || v === '-') return v;
+      var m = /^(-?)(\d*)(\.\d*)?$/.exec(v); if(!m) return v; var i = m[2].replace(/^0+(?=\d)/, ''); return m[1] + i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (m[3] || ''); }
+    function labelOf(el){ var f = el.closest('.f'), l = f && f.querySelector('label'); if(l && !l.contains(el)) return l.textContent;
+      var p = el.previousElementSibling; if(p && p.tagName === 'LABEL') return p.textContent;
+      var td = el.closest('td'), tb = td && td.closest('table'); if(td && tb){ var row = td.parentNode, idx = Array.prototype.indexOf.call(row.children, td), hr = tb.querySelector('tr'), th = hr && hr !== row && hr.children[idx]; if(th && th.tagName === 'TH') return th.textContent; }
+      return el.getAttribute('placeholder') || el.getAttribute('aria-label') || ''; }
+    function isMoney(el){ if(el.__d7m != null) return el.__d7m;
+      if(el.getAttribute('data-money') === '1') return true; if(el.getAttribute('data-money') === '0') return false;
+      var st = parseFloat(el.getAttribute('step') || '0'), lb = labelOf(el), lbs = lb.replace(/\(원\)/g, '');
+      if(/(%|율|%p)/.test(lb)) return false;
+      if(st >= 1000) return true;
+      if(YES.test(lb) && !NO.test(lbs)) return true;
+      if(!lb.trim() && Math.abs(+NV.get.call(el) || 0) >= 10000) return true;
+      return false; }
+    function conv(el){ if(el.__d7m != null || el.type !== 'number') return; var m = isMoney(el); el.__d7m = m; if(!m) return;
+      var raw = NV.get.call(el); el.type = 'text'; el.setAttribute('inputmode', 'decimal'); el.setAttribute('autocomplete', 'off'); el.classList.add('d7money');
+      Object.defineProperty(el, 'value', {configurable:true, get:function(){ return NV.get.call(this).replace(/,/g, ''); }, set:function(v){ NV.set.call(this, fmt(v)); }});
+      NV.set.call(el, fmt(raw)); }
+    function scan(root){ if(!root || !root.querySelectorAll) return; if(root.tagName === 'INPUT') conv(root); Array.prototype.forEach.call(root.querySelectorAll('input[type=number]'), conv); }
+    document.addEventListener('input', function(e){ var el = e.target; if(!el || !el.classList || !el.classList.contains('d7money')) return;
+      var s = NV.get.call(el), pos = el.selectionStart, digitsBefore = s.slice(0, pos).replace(/[^\d.-]/g, '').length, clean = s.replace(/[^\d.-]/g, '');
+      var out = fmt(clean); if(out === s) return; NV.set.call(el, out);
+      var k = 0, i = 0; while(i < out.length && k < digitsBefore){ if(/[\d.-]/.test(out[i])) k++; i++; } try{ el.setSelectionRange(i, i); }catch(x){} }, true);
+    var css = document.createElement('style'); css.textContent = '.d7money{text-align:right;font-variant-numeric:tabular-nums}'; document.head.appendChild(css);
+    scan(document.body);
+    new MutationObserver(function(ms){ ms.forEach(function(m){ Array.prototype.forEach.call(m.addedNodes, function(n){ if(n.nodeType === 1) scan(n); }); }); }).observe(document.body, {childList:true, subtree:true});
   }
 
   /* ── 추가상품 = 업그레이드 상품 ──
