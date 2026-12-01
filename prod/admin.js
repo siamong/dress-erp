@@ -380,7 +380,15 @@
       var ct = (DB.contracts || []).filter(function(x){ return x.order === o.id; })[0]; if(!ct) return c;
       var U = o.items.filter(function(it){ return it.type === UPG; }); if(!U.length) return c;
       var sum = 0; ct.items = (ct.items || []).filter(function(it){ return !it.fromOrder; });
-      U.forEach(function(it){ var a = itemCalc(it).sale; sum += a; ct.items.push({t:'업그레이드 · ' + it.name + ((it.qty || 1) > 1 ? ' ×' + it.qty : ''), amt:a, up:true, prod:it.product || it.id || '', fromOrder:true}); });
+      var cw = clientOf(ct.client), due = o.wdate ? addDays(o.wdate, -7) : addDays(TODAY, 7); if(due < TODAY) due = TODAY;
+      ct.pays = (ct.pays || []).filter(function(p){ return !(p.up && p.fromOrder); });
+      U.forEach(function(it){ var k = itemCalc(it), a = k.sale, nm = it.name + ((it.qty || 1) > 1 ? ' ×' + it.qty : ''), pid = uid('UP'); sum += a;
+        /* 파트너사 청구 · 고객 판매가 결제에서 업그레이드 몫을 빼고, 업그레이드는 신부님이 샵에 직접 결제 */
+        var src = (ct.pays || []).filter(function(p){ return !p.done && !p.up && (it.mode === 'supply' ? p.from === 'agency' : p.from === 'bride'); })[0], cut = it.mode === 'supply' ? k.supply : k.sale;
+        if(src){ src.amt = Math.max(0, src.amt - cut); }
+        ct.pays.push({k:'업그레이드', id:pid, up:true, fromOrder:true, from:'bride', to:'shop', amt:a, done:false, at:'', due:due, t:nm});
+        ct.items.push({t:'업그레이드 · ' + nm, amt:a, up:true, prod:it.product || it.id || '', fromOrder:true, pay:pid}); });
+      ct.pays = ct.pays.filter(function(p){ return p.up || p.done || p.amt > 0; });
       ct.base = (ct.base || 0) - sum;
       ct.pkg = o.items.filter(function(it){ return it.type !== UPG; }).map(function(it){ return it.name + ((it.qty || 1) > 1 ? ' ×' + it.qty : ''); }).join(' + ');
       return c;
@@ -404,7 +412,7 @@
       if(!amt){ toast('금액을 입력해 주세요', true); return; }
       var pid = uid('UP'), memo = ((document.getElementById('upm') || {}).value || '').trim(), name = p.name + (qn > 1 ? ' ×' + qn : '');
       ct.items = ct.items || []; ct.items.push({t:'업그레이드 · ' + name, amt:amt, up:true, prod:p.id, pay:pid, at:nowStr(), memo:memo});
-      ct.pays = ct.pays || []; ct.pays.push({k:'업그레이드', id:pid, up:true, from:'bride', amt:amt, done:done, at:done ? TODAY : '', due:(document.getElementById('upd') || {}).value || '', t:name});
+      ct.pays = ct.pays || []; ct.pays.push({k:'업그레이드', id:pid, up:true, from:'bride', to:'shop', amt:amt, done:done, at:done ? TODAY : '', due:(document.getElementById('upd') || {}).value || '', t:name});
       ct.total = (ct.total || 0) + amt;
       var c = clientOf(ct.client); try{ cHist(ct.client, '계약', '업그레이드 추가 · ' + name + ' · ' + won(amt) + '원' + (done ? ' · 입금 확인' : '')); }catch(e){}
       dlog((c ? c.bride : '') + ' 업그레이드 추가 · ' + name + ' ' + won(amt) + '원');
@@ -413,7 +421,7 @@
     window.d7UpDel = function(ctid, i){
       if(!canWrite('est')){ toast('계약을 바꿀 권한이 없어요', true); return; }
       var ct = (DB.contracts || []).filter(function(x){ return x.id === ctid; })[0], it = ct && ct.items[i]; if(!it || !isUpItem(it)) return;
-      if(!it.pay){ toast(it.fromOrder ? '발주로 들어온 업그레이드예요 · 발주에서 바꿔 주세요' : '드레스 선택으로 정해진 업그레이드예요 · 드레스 칸에서 바꿔 주세요', true); return; }
+      if(!it.pay || it.fromOrder){ toast(it.fromOrder ? '발주로 들어온 업그레이드예요 · 발주에서 바꿔 주세요' : '드레스 선택으로 정해진 업그레이드예요 · 드레스 칸에서 바꿔 주세요', true); return; }
       var pay = it.pay && (ct.pays || []).filter(function(p){ return p.id === it.pay; })[0];
       if(pay && pay.done){ toast('이미 입금된 업그레이드예요 · 환불 처리 후 지워 주세요', true); return; }
       if(!confirm(it.t + ' (' + won(it.amt) + '원)을 계약에서 뺄까요?')) return;
@@ -424,11 +432,11 @@
     function upBox(ct){
       var w = canWrite('est'), L = (ct.items || []).map(function(it, i){ return {it:it, i:i}; }).filter(function(x){ return isUpItem(x.it); });
       var sum = L.reduce(function(s, x){ return s + (x.it.amt || 0); }, 0), unpaid = (ct.pays || []).filter(function(p){ return p.up && !p.done; }).reduce(function(s, p){ return s + p.amt; }, 0);
-      return '<div class="d7up" style="margin-top:10px;padding:10px 12px;border:1px solid var(--mist);border-radius:8px"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1">업그레이드 상품 <small style="color:#8A857C">' + L.length + '건 · ' + won(sum) + '원' + (unpaid ? ' · 미수 ' + won(unpaid) + '원' : '') + '</small></b>' + (w ? '<button class="btn sm" onclick="d7UpAdd(\'' + ct.id + '\')">+ 업그레이드 추가</button>' : '') + '</div>' +
+      return '<div class="d7up" style="margin-top:10px;padding:10px 12px;border:1px solid var(--mist);border-radius:8px"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1">업그레이드 상품 <small style="color:#8A857C">' + L.length + '건 · ' + won(sum) + '원' + (unpaid ? ' · 미수 ' + won(unpaid) + '원' : '') + '</small></b>' + (w ? '<button class="btn sm" onclick="d7UpAdd(\'' + ct.id + '\')">+ 업그레이드 추가</button>' : '') + '</div>' + '<p style="font-size:11.5px;color:#8A857C;margin:2px 0 0">추가상품(업그레이드)은 벨에포크가 신부님께 직접 받아요. 파트너사 정산과 따로 관리돼요.</p>' +
         (L.length ? L.map(function(x){ var it = x.it, pay = it.pay && (ct.pays || []).filter(function(p){ return p.id === it.pay; })[0];
           return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--mist);font-size:13px"><span style="flex:1">' + esc(String(it.t).replace(/^업그레이드 · /, '')) + (it.memo ? ' <small style="color:#8A857C">' + esc(it.memo) + '</small>' : '') + '</span><span class="mono">' + won(it.amt) + '원</span>' +
             (pay ? (pay.done ? '<span class="b ok">입금 ' + esc(pay.at || '') + '</span>' : '<span class="b warn">예정 ' + esc(pay.due || '') + '</span>') : '<span class="b">' + (it.fromOrder ? '발주 포함' : '계약 포함') + '</span>') +
-            (w && pay && !pay.done ? '<button class="btn g sm" onclick="d7UpDel(\'' + ct.id + '\',' + x.i + ')">빼기</button>' : '') + '</div>'; }).join('') : '<p style="font-size:12.5px;color:#8A857C;margin:6px 0 0">아직 업그레이드가 없어요. 라인 업그레이드 · 2부 드레스 · 헬퍼 연장 같은 추가 상품을 여기서 넣어요.</p>') + '</div>';
+            (w && pay && !pay.done && !it.fromOrder ? '<button class="btn g sm" onclick="d7UpDel(\'' + ct.id + '\',' + x.i + ')">빼기</button>' : '') + '</div>'; }).join('') : '<p style="font-size:12.5px;color:#8A857C;margin:6px 0 0">아직 업그레이드가 없어요. 라인 업그레이드 · 2부 드레스 · 헬퍼 연장 같은 추가 상품을 여기서 넣어요.</p>') + '</div>';
     }
     var _oc = window.openClient;
     if(_oc) window.openClient = function(id){
@@ -453,6 +461,56 @@
         return '<tr class="ck" onclick="openClient(\'' + ct.client + '\')"><td class="mono">' + ct.id + '</td><td class="mono">' + ct.date + '</td><td>' + (c ? esc(c.bride) + ' ' + agTag(c.agency) : '') + '</td><td>' + (c ? esc(c.src || '') : '') + '</td><td>' + (c && c.wdate ? fmtD(c.wdate) : '-') + '</td><td class="num">' + won(ct.base) + '</td><td class="num">' + (u ? won(u) + (ud ? '<br><small style="color:#A2412B">미수 ' + won(ud) + '</small>' : '') : '-') + '</td><td class="num">' + (etcOf(ct) ? won(etcOf(ct)) : '-') + '</td><td class="num"><b>' + won(ct.total) + '</b></td><td class="num">' + won(pd) + '</td><td>' + (open.length ? '<span class="b ' + (open[0].due && dday(open[0].due) < 0 ? 'bad' : 'warn') + '">' + won(od) + (open[0].due ? ' · ' + String(open[0].due).slice(5) : '') + '</span>' : '<span class="b ok">완납</span>') + '</td><td>' + stBadge(ct.st) + '</td></tr>'; }).join('') + '</table></div></div>';
     };
     if(window.VIEWS) VIEWS['est/contract'] = window.vContracts;
+
+    /* 정산 › 추가상품 정산: 업그레이드 결제 목록 (샵 직접 수납) */
+    var UPF = {ym:'', st:'', q:''};
+    window.d7UpF = function(k, v){ UPF[k] = v; render(); };
+    function upRows(){ var R = [];
+      (DZ().contracts || []).forEach(function(ct){ var c = clientOf(ct.client);
+        (ct.items || []).forEach(function(it){ if(!isUpItem(it)) return; var pay = it.pay && (ct.pays || []).filter(function(p){ return p.id === it.pay; })[0];
+          var st = pay ? (pay.done ? '입금' : (pay.due && pay.due < TODAY ? '연체' : '미수')) : '계약 포함';
+          R.push({ct:ct, c:c, it:it, pay:pay, st:st, name:String(it.t).replace(/^업그레이드 · /, ''), date:(pay && pay.done ? pay.at : '') || (it.at || ct.date || '').slice(0, 10), via:c && c.agency ? ((agencyOf(c.agency) || {}).name || '파트너사') : '직접'}); }); });
+      return R.sort(function(a, b){ return a.date < b.date ? 1 : -1; }); }
+    window.d7UpPay = function(ctid, pid){ var ct = (DB.contracts || []).filter(function(x){ return x.id === ctid; })[0], i = ct ? ct.pays.findIndex(function(p){ return p.id === pid; }) : -1; if(i < 0) return;
+      if(!confirm((ct.pays[i].t || '업그레이드') + ' ' + won(ct.pays[i].amt) + '원 입금을 확인할까요?')) return; payDone(ctid, i); };
+    window.vUpgrades = function(){
+      var all = upRows(), L = all.filter(function(r){ if(UPF.ym && r.date.slice(0, 7) !== UPF.ym) return false; if(UPF.st && r.st !== UPF.st && !(UPF.st === '미수' && r.st === '연체')) return false; if(UPF.q && ((r.c ? r.c.bride + r.c.phone : '') + r.name).indexOf(UPF.q) < 0) return false; return true; });
+      var sum = function(A, f){ return A.reduce(function(s, r){ return s + (f ? (f(r) ? r.it.amt : 0) : r.it.amt); }, 0); };
+      var tot = sum(L), paid = sum(L, function(r){ return r.st === '입금'; }), due = sum(L, function(r){ return r.st === '미수' || r.st === '연체'; }), late = sum(L, function(r){ return r.st === '연체'; });
+      var byP = {}; L.forEach(function(r){ var k = r.name.replace(/ ×\d+$/, ''); byP[k] = byP[k] || {n:0, a:0, p:0}; byP[k].n++; byP[k].a += r.it.amt; if(r.st === '입금') byP[k].p += r.it.amt; });
+      var yms = {}; all.forEach(function(r){ if(r.date) yms[r.date.slice(0, 7)] = 1; });
+      var w = canWrite('stl') || canWrite('est');
+      var h = head('추가상품 정산', '업그레이드(추가상품)는 벨에포크가 신부님께 직접 받아요. 파트너사 정산과 따로 모아 보고, 입금 확인 · 미수 관리를 해요.',
+        '<button class="btn g" onclick="d7UpCsv()">엑셀(CSV)</button>');
+      h += '<div class="kpis" style="grid-template-columns:repeat(4,1fr)">' + [['업그레이드 매출', won(tot) + '원', L.length + '건'], ['입금 완료', won(paid) + '원', tot ? Math.round(paid / tot * 100) + '%' : '-'], ['미수', won(due) + '원', '예정 포함'], ['연체', won(late) + '원', '결제 예정일 지남']].map(function(x){ return '<div class="kpi"><label>' + x[0] + '</label><b>' + x[1] + '</b><small>' + x[2] + '</small></div>'; }).join('') + '</div>';
+      h += '<div class="flt" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0"><select class="inp" onchange="d7UpF(\'ym\',this.value)">' + opts([['', '전체 기간']].concat(Object.keys(yms).sort().reverse().map(function(m){ return [m, m.replace('-', '년 ') + '월']; })), UPF.ym) + '</select>' +
+        ['', '미수', '연체', '입금', '계약 포함'].map(function(s){ return '<button class="btn sm ' + (UPF.st === s ? '' : 'g') + '" onclick="d7UpF(\'st\',\'' + s + '\')">' + (s || '전체') + '</button>'; }).join('') +
+        '<input class="inp" placeholder="신부 · 연락처 · 상품" value="' + esc(UPF.q) + '" onkeydown="if(event.key===\'Enter\')d7UpF(\'q\',this.value)" style="width:200px;margin-left:auto"></div>';
+      h += '<div class="grid2" style="gap:12px;align-items:start"><div class="box bd0"><div class="tw"><table class="t"><tr><th>일자</th><th>고객</th><th>경로</th><th>추가상품</th><th class="num">금액</th><th>결제 예정</th><th>상태</th><th></th></tr>' +
+        (L.length ? L.map(function(r){ var b = {입금:'ok', 미수:'warn', 연체:'bad'}[r.st] || '';
+          return '<tr><td class="mono">' + esc(r.date) + '</td><td><a onclick="openClient(\'' + r.ct.client + '\')"><b>' + esc(r.c ? r.c.bride : r.ct.client) + '</b></a> <small class="mono">' + r.ct.id + '</small></td><td>' + esc(r.via) + '</td><td>' + esc(r.name) + (r.it.memo ? ' <small style="color:#8A857C">' + esc(r.it.memo) + '</small>' : '') + '</td><td class="num">' + won(r.it.amt) + '</td><td class="mono">' + esc(r.pay ? (r.pay.due || '') : '') + '</td><td><span class="b ' + b + '">' + r.st + (r.st === '입금' && r.pay.at ? ' ' + esc(r.pay.at) : '') + '</span></td><td>' + (w && r.pay && !r.pay.done ? '<button class="btn sm" onclick="d7UpPay(\'' + r.ct.id + '\',\'' + r.pay.id + '\')">입금 확인</button>' : '') + '</td></tr>'; }).join('') : '<tr><td colspan="8"><div class="empty">추가상품 결제가 없어요.</div></td></tr>') + '</table></div></div>' +
+        '<div class="box"><h3>상품별</h3><div class="bd0"><table class="t"><tr><th>추가상품</th><th class="num">건수</th><th class="num">매출</th><th class="num">입금</th></tr>' + (Object.keys(byP).length ? Object.keys(byP).sort(function(a, b){ return byP[b].a - byP[a].a; }).map(function(k){ return '<tr><td>' + esc(k) + '</td><td class="num">' + byP[k].n + '</td><td class="num">' + won(byP[k].a) + '</td><td class="num">' + won(byP[k].p) + '</td></tr>'; }).join('') : '<tr><td colspan="4" class="empty">-</td></tr>') + '</table></div></div></div>';
+      return h;
+    };
+    window.d7UpCsv = function(){ var rows = [['일자', '계약번호', '신부', '연락처', '경로', '추가상품', '금액', '결제 예정일', '상태', '입금일', '메모']];
+      upRows().forEach(function(r){ rows.push([r.date, r.ct.id, r.c ? r.c.bride : '', r.c ? r.c.phone : '', r.via, r.name, r.it.amt, r.pay ? r.pay.due || '' : '', r.st, r.pay && r.pay.done ? r.pay.at || '' : '', r.it.memo || '']); });
+      csvDownload('추가상품정산', rows); };
+    if(window.VIEWS) VIEWS['stl/upgrade'] = window.vUpgrades;
+    if(typeof MENU !== 'undefined') MENU.forEach(function(m){ if(m.k === 'stl' && m.subs && !m.subs.some(function(s){ return s[0] === 'upgrade'; })){ var i = m.subs.findIndex(function(s){ return s[0] === 'partner'; }); m.subs.splice(i >= 0 ? i + 1 : m.subs.length, 0, ['upgrade', '추가상품 정산']); } });
+
+    /* 고객 검색: 신규 · 상담중 · 계약 고객으로 나눠 보기 */
+    window.d7Grp = function(c){ if(contractOf(c.id)) return '계약';
+      var B = (DB.bookings || []).filter(function(b){ return b.client === c.id && b.st !== '취소'; });
+      return B.some(function(b){ return b.visited || b.st === '완료'; }) || (c.hist || []).some(function(x){ return x.kind === '상담'; }) || B.length ? '상담' : '신규'; };
+    var GRP = [['', '전체'], ['신규', '신규'], ['상담', '상담중'], ['계약', '계약 고객']];
+    var _cr = window.custRows;
+    if(_cr) window.custRows = function(){ var L = _cr.apply(this, arguments); return CS.grp ? L.filter(function(c){ return d7Grp(c) === CS.grp; }) : L; };
+    var _vcs = window.VIEWS && VIEWS['crm/search'];
+    if(_vcs){ VIEWS['crm/search'] = function(){ var r = _vcs.apply(this, arguments); if(typeof r !== 'string' || CS.tab === 'res') return r;
+      var cnt = {'':0, 신규:0, 상담:0, 계약:0}; (DB.clients || []).forEach(function(c){ if(c.deleted) return; cnt['']++; cnt[d7Grp(c)]++; });
+      var bar = '<div class="d7grp" style="display:flex;gap:6px;align-items:center;margin:10px 0">' + GRP.map(function(g){ var on = (CS.grp || '') === g[0]; return '<button class="btn sm ' + (on ? '' : 'g') + '" onclick="CS.grp=\'' + g[0] + '\';CS.page=1;render()">' + g[1] + ' <b>' + cnt[g[0]] + '</b></button>'; }).join('') +
+        '<small style="color:#8A857C;margin-left:8px">신규 = 예약 · 상담 전 · 상담중 = 예약 · 방문했지만 계약 전 · 계약 고객 = 계약 있음 · 고객을 누르면 고객카드가 열려요</small></div>';
+      var i = r.indexOf('<div class="sf6'); return i >= 0 ? r.slice(0, i) + bar + r.slice(i) : r; }; }
   }
 
   /* ── 예약등록 창: 예약 경로 선택 + 날짜 · 시간에 맞춘 피팅룸 빈 칸 표시 ── */
