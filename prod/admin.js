@@ -298,7 +298,8 @@
   }
 
   /* ── 1차 출시에서 쓰지 않는 메뉴: 메뉴에서 빼고, 주소로도 못 들어가게 ── */
-  var HIDE = {
+  /* 테스트 운영(CFG.test)에서는 모든 메뉴를 켬. 실제 오픈 때 test:false 로 바꾸면 아래 목록이 다시 숨겨짐 */
+  var HIDE = CFG.test ? {} : {
     ptn:'*', crt:'*',
     chat:['planner','partner','cust','shared','dev'],
     room:['board'],
