@@ -348,6 +348,88 @@
         '<div class="box"><h3>연락처 확인 필요 <small>' + bad.length + '</small></h3>' + (bad.length ? '<div class="bd0"><table class="t">' + bad.map(function(c){ return '<tr><td><a href="javascript:void 0" onclick="openClient(\'' + c.id + '\')">' + esc(c.bride || '(이름 없음)') + ' <span class="mono">' + c.id + '</span></a></td><td class="mono">' + esc(c.phone || '없음') + '</td></tr>'; }).join('') + '</table></div>' : '<div class="empty">연락처가 빠진 카드가 없어요.</div>') + '</div>';
     };
     if(window.VIEWS) VIEWS['crm/dup'] = window.vDup;
+    installRegGuard(live, nm);
+  }
+
+  /* ── 고객 등록 때 중복 검증 ──
+     예약 등록 · 발주 등록 · 플래너 예약 · 고객카드 연락처 수정에서, 이미 등록된 고객이면 확인을 받고 진행 */
+  function installRegGuard(live, nm){
+    function info(c){ return c.bride + ' (' + c.id + (c.stage ? ' · ' + c.stage : '') + (c.wdate ? ' · 예식 ' + c.wdate : '') + ' · ' + (c.phone || '연락처 없음') + ')'; }
+    /* true = 그대로 진행. pickedId = 화면에서 이미 고른 기존 카드 */
+    function guard(bride, phone, pickedId, staff){
+      if(pickedId) return true;
+      var ex = clientByPhone(phone), b = nm(bride);
+      if(ex){
+        if(!staff) return confirm('이미 등록된 연락처예요. 기존 신부 카드에 이어서 등록할까요?');
+        return confirm('이미 등록된 고객이에요 · ' + info(ex) + '.' + (b && nm(ex.bride) !== b ? ' 입력한 이름(' + bride + ')과 등록된 이름이 달라요.' : '') + ' 새 카드를 만들지 않고 이 카드에 이어서 등록할까요?');
+      }
+      if(!staff || !b) return true;
+      var same = live().filter(function(c){ return nm(c.bride) === b; });
+      if(!same.length) return true;
+      return confirm('같은 이름의 고객이 이미 있어요 · ' + same.slice(0, 3).map(info).join(', ') + (same.length > 3 ? ' 외 ' + (same.length - 3) + '명' : '') + '. 연락처가 다른 분이면 확인을 눌러 새로 등록하세요. 같은 분이면 취소하고 기존 고객을 골라 주세요.');
+    }
+    /* 예약 등록(+ 새 고객카드) */
+    var _saveBF = window.saveBF;
+    if(_saveBF) window.saveBF = function(){
+      var g = function(i){ var e = document.getElementById(i); return e ? e.value.trim() : ''; }, bride = g('fbride'), phone = g('fphone');
+      var b = BF.id ? (DB.bookings || []).filter(function(x){ return x.id === BF.id; })[0] : null;
+      var picked = BF.cid || (b && b.client);
+      if(bride && digits(phone).length >= 10 && !picked){
+        if(!guard(bride, phone, '', true)) return;
+        /* 기존 카드에 이어서 등록: 등록된 이름 · 카드를 그대로 씀 */
+        var ex = clientByPhone(phone); if(ex){ BF.cid = ex.id; var fb = document.getElementById('fbride'); if(fb) fb.value = ex.bride; var fp = document.getElementById('fphone'); if(fp && ex.phone) fp.value = ex.phone; }
+      }
+      return _saveBF.apply(this, arguments);
+    };
+    /* 예약 등록: 연락처를 치면 바로 기존 고객을 알려 줌 */
+    document.addEventListener('input', function(e){
+      var t = e.target; if(!t || t.id !== 'fphone' || (typeof BF !== 'undefined' && BF.cid)) return;
+      var el = document.getElementById('custres'); if(!el) return;
+      var ex = digits(t.value).length >= 10 ? clientByPhone(t.value) : null;
+      if(!ex){ if(el.getAttribute('data-dup')){ el.removeAttribute('data-dup'); el.classList.remove('on'); } return; }
+      el.setAttribute('data-dup', '1');
+      el.innerHTML = '<p style="color:#B4533C">이미 등록된 연락처예요. 눌러서 기존 고객으로 선택하세요.</p><a onclick="pickCust(\'' + ex.id + '\')"><b>' + esc(ex.bride) + '</b> ' + esc(ex.phone) + '<small>' + esc(ex.stage || '') + ' · 본식 ' + esc(ex.wdate || '미정') + '</small></a>';
+      el.classList.add('on');
+    });
+    /* 기존고객 찾기: 하이픈 없이 친 번호도 찾기 */
+    var _cl = window.custLookup;
+    if(_cl) window.custLookup = function(q, force){ var d = digits(q || '');
+      if(d.length >= 4 && !/[^\d\s-]/.test(q || '')){ var el = document.getElementById('custres'); if(!el) return;
+        var L = live().filter(function(c){ return digits(c.phone).indexOf(d) >= 0; }).slice(0, 8);
+        el.innerHTML = L.length ? L.map(function(c){ return '<a onclick="pickCust(\'' + c.id + '\')"><b>' + esc(c.bride) + '</b> ' + esc(c.phone) + '<small>본식 ' + esc(c.wdate || '미정') + '</small></a>'; }).join('') : '<p>일치하는 고객이 없어요. 새 고객으로 등록됩니다.</p>';
+        el.classList.add('on'); return; }
+      return _cl.apply(this, arguments); };
+    /* 발주 등록 */
+    var AOPICK = '';
+    var _aoFill = window.aoFill; if(_aoFill) window.aoFill = function(c){ AOPICK = c && c.id || ''; return _aoFill.apply(this, arguments); };
+    var _aoSave = window.aoSave;
+    if(_aoSave) window.aoSave = function(){
+      var v = function(i){ var e = document.getElementById(i); return e ? e.value.trim() : ''; }, bride = v('ob'), phone = v('op');
+      var picked = AOPICK && clientOf(AOPICK), keep = picked && digits(picked.phone) === digits(phone) ? AOPICK : '';
+      if(bride && digits(phone).length >= 10 && !guard(bride, phone, keep, true)) return;
+      return _aoSave.apply(this, arguments);
+    };
+    /* 플래너 · 파트너사 예약(새 신부) */
+    var _pBook = window.pBook;
+    if(_pBook) window.pBook = function(){
+      var r = _pBook.apply(this, arguments), ok = document.getElementById('pok'); if(!ok || ok.__dupg) return r;
+      var f = ok.onclick; ok.__dupg = true;
+      ok.onclick = function(){ var pc = document.getElementById('pc'), nb = document.getElementById('pnb'), np = document.getElementById('pnp');
+        if(!(pc && pc.value) && nb && np){ var ex = clientByPhone(np.value), u = me();
+          if(ex && !(ex.agency && u && ex.agency !== u.agency) && !guard(nb.value, np.value, '', !!(ex.agency && u && ex.agency === u.agency))) return; }
+        return f.apply(this, arguments); };
+      return r;
+    };
+    /* 고객카드에서 연락처를 바꿀 때 */
+    var _saveClient = window.saveClient;
+    if(_saveClient) window.saveClient = function(id){
+      var p = document.getElementById('cp'), c = clientOf(id);
+      if(p && c && digits(p.value) !== digits(c.phone) && digits(p.value).length >= 9){
+        var ex = clientByPhone(p.value);
+        if(ex && ex.id !== id && !confirm('이 연락처는 다른 고객 카드에 이미 있어요 · ' + info(ex) + '. 그래도 저장할까요? 같은 분이면 고객관리 › DB 중복체크에서 합칠 수 있어요.')) return;
+      }
+      return _saveClient.apply(this, arguments);
+    };
   }
 
   /* ── 위쪽 바로가기 바: 로그인한 직원에게만 ──
