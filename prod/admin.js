@@ -349,6 +349,65 @@
     };
     if(window.VIEWS) VIEWS['crm/dup'] = window.vDup;
     installRegGuard(live, nm);
+    installBookForm();
+  }
+
+  /* ── 예약등록 창: 예약 경로 선택 + 날짜 · 시간에 맞춘 피팅룸 빈 칸 표시 ── */
+  function installBookForm(){
+    var ROUTES = [['워크인', '워크인'], ['거래처', '파트너사'], ['웹사이트', '홈페이지'], ['인스타그램', '인스타그램'], ['전화', '전화'], ['소개', '지인 소개']];
+    var BS = {manual:false};
+    function q(s, r){ return (r || document).querySelector(s); }
+    function qa(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+    function setRoute(v, manual){ qa('#fsrc button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v') === v); }); if(manual) BS.manual = true; }
+    window.d7SetRoute = function(v){ setRoute(v, true); try{ BF.dirty = true; }catch(e){} };
+    function curRoute(){ var b = q('#fsrc button.on'); return b ? b.getAttribute('data-v') : ''; }
+    function dur(){ var r = qa('input[name=bdur]').filter(function(x){ return x.checked; })[0]; if(!r) return 60; return r.value === 'x' ? (+(q('#bdurx') || {}).value || 60) : +r.value; }
+    function slots(){
+      var d = (q('#fdate') || {}).value, t = (q('#ftime') || {}).value, ex = BF.id || null, L = qa('input[name=froom]'); if(!L.length) return;
+      var free = [];
+      L.forEach(function(x){ var lab = x.closest('label') || x.parentNode, tag = lab.querySelector('.d7slot');
+        if(!tag){ tag = document.createElement('small'); tag.className = 'd7slot'; tag.style.cssText = 'margin-left:4px;font-size:11px;padding:1px 6px;border-radius:9px'; lab.appendChild(tag); }
+        var bk = d && t ? bookingAt(d, t, x.value, ex, dur()) : null, tk = !bk && d && t && typeof taskAt === 'function' ? taskAt(d, t, x.value, dur()) : null;
+        if(!d || !t){ tag.textContent = ''; x.disabled = false; return; }
+        if(bk || tk){ tag.textContent = bk ? '예약 있음 · ' + (bk.bride || '') + ' ' + (bk.time || '') : '업무 · ' + (tk.title || ''); tag.style.background = '#F6E3DE'; tag.style.color = '#A2412B'; x.disabled = true; lab.style.opacity = '.55'; }
+        else { var po = typeof slotOpen === 'function' ? slotOpen('pl', d, t, x.value) : true; tag.textContent = '비어 있음' + (po ? '' : ' · 플래너 미오픈'); tag.style.background = '#E4F0E6'; tag.style.color = '#2F6B3D'; x.disabled = false; lab.style.opacity = ''; free.push(x); }
+      });
+      var cur = L.filter(function(x){ return x.checked; })[0];
+      if((!cur || cur.disabled) && free.length) free[0].checked = true;
+      var note = q('#d7slotnote'); if(!note){ note = document.createElement('div'); note.id = 'd7slotnote'; note.style.cssText = 'font-size:12px;margin:4px 0 0;color:#8A857C'; var last = L[L.length - 1], row = last.closest('.r'); if(row) row.appendChild(note); }
+      note.textContent = !d || !t ? '' : free.length ? (isOpenDay(d) ? '' : '휴무일이에요 · ') + fmtD(d) + ' ' + t + ' 빈 피팅룸 ' + free.length + '곳' : fmtD(d) + ' ' + t + '에는 빈 피팅룸이 없어요 · 시간을 바꿔 주세요';
+      note.style.color = free.length ? '#8A857C' : '#A2412B';
+    }
+    var _bf = window.bookingForm;
+    if(_bf) window.bookingForm = function(id, pre){
+      var r = _bf.apply(this, arguments), row = q('#fprow'); if(!row || q('#fsrc')) return r;
+      BS.manual = false;
+      var b = id ? (DB.bookings || []).filter(function(x){ return x.id === id; })[0] : null, c = b && b.client ? clientOf(b.client) : null;
+      var ct = (q('#fctype button.on') || {}).textContent || '워크인';
+      var v = (b && b.src) || (c && c.src) || (ct === '플래너' ? '거래처' : '워크인'); if(v === '플래너') v = '거래처';
+      if(!ROUTES.some(function(x){ return x[0] === v; })) ROUTES.push([v, v]);
+      var el = document.createElement('div'); el.className = 'r'; el.id = 'fsrcrow';
+      el.innerHTML = '<label>예약 경로</label><div class="seg6" id="fsrc">' + ROUTES.map(function(x){ return '<button type="button" data-v="' + esc(x[0]) + '" onclick="d7SetRoute(this.getAttribute(\'data-v\'))">' + esc(x[1]) + '</button>'; }).join('') + '</div>';
+      row.parentNode.insertBefore(el, row); setRoute(v, !!b);
+      var md = q('#modal .mdl'); if(md && !md.__d7slot){ md.__d7slot = true;
+        var later = function(){ setTimeout(slots, 0); };
+        md.addEventListener('change', later); md.addEventListener('input', function(e){ if(e.target && /^(fdate|ftime|bdurx)$/.test(e.target.id)) later(); });
+        md.addEventListener('click', function(e){ if(e.target && e.target.closest && e.target.closest('#ftype, #fst, .bdur')) later(); }); }
+      slots();
+      return r;
+    };
+    var _sc = window.setCtype;
+    if(_sc) window.setCtype = function(x){ var r = _sc.apply(this, arguments); if(!BS.manual) setRoute(x === '플래너' ? '거래처' : '워크인', false); return r; };
+    var _save = window.saveBF;
+    if(_save) window.saveBF = function(){
+      var route = curRoute(), n0 = (DB.bookings || []).length, c0 = (DB.clients || []).length, bid = BF.id;
+      var r = _save.apply(this, arguments);
+      if(route){
+        var b = bid ? (DB.bookings || []).filter(function(x){ return x.id === bid; })[0] : (DB.bookings.length > n0 ? DB.bookings[DB.bookings.length - 1] : null);
+        if(b && b.src !== route){ b.src = route; var c = clientOf(b.client); if(c && (DB.clients.length > c0 || !c.src || c.src === '플래너')) c.src = route; Store.save('bf-src'); }
+      }
+      return r;
+    };
   }
 
   /* ── 고객 등록 때 중복 검증 ──
