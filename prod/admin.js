@@ -353,6 +353,117 @@
     installBookForm();
     installUpgrade();
     installMoneyInputs();
+    installPayments();
+  }
+
+  /* ── 결제 수단(통장입금 · 카드 · 현금 · 간편결제) · 카드 수수료 · 월별 통합 정산 ──
+     · 계약 결제 줄(계약금 · 잔금 · 업그레이드 · 거래처 청구)의 '입금 확인' → 결제 수단 · 받은 날 · 카드사 · 수수료율을 받아 기록
+     · 피팅비 결제도 결제마다 수단 · 수수료를 따로 기록(f.rcpts)
+     · 정산 › 월별 통합 정산: 고객 수납(통장 · 카드 · 현금) − 카드 수수료 = 실수령, + 거래처 수금 − 지급(입출금 장부) = 순현금, 월 마감 */
+  var PAYM = ['통장입금', '카드', '현금', '간편결제'], CARDS = ['신한', '삼성', '현대', 'KB국민', '롯데', '하나', '우리', 'BC', 'NH농협', '기타'];
+  function cardRate(){ var r = DB.shop && DB.shop.cardRate; return r == null ? 2.5 : +r; }
+  function normM(m){ m = String(m || ''); if(!m || /계좌|통장|이체|무통장/.test(m)) return '통장입금'; if(/간편/.test(m)) return '간편결제'; if(/카드/.test(m)) return '카드'; if(/현금/.test(m)) return '현금'; if(/상계/.test(m)) return '상계'; return m; }
+  function hasFee(m){ return m === '카드' || m === '간편결제'; }
+  function installPayments(){
+    var _pd = window.payDone;
+    window.payDone = function(ctid, i){
+      var ct = (DZ().contracts || []).filter(function(x){ return x.id === ctid; })[0], p = ct && ct.pays[i]; if(!p) return;
+      if(p.done){ toast('이미 입금 확인한 결제예요', true); return; }
+      var c = clientOf(ct.client), agency = p.from === 'agency', m0 = '통장입금', r0 = cardRate(); window.__pmBack = OPEN && OPEN.kind === 'c' ? ct.client : null;
+      modal('입금 확인 · ' + esc(c ? c.bride : '') + ' · ' + esc(p.t || p.k),
+        '<div class="frm"><div class="f w"><div class="okbox" style="margin:0">' + esc(p.k) + (p.t ? ' · ' + esc(p.t) : '') + ' · <b>' + won(p.amt) + '원</b>' + (p.due ? ' · 예정일 ' + esc(p.due) : '') + (agency ? ' · 파트너사가 보내는 돈' : ' · 신부님이 보내는 돈') + '</div></div>' +
+        '<div class="f w"><label>결제 수단</label><div class="seg6" id="pm_m">' + PAYM.map(function(m){ return '<button type="button" class="' + (m === m0 ? 'on' : '') + '" data-m="' + m + '" onclick="d7PmSet(\'' + m + '\')">' + m + '</button>'; }).join('') + '</div></div>' +
+        '<div class="f"><label>받은 날</label><input class="inp" type="date" id="pm_d" value="' + TODAY + '" max="' + TODAY + '"></div><div class="f"><label>받은 금액 (원)</label><input class="inp" type="number" step="1000" id="pm_a" value="' + p.amt + '" oninput="d7PmCalc()"></div>' +
+        '<div class="f d7card"><label>카드사</label><select class="inp" id="pm_c">' + opts(CARDS, '신한') + '</select></div><div class="f d7card"><label>카드 수수료율 (%)</label><input class="inp" type="number" step="0.01" id="pm_r" value="' + r0 + '" oninput="d7PmCalc()"></div>' +
+        '<div class="f w d7card"><div id="pm_fee" class="okbox" style="margin:0"></div></div>' +
+        '<div class="f w"><label>메모</label><input class="inp" id="pm_o" placeholder="입금자명 · 승인번호 · 할부 등"></div></div>',
+        '<button class="btn g" onclick="' + (OPEN && OPEN.kind === 'c' ? 'openClient(\'' + ct.client + '\')' : 'closeDw()') + '">취소</button><button class="btn" onclick="d7PmSave(\'' + ctid + '\',' + i + ')">입금 확인</button>');
+      d7PmSet(m0);
+    };
+    window.d7PmSet = function(m){ Array.prototype.forEach.call(document.querySelectorAll('#pm_m button'), function(b){ b.classList.toggle('on', b.getAttribute('data-m') === m); });
+      Array.prototype.forEach.call(document.querySelectorAll('.d7card'), function(e){ e.style.display = hasFee(m) ? '' : 'none'; }); d7PmCalc(); };
+    window.d7PmCalc = function(){ var el = document.getElementById('pm_fee'); if(!el) return; var a = +(document.getElementById('pm_a') || {}).value || 0, r = +(document.getElementById('pm_r') || {}).value || 0, fee = Math.round(a * r / 100);
+      el.innerHTML = '카드 수수료 <b>' + won(fee) + '원</b> · 실입금 <b>' + won(a - fee) + '원</b> <small>(카드사에서 보통 2~3영업일 뒤 통장으로 들어와요)</small>'; };
+    window.d7PmSave = function(ctid, i){
+      var ct = (DZ().contracts || []).filter(function(x){ return x.id === ctid; })[0], p = ct && ct.pays[i]; if(!p || p.done) return;
+      var m = (document.querySelector('#pm_m button.on') || {}).getAttribute ? document.querySelector('#pm_m button.on').getAttribute('data-m') : '통장입금';
+      var d = (document.getElementById('pm_d') || {}).value || TODAY, a = Math.max(0, +(document.getElementById('pm_a') || {}).value || 0);
+      if(!a){ toast('받은 금액을 넣어 주세요', true); return; } if(d > TODAY){ toast('받은 날은 오늘 이후일 수 없어요', true); return; }
+      if(a < p.amt && !confirm('예정 금액(' + won(p.amt) + '원)보다 적게 받았어요. 받은 ' + won(a) + '원만 입금 확인하고, 남은 ' + won(p.amt - a) + '원은 새 결제 줄로 남길까요?')) return;
+      if(a > p.amt){ toast('예정 금액보다 많이 받을 수는 없어요 · 금액을 확인해 주세요', true); return; }
+      var rate = hasFee(m) ? (+(document.getElementById('pm_r') || {}).value || 0) : 0, fee = Math.round(a * rate / 100);
+      if(a < p.amt){ var rest = JSON.parse(JSON.stringify(p)); rest.amt = p.amt - a; rest.done = false; rest.at = ''; if(rest.id) rest.id = rest.id + '-R' + Date.now().toString(36).slice(-4); rest.k = p.k; ct.pays.splice(i + 1, 0, rest); p.amt = a;
+        if(p.up && p.id){ /* 업그레이드 항목이 가리키는 결제 줄은 그대로 */ } }
+      p.done = true; p.at = d; p.method = m; p.card = hasFee(m) ? (document.getElementById('pm_c') || {}).value : ''; p.cardRate = rate; p.cardFee = fee; p.net = a - fee; p.memo = ((document.getElementById('pm_o') || {}).value || '').trim(); p.by = (me() || {}).id || '';
+      var c = clientOf(ct.client);
+      try{ cHist(ct.client, '결제', p.k + ' ' + won(a) + '원 · ' + m + (fee ? ' · 수수료 ' + won(fee) + '원' : '') + (p.memo ? ' · ' + p.memo : '')); }catch(e){}
+      dlog((c ? c.bride : '') + ' ' + p.k + ' 입금 확인 · ' + won(a) + '원 · ' + m + (fee ? ' (카드 수수료 ' + won(fee) + '원)' : ''));
+      var back = window.__pmBack; window.__pmBack = null; closeDw(); save('cjh-pay', '입금 확인했어요 · ' + m); if(back){ try{ openClient(back); }catch(e){} }
+    };
+    /* 추가상품 정산의 입금 확인도 같은 창으로 */
+    window.d7UpPay = function(ctid, pid){ var ct = (DB.contracts || []).filter(function(x){ return x.id === ctid; })[0], i = ct ? ct.pays.findIndex(function(p){ return p.id === pid; }) : -1; if(i >= 0) payDone(ctid, i); };
+    /* 피팅비: 결제마다 수단 · 수수료 기록 */
+    var _ffs = window.ffPaySave;
+    if(_ffs) window.ffPaySave = function(id){
+      var b = ffB(id), f = b && b.ff, p0 = f ? f.paid : 0, a = +((document.getElementById('ffa') || {}).value || 0), m = normM((document.getElementById('ffm') || {}).value);
+      var r = _ffs.apply(this, arguments);
+      if(f && f.paid > p0){ var amt = f.paid - p0, rate = hasFee(m) ? cardRate() : 0; f.rcpts = f.rcpts || []; f.rcpts.push({amt:amt, method:m, at:TODAY, cardRate:rate, cardFee:Math.round(amt * rate / 100)}); try{ Store.save('ff-rcpt'); }catch(e){} }
+      return r; };
+
+    /* 월별 통합 정산 */
+    var MS = {y:TODAY.slice(0, 4), ym:''};
+    window.d7Ms = function(k, v){ MS[k] = v; render(); };
+    function receipts(){ var R = [];
+      (DZ().contracts || []).forEach(function(ct){ var c = clientOf(ct.client); (ct.pays || []).forEach(function(p){ if(!p.done || !p.at) return; var m = normM(p.method), fee = p.cardFee != null ? p.cardFee : (hasFee(m) ? Math.round(p.amt * cardRate() / 100) : 0);
+        R.push({date:String(p.at).slice(0, 10), kind:p.up ? '업그레이드' : p.from === 'agency' ? '파트너사 청구' : p.k, who:(c ? c.bride : ct.client) + (p.from === 'agency' && c && c.agency ? ' · ' + ((agencyOf(c.agency) || {}).name || '') : ''), cid:ct.client, method:m, amt:p.amt, fee:fee, card:p.card || '', memo:(p.t ? p.t + ' ' : '') + (p.memo || ''), src:'계약 ' + ct.id, est:p.cardFee == null && fee > 0}); }); });
+      (DZ().bookings || DB.bookings || []).forEach(function(b){ var f = b.ff; if(!f || !f.paid) return;
+        if(f.rcpts && f.rcpts.length){ f.rcpts.forEach(function(x){ R.push({date:x.at, kind:'피팅비', who:b.bride, cid:b.client, method:x.method, amt:x.amt, fee:x.cardFee || 0, card:'', memo:'', src:'예약 ' + b.id}); }); }
+        else { var m = normM(f.method), fee = hasFee(m) ? Math.round(f.paid * cardRate() / 100) : 0; R.push({date:String(f.paidAt || b.date).slice(0, 10), kind:'피팅비', who:b.bride, cid:b.client, method:m, amt:f.paid, fee:fee, card:'', memo:f.memo || '', src:'예약 ' + b.id, est:fee > 0}); }
+        if(f.refund && f.refund.amt && f.refund.done !== false) R.push({date:String(f.refund.at || f.paidAt || b.date).slice(0, 10), kind:'피팅비 환불', who:b.bride, cid:b.client, method:normM(f.method), amt:-f.refund.amt, fee:0, card:'', memo:'', src:'예약 ' + b.id}); });
+      return R.sort(function(a, b){ return a.date < b.date ? 1 : -1; }); }
+    function ledgerRows(){ return (DB.ledger || []).map(function(l){ var p = typeof partyOf === 'function' ? partyOf(l.party) : null; return {date:l.date, dir:l.dir, amt:l.amt, method:normM(l.method), who:p ? p.name : (l.party || ''), memo:l.memo || ''}; }); }
+    function monthTotals(ym, R, Lg){ var t = {gross:0, bank:0, card:0, cash:0, easy:0, fee:0, net:0, ins:0, outs:0, n:0};
+      R.forEach(function(r){ if(r.date.slice(0, 7) !== ym) return; t.n++; t.gross += r.amt; t.fee += r.fee; if(r.method === '카드') t.card += r.amt; else if(r.method === '간편결제') t.easy += r.amt; else if(r.method === '현금') t.cash += r.amt; else t.bank += r.amt; });
+      Lg.forEach(function(l){ if(String(l.date).slice(0, 7) !== ym) return; if(l.dir === 'in') t.ins += l.amt; else t.outs += l.amt; });
+      t.net = t.gross - t.fee; t.cashflow = t.net + t.ins - t.outs; return t; }
+    window.d7MsClose = function(ym){ if(!canWrite('stl')){ toast('정산을 마감할 권한이 없어요', true); return; }
+      var t = monthTotals(ym, receipts(), ledgerRows()); if(!confirm(ym + ' 정산을 마감할까요? 수납 ' + won(t.gross) + '원 · 카드 수수료 ' + won(t.fee) + '원 · 순현금 ' + won(t.cashflow) + '원으로 기록돼요.')) return;
+      DB.stlMonthly = DB.stlMonthly || {}; DB.stlMonthly[ym] = {at:nowStr(), by:(me() || {}).id || '', t:t, rate:cardRate()}; dlog(ym + ' 월 정산 마감 · 순현금 ' + won(t.cashflow) + '원'); save('stl-month', ym + ' 정산을 마감했어요'); };
+    window.d7MsOpen = function(ym){ if(!canWrite('stl')) return; if(!confirm(ym + ' 마감을 풀까요? 다시 마감할 때 그때 숫자로 새로 기록돼요.')) return; delete DB.stlMonthly[ym]; dlog(ym + ' 월 정산 마감 해제'); save('stl-month', '마감을 풀었어요'); };
+    window.d7MsRate = function(v){ v = +v; if(!(v >= 0 && v < 20)){ toast('수수료율을 확인해 주세요 (0~20%)', true); return; } DB.shop.cardRate = v; dlog('기본 카드 수수료율 ' + v + '%'); save('card-rate', '기본 카드 수수료율을 ' + v + '%로 바꿨어요'); };
+    window.d7MsCsv = function(ym){ var rows = [['일자', '구분', '고객 · 거래처', '결제 수단', '카드사', '금액', '카드 수수료', '실수령', '연결', '메모']];
+      receipts().filter(function(r){ return !ym || r.date.slice(0, 7) === ym; }).forEach(function(r){ rows.push([r.date, r.kind, r.who, r.method, r.card, r.amt, r.fee, r.amt - r.fee, r.src, r.memo]); });
+      ledgerRows().filter(function(l){ return !ym || String(l.date).slice(0, 7) === ym; }).forEach(function(l){ rows.push([l.date, l.dir === 'in' ? '거래처 수금' : '지급', l.who, l.method, '', l.dir === 'in' ? l.amt : -l.amt, 0, l.dir === 'in' ? l.amt : -l.amt, '입출금 장부', l.memo]); });
+      csvDownload('월별정산' + (ym ? '_' + ym : ''), rows); };
+    window.vMonthly = function(){
+      var R = receipts(), Lg = ledgerRows(), w = canWrite('stl'), y = MS.y, CL = DB.stlMonthly || {};
+      var years = {}; years[TODAY.slice(0, 4)] = 1; R.forEach(function(r){ years[r.date.slice(0, 4)] = 1; }); Lg.forEach(function(l){ years[String(l.date).slice(0, 4)] = 1; });
+      var M = []; for(var i = 12; i >= 1; i--){ var ym = y + '-' + (i < 10 ? '0' : '') + i; if(ym <= TODAY.slice(0, 7)) M.push(ym); }
+      var tot = {gross:0, fee:0, net:0, ins:0, outs:0, cashflow:0, bank:0, card:0, cash:0, easy:0};
+      var rowsH = M.map(function(ym){ var c = CL[ym], t = c ? c.t : monthTotals(ym, R, Lg); Object.keys(tot).forEach(function(k){ tot[k] += t[k] || 0; });
+        return '<tr class="ck" onclick="d7Ms(\'ym\',\'' + ym + '\')" style="' + (MS.ym === ym ? 'background:var(--mist)' : '') + '"><td class="mono">' + ym + '</td><td class="num">' + won(t.gross) + '</td><td class="num">' + won(t.bank) + '</td><td class="num">' + won(t.card + (t.easy || 0)) + '</td><td class="num">' + won(t.cash) + '</td><td class="num" style="color:#A2412B">' + (t.fee ? '−' + won(t.fee) : '-') + '</td><td class="num"><b>' + won(t.net) + '</b></td><td class="num">' + (t.ins ? won(t.ins) : '-') + '</td><td class="num">' + (t.outs ? '−' + won(t.outs) : '-') + '</td><td class="num"><b>' + won(t.cashflow) + '</b></td><td>' + (c ? '<span class="b ok">마감 ' + esc(String(c.at).slice(5, 10)) + '</span>' : (ym < TODAY.slice(0, 7) ? '<span class="b warn">미마감</span>' : '<span class="b">진행 중</span>')) + '</td></tr>'; }).join('');
+      var h = head('월별 통합 정산', '신부님 결제(계약금 · 잔금 · 업그레이드 · 피팅비)와 파트너사 청구를 통장입금 · 카드 · 현금으로 나눠 모으고, 카드 수수료를 뺀 실수령에 입출금 장부(거래처 수금 · 지급)까지 합쳐 월마다 마감해요.',
+        '<button class="btn g" onclick="d7MsCsv(\'' + (MS.ym || '') + '\')">엑셀(CSV)' + (MS.ym ? ' · ' + MS.ym : ' · 전체') + '</button>');
+      h += '<div class="kpis" style="grid-template-columns:repeat(4,1fr)">' + [[y + '년 수납', won(tot.gross) + '원', '통장 ' + won(tot.bank) + ' · 카드 ' + won(tot.card + tot.easy) + ' · 현금 ' + won(tot.cash)], ['카드 수수료', won(tot.fee) + '원', '기본 ' + cardRate() + '%'], ['실수령', won(tot.net) + '원', '수납 − 카드 수수료'], ['순현금', won(tot.cashflow) + '원', '실수령 + 거래처 수금 − 지급']].map(function(x){ return '<div class="kpi"><label>' + x[0] + '</label><b>' + x[1] + '</b><small>' + x[2] + '</small></div>'; }).join('') + '</div>';
+      h += '<div class="flt" style="display:flex;gap:8px;align-items:center;margin:12px 0"><select class="inp" onchange="d7Ms(\'y\',this.value)">' + opts(Object.keys(years).sort().reverse().map(function(x){ return [x, x + '년']; }), y) + '</select>' +
+        (w ? '<label style="margin-left:auto;font-size:13px">기본 카드 수수료율</label><input class="inp" type="number" step="0.01" value="' + cardRate() + '" style="width:80px" data-money="0" onchange="d7MsRate(this.value)"><span>%</span>' : '') + '</div>';
+      h += '<div class="box bd0"><div class="tw"><table class="t"><tr><th>월</th><th class="num">수납 합계</th><th class="num">통장입금</th><th class="num">카드 · 간편</th><th class="num">현금</th><th class="num">카드 수수료</th><th class="num">실수령</th><th class="num">거래처 수금</th><th class="num">지급</th><th class="num">순현금</th><th>마감</th></tr>' + rowsH +
+        '<tr style="font-weight:600;border-top:2px solid var(--ink)"><td>합계</td><td class="num">' + won(tot.gross) + '</td><td class="num">' + won(tot.bank) + '</td><td class="num">' + won(tot.card + tot.easy) + '</td><td class="num">' + won(tot.cash) + '</td><td class="num" style="color:#A2412B">−' + won(tot.fee) + '</td><td class="num">' + won(tot.net) + '</td><td class="num">' + won(tot.ins) + '</td><td class="num">−' + won(tot.outs) + '</td><td class="num">' + won(tot.cashflow) + '</td><td></td></tr></table></div></div>';
+      if(MS.ym){ var ym = MS.ym, D = R.filter(function(r){ return r.date.slice(0, 7) === ym; }), DL = Lg.filter(function(l){ return String(l.date).slice(0, 7) === ym; }), t = monthTotals(ym, R, Lg), cl = CL[ym];
+        var byK = {}; D.forEach(function(r){ var k = r.kind; byK[k] = byK[k] || {n:0, a:0, f:0}; byK[k].n++; byK[k].a += r.amt; byK[k].f += r.fee; });
+        h += '<div style="display:flex;align-items:center;gap:8px;margin:18px 0 8px"><h3 style="margin:0;flex:1">' + ym + ' 상세 <small style="color:#8A857C">수납 ' + t.n + '건 · 실수령 ' + won(t.net) + '원 · 순현금 ' + won(t.cashflow) + '원</small></h3>' +
+          (w ? (cl ? '<span class="b ok">마감 ' + esc(cl.at) + '</span><button class="btn g sm" onclick="d7MsOpen(\'' + ym + '\')">마감 풀기</button>' : '<button class="btn sm" onclick="d7MsClose(\'' + ym + '\')">' + ym + ' 정산 마감</button>') : '') + '<button class="btn g sm" onclick="d7Ms(\'ym\',\'\')">닫기</button></div>';
+        if(cl && (cl.t.gross !== t.gross || cl.t.fee !== t.fee || cl.t.cashflow !== t.cashflow)) h += '<div class="warnbox">마감한 뒤 이 달 결제가 바뀌었어요 · 마감 ' + won(cl.t.cashflow) + '원 → 지금 ' + won(t.cashflow) + '원. 확인 후 마감을 풀고 다시 마감해 주세요.</div>';
+        h += '<div class="grid2" style="gap:12px;align-items:start"><div class="box bd0"><div class="tw"><table class="t"><tr><th>일자</th><th>구분</th><th>고객 · 거래처</th><th>수단</th><th class="num">금액</th><th class="num">수수료</th><th class="num">실수령</th></tr>' +
+          (D.length ? D.map(function(r){ return '<tr><td class="mono">' + esc(r.date) + '</td><td>' + esc(r.kind) + '</td><td>' + (r.cid ? '<a onclick="openClient(\'' + r.cid + '\')">' + esc(r.who) + '</a>' : esc(r.who)) + (r.memo ? '<div style="font-size:11.5px;color:#8A857C">' + esc(r.memo) + '</div>' : '') + '</td><td>' + esc(r.method) + (r.card ? ' · ' + esc(r.card) : '') + '</td><td class="num">' + won(r.amt) + '</td><td class="num" style="color:#A2412B">' + (r.fee ? '−' + won(r.fee) + (r.est ? ' <small title="수수료율로 계산한 값">추정</small>' : '') : '-') + '</td><td class="num">' + won(r.amt - r.fee) + '</td></tr>'; }).join('') : '<tr><td colspan="7"><div class="empty">이 달 수납이 없어요.</div></td></tr>') +
+          (DL.length ? '<tr><th colspan="7" style="text-align:left">입출금 장부</th></tr>' + DL.map(function(l){ return '<tr><td class="mono">' + esc(l.date) + '</td><td>' + (l.dir === 'in' ? '거래처 수금' : '지급') + '</td><td>' + esc(l.who) + '<div style="font-size:11.5px;color:#8A857C">' + esc(l.memo) + '</div></td><td>' + esc(l.method) + '</td><td class="num">' + (l.dir === 'in' ? '' : '−') + won(l.amt) + '</td><td class="num">-</td><td class="num">' + (l.dir === 'in' ? '' : '−') + won(l.amt) + '</td></tr>'; }).join('') : '') + '</table></div></div>' +
+          '<div class="box"><h3>구분별</h3><div class="bd0"><table class="t"><tr><th>구분</th><th class="num">건수</th><th class="num">금액</th><th class="num">수수료</th></tr>' + (Object.keys(byK).length ? Object.keys(byK).map(function(k){ return '<tr><td>' + esc(k) + '</td><td class="num">' + byK[k].n + '</td><td class="num">' + won(byK[k].a) + '</td><td class="num">' + (byK[k].f ? won(byK[k].f) : '-') + '</td></tr>'; }).join('') : '<tr><td colspan="4" class="empty">-</td></tr>') + '</table></div>' +
+          '<h3 style="margin-top:10px">결제 수단별</h3><div class="bd0"><table class="t">' + [['통장입금', t.bank], ['카드', t.card], ['간편결제', t.easy], ['현금', t.cash]].map(function(x){ return '<tr><td>' + x[0] + '</td><td class="num">' + won(x[1]) + '</td></tr>'; }).join('') + '<tr><td>카드 수수료</td><td class="num" style="color:#A2412B">−' + won(t.fee) + '</td></tr></table></div></div></div>';
+      }
+      return h;
+    };
+    if(window.VIEWS) VIEWS['stl/monthly'] = window.vMonthly;
+    if(typeof MENU !== 'undefined') MENU.forEach(function(m){ if(m.k === 'stl' && m.subs && !m.subs.some(function(s){ return s[0] === 'monthly'; })) m.subs.unshift(['monthly', '월별 통합 정산']); });
   }
 
   /* ── 금액 입력칸: 천 단위 콤마 ──
