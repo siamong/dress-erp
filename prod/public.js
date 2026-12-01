@@ -83,7 +83,7 @@
     var _sRender = window.sRender;
     window.sRender = function(keep){
       var hh = (window.SITE && SITE.h) || '';
-      if(/^#\/(login(\/.*)?|creators?(\/.*)?|partners|find|(partner|planner|staff|admin)\/login)$/.test(hh)){
+      if(/^#\/(login(\/.*)?|creators?(\/.*)?|soon\/(partner|creator)|partners|find|(partner|planner|staff|admin)\/login)$/.test(hh)){
         try{ paintNav(); }catch(e){}
         $('#smain').innerHTML = '<div class="be-page"><section class="be-sec" style="padding:18vh 20px;text-align:center"><div class="eyebrow">MY WEDDING</div><h1 class="serif" style="font-size:clamp(34px,4vw,52px);font-weight:400;margin:14px 0 18px">곧 열어요</h1><p class="story">MY WEDDING · 파트너사 · 크리에이터 로그인은 준비 중이에요.<br>예약 확인은 <a href="#/my" style="border-bottom:1px solid">내 예약 조회</a>에서, 그 밖의 문의는 매장으로 연락해 주세요.</p></section></div>'+(typeof footer === 'function' ? footer() : '');
         return;
@@ -97,7 +97,16 @@
     window.siteUbar = function(){ return ''; };
     window.siteLoginLink = function(){ return ''; };
     var HIDE_SEL = 'a[href^="#/login"],a[href*="/login"],a[href="#/partners"],a[href^="#/creator"],a[href^="#/admin"],a[href^="#/staff"],a[href^="#/partner/"],a[href^="#/planner/"],.lgrow,.lgalt,section.be-cust,.custhome';
-    function strip(){ try{ Array.prototype.forEach.call(document.querySelectorAll('#site-root ' + HIDE_SEL.split(',').join(',#site-root ')), function(e){ e.remove(); }); }catch(e){} }
+    /* 하단 로그인 링크: 관리자는 직원 ERP 주소로, 파트너 · 크리에이터는 준비 중 안내로 */
+    function footLinks(){
+      var bt = document.querySelector('#site-root footer .be-ft-bt'); if(!bt || bt.querySelector('.d7lg')) return;
+      var s = document.createElement('span'); s.className = 'be-ft-lg d7lg';
+      [['관리자', CFG.adminPath, true], ['파트너', '#/soon/partner'], ['크리에이터', '#/soon/creator']].forEach(function(x){
+        var a = document.createElement('a'); a.textContent = x[0] + ' 로그인'; a.href = x[1]; if(x[2]) a.rel = 'noopener'; s.appendChild(a);
+      });
+      bt.appendChild(s);
+    }
+    function strip(){ try{ Array.prototype.forEach.call(document.querySelectorAll('#site-root ' + HIDE_SEL.split(',').join(',#site-root ')), function(e){ if(!e.closest('.d7lg')) e.remove(); }); }catch(e){} footLinks(); }
     window.D7STRIP = strip;
     var _sr2 = window.sRender; window.sRender = function(){ var x = _sr2.apply(this, arguments); strip(); return x; };
     var _pn = window.paintNav; if(typeof _pn === 'function') window.paintNav = function(){ var x = _pn.apply(this, arguments); strip(); return x; };
