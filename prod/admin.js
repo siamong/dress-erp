@@ -355,6 +355,7 @@
     installMoneyInputs();
     installPayments();
     installAudit();
+    installCardStay();
   }
 
   /* ── 결제 수단(통장입금 · 카드 · 현금 · 간편결제) · 카드 수수료 · 월별 통합 정산 ──
@@ -1112,6 +1113,38 @@
       if(hist0[cid] != null && (c.hist || []).length > hist0[cid]) return;   /* 이 동작이 이미 기록을 남김 */
       logs[cid].forEach(function(l){ cHist(cid, l.kind, l.txt, l.ref, {auto:true}); });
     });
+  }
+
+  /* ── 고객카드: 작업 후 같은 탭 · 같은 위치로 돌아오기 ──
+     고객카드에서 예약 · 결제 · 계약 · 수선 · 발주 보기 같은 창을 열고 저장하거나 닫으면
+     카드가 닫혀 다른 화면으로 가던 것을 → 원래 고객카드의 그 탭, 그 스크롤 위치로 다시 엶.
+     카드 자체를 닫으면(× · 바깥 클릭 · 채팅 열기) 돌아오지 않음 */
+  function installCardStay(){
+    var m = document.getElementById('modal'); if(!m || !window.MutationObserver) return;
+    var RET = null, st = '';   /* st: card(카드 열림) · sub(카드에서 연 창) · '' */
+    function body(){ return m.querySelector('.cc6 .ccb'); }
+    document.addEventListener('scroll', function(e){ var b = body(); if(RET && st === 'card' && b && e.target === b) RET.sc = b.scrollTop; }, true);
+    var cd = window.closeDw; window.closeDw = function(){ if(m.querySelector('.cc6')){ RET = null; st = ''; } return cd.apply(this, arguments); };
+    function back(r){
+      if(!clientOf(r.id)) return;
+      CARD.id = r.id; CARD.tab = r.tab; openClient(r.id);
+      var b = body(); if(b) b.scrollTop = r.sc || 0;
+    }
+    new MutationObserver(function(){
+      var cc = m.querySelector('.cc6');
+      if(cc){
+        if(st === 'sub' && RET && RET.id === CARD.id && CARD.tab !== RET.tab){ try{ cardTab(RET.tab); var b = body(); if(b) b.scrollTop = RET.sc || 0; }catch(e){} }
+        st = 'card'; if(CARD.id) RET = {id:CARD.id, tab:CARD.tab, sc:(RET && RET.id === CARD.id ? RET.sc : 0)};
+        return;
+      }
+      if(m.innerHTML.trim()){ if(RET && st) st = 'sub'; return; }
+      if(st === 'sub' && RET){ var r = RET; st = '';
+        setTimeout(function(){ if(m.innerHTML.trim()){ if(!m.querySelector('.cc6')){ RET = r; st = 'sub'; } return; } back(r); }, 0);
+      } else { RET = null; st = ''; }
+    }).observe(m, {childList:true});
+    if(m.querySelector('.cc6') && CARD.id){ st = 'card'; RET = {id:CARD.id, tab:CARD.tab, sc:0}; }
+    /* 탭을 바꾸면 돌아올 탭도 바꿈 */
+    var ct = window.cardTab; window.cardTab = function(t){ var r = ct.apply(this, arguments); if(RET && st === 'card'){ RET.tab = t; var b = body(); RET.sc = b ? b.scrollTop : 0; } return r; };
   }
 
   function hideMenus(){
