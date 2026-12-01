@@ -74,6 +74,8 @@
   function afterPassword(){
     return sb.auth.mfa.getAuthenticatorAssuranceLevel().then(function(r){ if(r.error) throw r.error;
       if(r.data.currentLevel === 'aal2') return enter();
+      /* 테스트 운영: 인증 앱 없이 바로 입장(서버 app.settings.mfa_required=false 와 함께 써야 함) */
+      if(CFG.test) return enter();
       return sb.auth.mfa.listFactors().then(function(f){ if(f.error) throw f.error; var t = (f.data.totp || []).filter(function(x){ return x.status === 'verified'; })[0];
         if(t) return showTotp(t.id); return enroll(); }); });
   }
