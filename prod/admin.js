@@ -10,6 +10,7 @@
   var sb = window.supabase.createClient(CFG.url, CFG.anon, {auth:{storage:window.sessionStorage, persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, flowType:'implicit'}});
   window.D7SB = sb;
 
+  var ORIG = {};
   var ST = {rev:0, base:null, me:null, queue:[], busy:false, myRevs:{}, poll:null, idle:0, ready:false, cbs:[], err:0, pending:0};
   var IDLE_MS = 30 * 60 * 1000, POLL_MS = 4000;
 
@@ -31,7 +32,7 @@
     '#d7a code{display:block;word-break:break-all;background:#f6f3ee;border-radius:6px;padding:8px;font-size:12px;text-align:center}#d7a p.t{font-size:13px;color:#6b645b;margin:6px 0}'+
     '#d7acct{position:fixed;right:10px;bottom:10px;z-index:9000;display:flex;gap:6px}#d7acct button{border:1px solid #d9d1c5;background:#fff;border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer;color:#2a2622}'+
     '#d7sync{position:fixed;left:10px;bottom:10px;z-index:9000;font-size:12px;background:#fff;border:1px solid #d9d1c5;border-radius:20px;padding:5px 12px;display:none}#d7sync.on{display:block}#d7sync.bad{border-color:#b3261e;color:#b3261e}'+
-    'body:not(.d7in) #adbar{display:none!important}body:not(.d7in){--adh:0px!important}#site-root{display:none!important}';
+    'body:not(.d7in) #adbar{display:none!important}body:not(.d7in){--adh:0px!important}body:not(.d7cr) #site-root{display:none!important}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   if(CFG.test || CFG.env === 'dev'){ document.addEventListener('DOMContentLoaded', function(){ var b = document.createElement('div'); b.setAttribute('style', 'position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:10001;background:#b3261e;color:#fff;font:12px system-ui,sans-serif;padding:5px 12px;border-radius:14px'); b.textContent = CFG.env === 'dev' ? 'DEV · 개발용' : '테스트 운영'; document.body.appendChild(b); }); }
 
@@ -235,10 +236,11 @@
       clearInterval(ST.poll); ST.ready = false; try{ sessionStorage.clear(); }catch(e){} sb.auth.signOut().finally(function(){ location.replace(location.pathname + (why === 'idle' ? '?idle=1' : '')); }); };
     /* 데모용 계정 전환 · 고객/파트너 로그인은 운영에서 막음 */
     window.login = function(){ return false; };
+    ORIG.mode = window.mode;
     ['as', 'custAs', 'webGo', 'custLogin', 'staffLogin', 'sitePortalLogin', 'siteCustLogin', 'crViewAs'].forEach(function(n){ if(typeof window[n] === 'function') window[n] = function(){ return false; }; });
     /* 주소: ERP 화면만 */
     var _go = window.addrGo; window.addrGo = function(hh){ if(hh && hh.indexOf('#/erp/') === 0) return _go(hh); return false; };
-    window.mode = (function(m0){ return function(){ var on = document.body.classList.contains('d7in'); var r = m0('erp'); if(on) document.body.classList.add('d7in'); return r; }; })(window.mode);
+    window.mode = (function(m0){ return function(){ if(ST.cr) return; var on = document.body.classList.contains('d7in'); var r = m0('erp'); if(on) document.body.classList.add('d7in'); return r; }; })(window.mode);
     try{ document.body.classList.remove('m-site', 'm-split'); document.body.classList.add('m-erp'); }catch(e){}
     hideMenus();
   };
@@ -255,10 +257,44 @@
       if(to){ var m = /^#\/([^/]+)\/([^/?]+)/.exec(to); if(hidden(m[1], m[2])){ b.remove(); return; }
         b.removeAttribute('onclick'); b.onclick = function(){ try{ closeDw(); }catch(e){} ROUTE.h = to; seg(k); }; return; }
       if(k === 'site' || k === 'reserve'){ b.removeAttribute('onclick'); b.onclick = function(){ window.open(CFG.sitePath + (k === 'reserve' ? '#/reserve' : '#/'), '_blank', 'noopener'); }; return; }
+      if(CFG.test && PV[k]){ b.removeAttribute('onclick'); b.onclick = function(){ preview(k); }; return; }
       b.remove();
     });
+    /* 테스트 운영: 크리에이터 미리보기 · 대표로 돌아가기 */
+    if(CFG.test){ var sg = bar.querySelector('.seg'); if(sg){
+      [['cr', '크리에이터'], ['me', '대표로 돌아가기']].forEach(function(x){ var b = document.createElement('button'); b.className = 'pl'; b.setAttribute('data-m', x[0]); b.textContent = x[1]; b.onclick = function(){ x[0] === 'me' ? backToMe() : preview('cr'); }; var ref = sg.querySelector('button.web'); sg.insertBefore(b, ref || null); });
+    } }
     document.body.classList.add('d7in'); try{ adbarFit(); }catch(e){}
     window.addEventListener('resize', function(){ try{ adbarFit(); }catch(e){} });
+  }
+
+  /* ── 테스트 운영: 대표가 파트너사 · 플래너 · 신부님 · 크리에이터 화면을 미리 보기 ──
+     실제 그 사람으로 로그인하는 게 아니라, 대표 권한 그대로 화면만 바꿔 보여 줌 */
+  var PV = {ag:'agency', p1:'planner', cu:'cust', cr:'creator'};
+  function siteOff(){ ST.cr = false; document.body.classList.remove('d7cr'); }
+  function preview(k){
+    try{ closeDw(); }catch(e){} siteOff();
+    var kind = PV[k];
+    if(kind === 'agency' || kind === 'planner'){
+      var u = (DB.users || []).filter(function(x){ if(x.role !== kind || x.off) return false; var a = agencyOf(x.agency); return a && a.st === '활성'; })[0];
+      if(!u){ toast(kind === 'agency' ? '미리 볼 파트너사 계정이 없어요.' : '미리 볼 플래너 계정이 없어요.', true); return; }
+      S.user = {id:u.id}; mode('erp'); ROUTE.h = kind === 'agency' ? '#/ag/dash' : '#/po/list'; render();
+    } else if(kind === 'cust'){
+      var c = (DB.clients || []).filter(function(x){ return !x.deleted && contractOf(x.id) && x.wdate > TODAY; })[0];
+      if(!c){ toast('미리 볼 계약 신부님이 없어요.', true); return; }
+      S.user = {id:'CU-' + c.id}; mode('erp'); ROUTE.h = '#/cu/home'; render();
+    } else if(kind === 'creator'){
+      var c = (crDB().list || []).filter(function(x){ return x.st === '활동'; })[0];
+      if(!c){ toast('미리 볼 크리에이터가 없어요.', true); return; }
+      CRME = c.id; CRT = 'home'; ORIG.mode('site'); ST.cr = true; document.body.classList.add('d7in', 'd7cr');
+      try{ document.body.classList.remove('m-erp'); document.body.classList.add('m-site'); }catch(e){}
+      SITE.h = '#/creator'; sRender(false);
+    }
+    seg(k); toast('미리보기 중이에요 · 대표로 돌아가기를 누르면 원래대로 돌아와요');
+  }
+  function backToMe(){
+    try{ closeDw(); }catch(e){} siteOff(); CRME = null;
+    S.user = {id:ST.me.erp_user_id}; mode('erp'); ROUTE.h = '#/home/dash'; render(); seg('owner');
   }
 
   /* ── 1차 출시에서 쓰지 않는 메뉴: 메뉴에서 빼고, 주소로도 못 들어가게 ── */
