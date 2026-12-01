@@ -354,6 +354,7 @@
     installUpgrade();
     installMoneyInputs();
     installPayments();
+    installAudit();
   }
 
   /* ── 결제 수단(통장입금 · 카드 · 현금 · 간편결제) · 카드 수수료 · 월별 통합 정산 ──
@@ -989,6 +990,130 @@
     ops:['reward','sms','mail']
   };
   function hidden(k, sub){ var h = HIDE[k]; return h === '*' || (h && sub && h.indexOf(sub) >= 0); }
+  /* ── 고객 히스토리 자동 기록 ──
+     직원이 고객카드(또는 다른 화면)에서 고객 · 예약 · 계약 · 대여 · 수선 · 주문 · 스타일링을 바꾸면
+     저장할 때 바뀐 내용을 비교해 고객 히스토리에 '무엇이 어떻게 · 누가' 남김.
+     · 그 동작이 이미 히스토리를 남겼으면(결제 확인 · 발주 승인 등) 겹치지 않게 건너뜀
+     · 화면을 열 때 자동 정리(데이터 변환)처럼 사람이 누르지 않은 저장은 남기지 않음 */
+  var AU_ACT = 0, AU_SNAP = null, AU_COLS = ['clients', 'bookings', 'contracts', 'rentals', 'alters', 'oo', 'styling'];
+  function installAudit(){
+    /* 사람이 누르는 순간의 상태를 기준으로 잡아, 그 뒤 저장까지 바뀐 것만 그 사람 기록으로 남김 */
+    ['pointerdown', 'keydown', 'change'].forEach(function(t){ document.addEventListener(t, function(){ var n = Date.now(); AU_ACT = n;
+      if(DB && ST.ready && (!AU_SNAP || (t === 'pointerdown' && n - AU_SNAP.t > 30000))){ try{ AU_SNAP = {t:n, d:AU_COLS.reduce(function(o, k){ o[k] = JSON.stringify(DB[k] || []); return o; }, {})}; }catch(e){ AU_SNAP = null; } } }, true); });
+    /* 히스토리에서 '누가' 옆에 직책도 보이게 (예: 정다은 · 실장) */
+    var RL = {owner:'대표', manager:'실장', stylist:'스타일리스트', office:'사무', helper:'헬퍼', planner:'플래너', agency:'파트너사'};
+    if(typeof window.hxEvents === 'function'){ var hx0 = window.hxEvents; window.hxEvents = function(){ var sn = window.staffName;
+      window.staffName = function(id){ var n = sn(id), u = n && userOf(id); return u && RL[u.role] ? n + ' · ' + RL[u.role] : n; };
+      try{ return hx0.apply(this, arguments); } finally { window.staffName = sn; } }; }
+    var orig = Store.save;
+    Store.save = function(reason){
+      try{ if(ST.ready && DB && AU_SNAP && Date.now() - AU_ACT < 8000 && me() && !/^(reset|upgrade-type|upgrade-cat)$/.test(String(reason || ''))){ var sn = AU_SNAP; AU_SNAP = null; auRun(sn); } }catch(e){ if(window.console) console.error(e); }
+      return orig.apply(this, arguments);
+    };
+  }
+  function auById(L, id){ L = L || []; var r = null; for(var i = 0; i < L.length; i++){ if(L[i] && L[i].id === id){ if(r) return AU_DUP; r = L[i]; } } return r; }
+  var AU_DUP = {};   /* 같은 번호가 두 번 있는 항목은 비교하지 않음 */
+  function auDay(d){ return d ? String(d).slice(2, 10).replace(/-/g, '.') : '없음'; }
+  function auNm(fn, id){ try{ var x = fn(id); return x ? (x.name || x.bride || id) : (id || '없음'); }catch(e){ return id || '없음'; } }
+  function auVs(v){ if(v === undefined || v === null || v === '') return '없음'; if(v === true) return '예'; if(v === false) return '아니오'; if(Array.isArray(v)) return v.length + '개'; if(typeof v === 'object') return '변경'; v = String(v).replace(/\s+/g, ' '); return v.length > 40 ? v.slice(0, 40) + '…' : v; }
+  var AU_C = {bride:['신부'], groom:['신랑'], phone:['연락처'], wdate:['본식일', auDay], wtime:['본식 시간'], venue:['예식장'], src:['유입 경로'], ctype:['고객 유형'],
+    agency:['파트너사', function(v){ return auNm(agencyOf, v); }], planner:['플래너', function(v){ return v ? (staffName(v) || v) : '없음'; }], stage:['진행 단계'],
+    shootDate:['촬영일', auDay], note:['메모'], email:['이메일'], mkt:['문자 수신', function(v){ return v ? '동의' : '거부'; }], lock:['계정 잠금'], order:['발주 번호'],
+    size:['사이즈', function(v){ v = v || {}; var K = {h:'키', bust:'가슴', waist:'허리', hip:'엉덩이'}; return Object.keys(K).filter(function(k){ return v[k]; }).map(function(k){ return K[k] + ' ' + v[k]; }).join(' · ') || '없음'; }],
+    pref:['스타일 프로필', function(v){ v = v || {}; var L = [].concat(v.sil || [], v.fab || [], v.fit ? [v.fit] : [], v.body ? [v.body] : [], v.avoid ? ['피할 것: ' + v.avoid] : []); return L.join(', ') || '없음'; }],
+    styPref:['스타일 선호', function(v){ return auVs(v); }], ref:['추천인'], refHow:['추천 경로'], refBy:['추천 직원', function(v){ return staffName(v) || auVs(v); }], refAt:['추천일', auDay], pdir:['플래너 방향'],
+    crPaid:['크리에이터 지급', function(v){ return v ? '지급' : '미지급'; }], crPaidAmt:['크리에이터 지급액', function(v){ return won(v) + '원'; }],
+    picks:['드레스 선택', function(v){ v = v || {}; var n = (v.shoot || []).length + (v.main ? 1 : 0) + (v.second ? 1 : 0); return '드레스 ' + n + '벌 · 소품 ' + (v.acc || []).length + '개'; }]};
+  var AU_B = {date:['날짜', auDay], time:['시간'], room:['피팅룸', function(v){ try{ return roomName(v); }catch(e){ return v; } }], type:['종류'], st:['상태'], stylist:['담당', function(v){ return staffName(v) || auVs(v); }],
+    staff:['담당', function(v){ return staffName(v) || auVs(v); }], staff2:['보조', function(v){ return staffName(v) || auVs(v); }], memo:['메모'], dur:['시간(분)'], visited:['방문 확인'],
+    wish:['희망 드레스', auVs], tried:['입어 본 드레스', auVs], hold:['홀드'], prep:['준비'], src:['예약 경로'], ctype:['고객 유형'], via:['접수'], sty:['스타일 요청'], styling:['스타일링 연결']};
+  var AU_K = {pkg:['패키지'], base:['기본 금액', function(v){ return won(v) + '원'; }], total:['총액', function(v){ return won(v) + '원'; }], st:['상태'], helper:['담당', function(v){ return staffName(v) || auVs(v); }], date:['계약일', auDay], memo:['메모']};
+  var AU_G = {st:['상태'], date:['날짜', auDay], due:['기한', auDay], use:['용도'], items:['내용', function(v){ return typeof v === 'string' ? v : auVs(v); }], memo:['메모'], dress:['드레스', function(v){ return auNm(dressOf, v); }]};
+  function auEmpty(v){ if(v === undefined || v === null || v === '' || v === false || v === 0) return true; if(Array.isArray(v)) return v.every(auEmpty); if(typeof v === 'object') return Object.keys(v).every(function(k){ return auEmpty(v[k]); }); return false; }
+  function auFields(a, b, F, skip){
+    var out = [], keys = {}; Object.keys(a || {}).concat(Object.keys(b || {})).forEach(function(k){ keys[k] = 1; });
+    var etc = 0;
+    Object.keys(keys).forEach(function(k){
+      if(skip && skip.test(k)) return;
+      var x = (a || {})[k], y = (b || {})[k]; if(JSON.stringify(x) === JSON.stringify(y)) return;
+      if(x === undefined && auEmpty(y)) return;   /* 화면이 빈 값으로 처음 만든 칸 */
+      var f = F[k]; if(!f){ etc++; return; }
+      var fm = f[1] || auVs, fx = fm(x), fy = fm(y); if(fx === fy) return; out.push(f[0] + ' ' + fx + ' → ' + fy);
+    });
+    if(etc) out.push(out.length ? '기타 ' + etc + '개 항목' : '기타 정보 ' + etc + '개 항목 수정');
+    return out;
+  }
+  function auPays(a, b){
+    var out = [], A = a || [], B = b || [];
+    B.forEach(function(p, i){ var q = A[i];
+      if(!q){ out.push('결제 항목 추가 · ' + (p.k || '') + ' ' + won(p.amt) + '원'); return; }
+      if(!q.done && p.done) out.push('입금 확인 · ' + (p.k || '') + ' ' + won(p.amt) + '원' + (p.method ? ' · ' + p.method : ''));
+      else if(q.done && !p.done) out.push('입금 확인 취소 · ' + (p.k || '') + ' ' + won(p.amt) + '원');
+      else if(q.amt !== p.amt) out.push((p.k || '결제') + ' 금액 ' + won(q.amt) + '원 → ' + won(p.amt) + '원');
+      else if(q.due !== p.due) out.push((p.k || '결제') + ' 기한 ' + auDay(q.due) + ' → ' + auDay(p.due));
+    });
+    if(A.length > B.length) out.push('결제 항목 ' + (A.length - B.length) + '개 삭제');
+    return out;
+  }
+  function auItems(a, b){
+    var out = [], ta = (a || []).map(function(i){ return i.t + '|' + i.amt; }), tb = (b || []).map(function(i){ return i.t + '|' + i.amt; });
+    (b || []).forEach(function(i, n){ if(ta.indexOf(tb[n]) < 0) out.push('항목 추가 · ' + i.t + ' ' + won(i.amt) + '원'); });
+    (a || []).forEach(function(i, n){ if(tb.indexOf(ta[n]) < 0) out.push('항목 삭제 · ' + i.t); });
+    return out;
+  }
+  function auRun(sn){
+    var base = {}, logs = {}, hist0 = {};
+    AU_COLS.forEach(function(k){ var j = sn.d[k]; if(j === JSON.stringify(DB[k] || [])) base[k] = DB[k] || []; else base[k] = JSON.parse(j); });
+    function add(cid, kind, txt, ref){ if(!cid || !txt) return; (logs[cid] = logs[cid] || []).push({kind:kind, txt:txt, ref:ref || null}); }
+    (base.clients || []).forEach(function(c){ hist0[c.id] = (c.hist || []).length; });
+    /* 고객 */
+    (DB.clients || []).forEach(function(c){
+      var o = auById(base.clients, c.id); if(o === AU_DUP || auById(DB.clients, c.id) === AU_DUP) return;
+      if(!o){ add(c.id, '등록', '고객 등록' + (c.src ? ' · 경로 ' + c.src : '') + (c.phone ? ' · ' + c.phone : '')); return; }
+      if(JSON.stringify(o) === JSON.stringify(c)) return;
+      var L = auFields(o, c, AU_C, /^(hist|notes|created|savedAt|seen|at|upd|merged|deleted|deletedAt|deletedBy)$/);
+      if(!o.deleted !== !c.deleted) L.unshift(c.deleted ? '고객 카드 삭제' : '고객 카드 복구');
+      if(L.length) add(c.id, '수정', L.join(' · '));
+    });
+    /* 예약 */
+    (DB.bookings || []).forEach(function(b){
+      var o = auById(base.bookings, b.id); if(o === AU_DUP || auById(DB.bookings, b.id) === AU_DUP) return; if(!o || !b.client || JSON.stringify(o) === JSON.stringify(b)) return;
+      var L = auFields(o, b, AU_B, /^(at|by|ref|code|bride|phone|client|agency|planner|decidedAt|decidedBy|rejectWhy|pConfirm|ff|upd)$/);
+      if(o.ff && b.ff && JSON.stringify(o.ff) !== JSON.stringify(b.ff) && !(b.ff.paid > (o.ff.paid || 0))) L.push('피팅비 정보 수정');
+      if(L.length) add(b.client, '예약', '예약 ' + auDay(b.date) + ' ' + (b.time || '') + ' · ' + L.join(' · '), {type:'booking', id:b.id});
+    });
+    (base.bookings || []).forEach(function(o){ if(o.client && !auById(DB.bookings, o.id)) add(o.client, '예약', '예약 삭제 · ' + auDay(o.date) + ' ' + (o.time || '')); });
+    /* 계약 */
+    (DB.contracts || []).forEach(function(k){
+      var o = auById(base.contracts, k.id); if(o === AU_DUP || auById(DB.contracts, k.id) === AU_DUP) return;
+      if(!o){ add(k.client, '계약', '계약 등록 · ' + (k.pkg || '') + ' · 총액 ' + won(k.total) + '원'); return; }
+      if(JSON.stringify(o) === JSON.stringify(k)) return;
+      var L = auFields(o, k, AU_K, /^(items|pays|client|order|id)$/).concat(auItems(o.items, k.items), auPays(o.pays, k.pays));
+      if(L.length) add(k.client, '계약', L.join(' · '));
+    });
+    (base.contracts || []).forEach(function(o){ if(!auById(DB.contracts, o.id)) add(o.client, '계약', '계약 삭제 · ' + (o.pkg || '') + ' · ' + won(o.total) + '원'); });
+    /* 대여 · 수선 · 주문(제휴 상품) · 스타일링 */
+    [['rentals', '대여', function(x){ return auNm(dressOf, x.dress) + (x.use ? ' · ' + x.use : '') + (x.date ? ' · ' + auDay(x.date) : ''); }],
+     ['alters', '수선', function(x){ return auNm(dressOf, x.dress) + (x.items ? ' · ' + x.items : ''); }],
+     ['oo', '주문', function(x){ return (x.items || []).map(function(i){ return i.name; }).join(', '); }],
+     ['styling', '스타일링', function(x){ return x.title || ''; }]].forEach(function(Q){
+      var A = base[Q[0]] || [], B = DB[Q[0]] || [];
+      B.forEach(function(x){ if(!x.client) return; var o = auById(A, x.id); if(o === AU_DUP || auById(B, x.id) === AU_DUP) return;
+        if(!o){ add(x.client, Q[1], Q[1] + ' 등록 · ' + Q[2](x)); return; }
+        if(JSON.stringify(o) === JSON.stringify(x)) return;
+        var L = auFields(o, x, AU_G, /^(at|by|upd|client|bride|phone|id|okAt|doneAt|doneYm|sentAt|slots|partner|contract|wdate|venue)$/);
+        if(Q[0] === 'styling' && JSON.stringify(o.slots) !== JSON.stringify(x.slots)) L.push('스타일 구성 수정');
+        if(L.length) add(x.client, Q[1], Q[1] + ' · ' + Q[2](x) + ' · ' + L.join(' · '));
+      });
+      A.forEach(function(o){ if(o.client && !auById(B, o.id)) add(o.client, Q[1], Q[1] + ' 삭제 · ' + Q[2](o)); });
+    });
+    Object.keys(logs).forEach(function(cid){
+      var c = clientOf(cid); if(!c) return;
+      if(hist0[cid] != null && (c.hist || []).length > hist0[cid]) return;   /* 이 동작이 이미 기록을 남김 */
+      logs[cid].forEach(function(l){ cHist(cid, l.kind, l.txt, l.ref, {auto:true}); });
+    });
+  }
+
   function hideMenus(){
     if(typeof MENU === 'undefined') return;
     for(var i = MENU.length - 1; i >= 0; i--){
