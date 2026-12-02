@@ -28,7 +28,7 @@
   function bar(){ if(document.getElementById('sjdemo')) return; var b = document.createElement('div'); b.id = 'sjdemo';
     b.innerHTML = '<b>제안용 ERP 데모</b> · 시작바이이명순 공식 시스템이 아니에요 · 가상 데이터 · 홈페이지 데모의 피팅 예약이 여기로 들어와요 · 이 브라우저에만 저장 <a href="../#/reserve">홈페이지 피팅 예약</a><a href="../">홈페이지 데모</a><a href="../../">벨에포크 데모</a><button onclick="D7DEMORESET()">데이터 초기화</button>';
     document.body.appendChild(b);
-    var st = document.createElement('style'); st.textContent = '#sjdemo{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7a2e2e;color:#fff;font:12px/1.5 "Noto Sans KR",system-ui,sans-serif;text-align:center;padding:6px 10px}#sjdemo b{font-weight:500}#sjdemo a,#sjdemo button{color:#fff;margin-left:10px;text-decoration:underline;background:none;border:0;font:inherit;cursor:pointer}#d7test{display:none!important}body{padding-bottom:30px}';
+    var st = document.createElement('style'); st.textContent = '#sjdemo{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7a2e2e;color:#fff;font:12px/1.5 "Noto Sans KR",system-ui,sans-serif;text-align:center;padding:6px 10px}#sjdemo b{font-weight:500}#sjdemo a,#sjdemo button{color:#fff;margin-left:10px;text-decoration:underline;background:none;border:0;font:inherit;cursor:pointer}#d7test,.lfoot6,#adbar #who{display:none!important}body{padding-bottom:30px}';
     document.head.appendChild(st); }
   function start(){
     if(typeof window.beSeed === 'function'){ var bs = window.beSeed; window.beSeed = function(){ return SJ.clean(bs.apply(this, arguments)); }; }
