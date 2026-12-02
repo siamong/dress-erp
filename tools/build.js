@@ -14,7 +14,7 @@ const SRC = SRC0.split(KEEP).join(KEEP_TMP)
   .split(KEEP_TMP).join(KEEP);
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const SUPA = read('tools/vendor/supabase-2.118.0.umd.js');
-const SYNC = read('prod/sync.js'), ADMIN = read('prod/admin.js'), PUBLIC = read('prod/public.js');
+const SYNC = read('prod/sync.js'), ADMIN = read('prod/admin.js'), PUBLIC = read('prod/public.js'), PHONE = read('prod/phone.js');
 
 function must(cond, msg){ if(!cond) throw new Error('build: ' + msg); }
 function script(js){ must(!/<\/script/i.test(js), 'inline script contains </script'); return '<script>' + js + '\n</script>'; }
@@ -30,7 +30,7 @@ function build(kind, env){
   const k = h.indexOf("var DB_KEY = "); must(k > 0, 'DB_KEY not found');
   const e = h.indexOf('</script>', k); must(e > k, 'script end not found');
   const conf = 'window.D7CFG=' + JSON.stringify({url: cfg.url, anon: cfg.anon, env: env, adminPath: env === 'dev' ? '/admin/' : 'https://' + cfg.sites.admin + '/', sitePath: env === 'dev' ? '/' : 'https://' + cfg.sites.public + '/', test: !!cfg.test}) + ';';
-  const layer = script(conf) + script(SUPA) + (kind === 'admin' ? script(SYNC) + script(ADMIN) : script(PUBLIC));
+  const layer = script(conf) + script(SUPA) + (kind === 'admin' ? script(SYNC) + script(ADMIN) : script(PUBLIC)) + script(PHONE);
   h = h.slice(0, e + 9) + layer + h.slice(e + 9);
 
   // 3) 모든 스크립트 뒤 덮어쓰기
