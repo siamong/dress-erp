@@ -14,7 +14,7 @@ const SRC = SRC0.split(KEEP).join(KEEP_TMP)
   .split(KEEP_TMP).join(KEEP);
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const SUPA = read('tools/vendor/supabase-2.118.0.umd.js');
-const SYNC = read('prod/sync.js'), ADMIN = read('prod/admin.js'), PUBLIC = read('prod/public.js'), PHONE = read('prod/phone.js'), DEMO = read('prod/demo-switch.js'), SJERP = read('prod/sijak-erp.js');
+const SYNC = read('prod/sync.js'), ADMIN = read('prod/admin.js'), PUBLIC = read('prod/public.js'), PHONE = read('prod/phone.js'), DEMO = read('prod/demo-switch.js'), SJERP = read('prod/sijak-erp.js'), SJC = read('prod/sijak-common.js'), SJSITE = read('prod/sijak-site.js');
 
 function must(cond, msg){ if(!cond) throw new Error('build: ' + msg); }
 function script(js){ must(!/<\/script/i.test(js), 'inline script contains </script'); return '<script>' + js + '\n</script>'; }
@@ -81,9 +81,20 @@ site(path.join(ROOT, 'docs'), S.public, {'index.html': build('public', 'prod')},
 site(path.join(ROOT, 'dist/admin'), S.admin, {'index.html': build('admin', 'prod')}, 'User-agent: *\nDisallow: /\n');
 // 시작바이이명순 제안용 ERP 데모: dev 직원 ERP 빌드 + 서버 없이 가상 데이터로 여는 스크립트(맨 앞에 삽입)
 function sijakErp(){ let h = build('admin', 'dev'); const i = h.indexOf('<script'); must(i > 0, 'first script');
-  h = h.slice(0, i) + script(SJERP) + h.slice(i);
+  h = h.slice(0, i) + script(SJC + '\n' + SJERP) + h.slice(i);
+  must(h.split('"sitePath":"/"').length === 2, 'sijak sitePath'); h = h.replace('"sitePath":"/"', '"sitePath":"../"');   // ERP 의 홈페이지 · 웹 예약 버튼 → 시작바이이명순 홈페이지 데모
   return h.replace(/<title>[^<]*<\/title>/, '<title>[제안용 데모] 시작바이이명순 ERP</title>'); }
-const DEVF = {'index.html': build('public', 'dev'), 'admin/index.html': build('admin', 'dev'), 'sijak/index.html': read('prod/sijak.html'), 'sijak/admin/index.html': sijakErp()};
+// 시작바이이명순 홈페이지 데모의 피팅 예약: 벨에포크 원본(서버 없이 이 브라우저에 저장하는 판)을 그대로 쓰고 저장 칸만 ERP 데모와 같게
+function sijakSite(){ let h = SRC;
+  const a0 = h.indexOf('<div id="adbar">'), a1 = h.indexOf('</div></div>', a0); must(a0 > 0 && a1 > a0, 'adbar'); h = h.slice(0, a0) + h.slice(a1 + '</div></div>'.length);
+  const rep = (a, b) => { must(h.split(a).length === 2, 'sijakSite: ' + a); h = h.replace(a, b); };
+  rep("DB_KEY = 'BELLE_EPOQUE_V1'", "DB_KEY = 'SIJAK_DEMO_V1'");
+  rep("new BroadcastChannel('belle-epoque')", "new BroadcastChannel('sijak-demo')");
+  rep('Store.init(function(){ render();', 'window.SJWRAP && SJWRAP(); Store.init(function(){ render();');
+  const i = h.indexOf('<script'); must(i > 0, 'first script'); h = h.slice(0, i) + script(SJC + '\n' + SJSITE) + h.slice(i);
+  const cs = h.indexOf('>', h.indexOf('<meta charset')) + 1; h = h.slice(0, cs) + '\n<meta name="robots" content="noindex,nofollow,noarchive">\n' + h.slice(cs);
+  return h.replace(/<title>[^<]*<\/title>/, '<title>[제안용 데모] 시작바이이명순 피팅 예약</title>'); }
+const DEVF = {'index.html': build('public', 'dev'), 'admin/index.html': build('admin', 'dev'), 'sijak/index.html': read('prod/sijak.html'), 'sijak/admin/index.html': sijakErp(), 'sijak/reserve/index.html': sijakSite()};
 // 시작바이이명순 데모 영상: prod/sijak-media/ 에 넣은 파일(예: hero.mp4)을 sijak/media/ 로 복사
 const SM = path.join(ROOT, 'prod/sijak-media');
 if(fs.existsSync(SM)) fs.readdirSync(SM).filter(f => /\.(mp4|webm|jpg|png)$/i.test(f)).forEach(f => { DEVF['sijak/media/' + f] = fs.readFileSync(path.join(SM, f)); });
