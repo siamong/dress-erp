@@ -14,7 +14,7 @@ const SRC = SRC0.split(KEEP).join(KEEP_TMP)
   .split(KEEP_TMP).join(KEEP);
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const SUPA = read('tools/vendor/supabase-2.118.0.umd.js');
-const SYNC = read('prod/sync.js'), ADMIN = read('prod/admin.js'), PUBLIC = read('prod/public.js'), PHONE = read('prod/phone.js'), DEMO = read('prod/demo-switch.js');
+const SYNC = read('prod/sync.js'), ADMIN = read('prod/admin.js'), PUBLIC = read('prod/public.js'), PHONE = read('prod/phone.js'), DEMO = read('prod/demo-switch.js'), SJERP = read('prod/sijak-erp.js');
 
 function must(cond, msg){ if(!cond) throw new Error('build: ' + msg); }
 function script(js){ must(!/<\/script/i.test(js), 'inline script contains </script'); return '<script>' + js + '\n</script>'; }
@@ -79,4 +79,8 @@ function site(dir, domain, files, robots){
 const S = cfg.sites;
 site(path.join(ROOT, 'docs'), S.public, {'index.html': build('public', 'prod')}, 'User-agent: *\nAllow: /\n');
 site(path.join(ROOT, 'dist/admin'), S.admin, {'index.html': build('admin', 'prod')}, 'User-agent: *\nDisallow: /\n');
-site(path.join(ROOT, 'dist/dev'), S.dev, {'index.html': build('public', 'dev'), 'admin/index.html': build('admin', 'dev'), 'sijak/index.html': read('prod/sijak.html')}, 'User-agent: *\nDisallow: /\n');
+// 시작바이이명순 제안용 ERP 데모: dev 직원 ERP 빌드 + 서버 없이 가상 데이터로 여는 스크립트(맨 앞에 삽입)
+function sijakErp(){ let h = build('admin', 'dev'); const i = h.indexOf('<script'); must(i > 0, 'first script');
+  h = h.slice(0, i) + script(SJERP) + h.slice(i);
+  return h.replace(/<title>[^<]*<\/title>/, '<title>[제안용 데모] 시작바이이명순 ERP</title>'); }
+site(path.join(ROOT, 'dist/dev'), S.dev, {'index.html': build('public', 'dev'), 'admin/index.html': build('admin', 'dev'), 'sijak/index.html': read('prod/sijak.html'), 'sijak/admin/index.html': sijakErp()}, 'User-agent: *\nDisallow: /\n');

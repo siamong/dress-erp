@@ -95,6 +95,31 @@ footer b{font:500 18px/1 var(--serif);letter-spacing:.22em;color:#efe6d8}footer 
   .ph{padding:56px 0 40px}.ph h1{font-size:42px}.band .wrap{grid-template-columns:1fr;gap:28px;padding-top:56px;padding-bottom:56px}.band h2{font-size:34px}
   .kv{grid-template-columns:92px 1fr}
 }
+
+/* CLASSIC — 벨에포크 메인 흐름 */
+.bh{min-height:calc(100vh - 110px);display:flex;flex-direction:column;justify-content:center;position:relative;padding:60px 0 90px;background:radial-gradient(120% 90% at 70% 40%,#2a2520 0%,#141210 60%)}
+.bh-in{max-width:1240px;margin:0 auto;padding:0 32px;width:100%;display:grid;grid-template-columns:1.1fr auto;gap:64px;align-items:center}
+.bh h1{font:400 120px/1 var(--serif);letter-spacing:.08em;margin:22px 0 18px}.bh h1 em{font-style:italic}.bh .ko{font-size:21px;font-weight:300;color:#e8dfd2}
+.bh .acts{display:flex;gap:10px;margin-top:38px;flex-wrap:wrap}
+.bh-scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:500 11px/1 var(--serif);letter-spacing:.32em;color:#bfae93;display:flex;flex-direction:column;align-items:center;gap:10px}
+.bh-scroll i{width:1px;height:38px;background:linear-gradient(#bfae93,transparent);animation:bhs 2s infinite}@keyframes bhs{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.bb{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);align-items:center}.bb.rev .bb-film{order:2}
+.bb-film{background:var(--paper2);padding:56px;display:flex;justify-content:center}.bb-film .ig{width:min(400px,100%)}
+.bb-tx{padding:64px 80px;display:flex;flex-direction:column;gap:18px}.bb-tx .no{font:400 15px/1 var(--serif);color:var(--acc);letter-spacing:.2em}.bb-tx h2{font:400 46px/1.05 var(--serif)}.bb-tx h2 em{font-style:italic}.bb-tx p{color:var(--ink2);max-width:420px}.bb-tx .more{align-self:flex-start}
+.bband{text-align:center;padding:96px 0}.bband h2{font:400 52px/1 var(--serif);margin:16px 0 18px}.bband h2 em{font-style:italic}.bband p{color:#cfc6b8}.bband .acts{display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+/* AI 상담 (데모 · 자동 안내) */
+#ai-btn{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:8px;background:var(--dark);color:#fff;border:0;border-radius:30px;padding:13px 20px;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.28)}#ai-btn i{color:#d8c19a;font-style:normal}
+#ai{position:fixed;right:18px;bottom:78px;z-index:81;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 140px));background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden}
+#ai.on{display:flex}#ai .ah{background:var(--dark);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}#ai .ah b{font:500 16px/1 var(--serif);letter-spacing:.14em}#ai .ah small{display:block;font-size:10.5px;color:#bfae93;margin-top:4px}
+#ai .ah button{background:none;border:0;color:#fff;font-size:20px;line-height:1}
+#ai .ab{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+#ai .m{max-width:86%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.6;white-space:pre-line}#ai .m.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-top-left-radius:4px}#ai .m.me{background:var(--dark);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+#ai .m a{text-decoration:underline}#ai .qs{display:flex;flex-wrap:wrap;gap:6px}#ai .qs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 11px;font-size:12px}
+#ai form{display:flex;border-top:1px solid var(--line)}#ai input{flex:1;border:0;padding:13px 14px;font:inherit;font-size:13.5px;outline:none}#ai form button{border:0;background:var(--dark);color:#fff;padding:0 16px;font-size:13px}
+#ai .note{font-size:10.5px;color:var(--mute);text-align:center;padding:6px;border-top:1px solid var(--line)}
+@media(max-width:820px){.bh{min-height:0;padding:48px 0 80px}.bh-in{grid-template-columns:1fr;justify-items:center;text-align:center;padding:0 18px;gap:34px}.bh h1{font-size:64px}.bh .ko{font-size:17px}.bh .acts{justify-content:center}
+  .bb{grid-template-columns:1fr}.bb.rev .bb-film{order:0}.bb-film{padding:28px 18px}.bb-tx{padding:34px 22px}.bb-tx h2{font-size:34px}.bband{padding:64px 0}.bband h2{font-size:36px}
+  #ai-btn{right:10px;bottom:56px;padding:11px 16px}#ai{right:8px;bottom:108px}}
 </style>
 </head>
 <body>
@@ -105,7 +130,11 @@ footer b{font:500 18px/1 var(--serif);letter-spacing:.22em;color:#efe6d8}footer 
   <a class="btn" href="#/contact">상담 예약</a>
 </div></header>
 <main id="main"></main>
-<div id="demo-sw"><span>DEMO</span><a href="../">BELLE EPOQUE</a><b>C:ZACC 시작바이이명순</b></div>
+<button id="ai-btn" onclick="aiOpen()"><i>✦</i> AI 상담</button>
+<div id="ai"><div class="ah"><div><b>C:ZACC</b><small>AI 상담 · 데모 · 자동 안내</small></div><button onclick="aiOpen(false)" aria-label="닫기">×</button></div><div class="ab" id="ai-b"></div>
+<form onsubmit="aiAsk(this.q.value);this.q.value='';return false"><input name="q" placeholder="궁금한 점을 적어 주세요" autocomplete="off" maxlength="200"><button>보내기</button></form>
+<div class="note">공개된 정보만으로 답하는 데모예요 · 입력한 내용은 저장 · 전송되지 않아요</div></div>
+<div id="demo-sw"><span>DEMO</span><a href="../">BELLE EPOQUE</a><b>C:ZACC 시작바이이명순</b><a href="admin/">ERP</a></div>
 <footer><div class="wrap"><div><b>C:ZACC</b><div style="margin-top:10px">시작바이이명순 · A part of LEE MYUNG SOON HOUSE</div>
 <nav><a href="#/">HOME</a><a href="#/about">ABOUT</a><a href="#/collection">COLLECTION</a><a href="#/reels">REELS</a><a href="#/contact">CONTACT</a></nav></div>
 <div style="max-width:520px">이 페이지는 홈페이지 구성을 보여 드리기 위한 <b style="font:inherit;color:#efe6d8;letter-spacing:0">제안용 데모</b>예요. 시작바이이명순의 공식 사이트가 아니며, 영상 · 소개 글의 권리는 시작바이이명순에 있어요.</div></div></footer>
@@ -126,13 +155,16 @@ footer b{font:500 18px/1 var(--serif);letter-spacing:.22em;color:#efe6d8}footer 
     '<div><p style="color:var(--ink2);margin-bottom:22px">모든 문의는 전화로 안내돼요. 이 데모 페이지에서는 예약 · 문의를 받지 않아요.</p><a class="btn" href="tel:025111011">02-511-1011 전화하기</a> <a class="btn gh" href="#/contact" style="margin-left:6px">연락처 보기</a></div></div></section>';
 
   function classic(){
-    var blocks = [['Collection','01','시즌 컬렉션','시즌마다 새로 선보이는 컬렉션과 쇼를 한곳에 모았어요.','#/collection'],['Reels','02','릴스','인스타그램에 올라온 최신 영상을 세로 화면 그대로 볼 수 있어요.','#/reels'],['Contact','03','상담 예약','방문 상담은 전화로 예약해 주세요.','#/contact']];
-    return '<section class="dark c-hero"><div class="wrap">'+sw('classic')+'<div class="eb">C:ZACC BY LEE MYUNG SOON</div><h1>C:ZACC</h1><div class="ko">당신의 시작을 위한 브라이덜 컬렉션</div><p>A part of LEE MYUNG SOON HOUSE</p>'+
-      '<div class="acts"><a class="btn lt" href="#/contact">상담 예약</a><a class="btn lg" href="#/collection">컬렉션 보기</a></div>'+
-      '<div class="c-film">'+ig(R[0], false)+ig(R[1], false)+'</div><div class="src">영상 출처: 인스타그램 <a href="'+IG+'reels/" target="_blank" rel="noopener">@czacc_official</a></div></div></section>'+
-      '<section class="c-intro"><div class="wrap"><div class="wm">C:ZACC</div><p>시작바이이명순은 이명순 하우스의 브라이덜 라인이에요. 시즌별 컬렉션과 쇼 영상을 이곳에 모았어요.</p></div></section>'+
-      blocks.map(function(b, i){ return '<section class="blk'+(i % 2 ? ' rev' : '')+'"><a class="bx" href="'+b[4]+'">'+b[0]+'</a><div class="tx"><span class="no">'+b[1]+'</span><h2>'+b[2]+'</h2><p>'+b[3]+'</p><a class="more" href="'+b[4]+'" style="align-self:flex-start">VIEW MORE</a></div></section>'; }).join('')+
-      '<section class="sec"><div class="wrap"><div class="sh"><div><div class="eb">NEW</div><h2>Latest <em>reels</em></h2></div><a class="more" href="#/reels">VIEW ALL</a></div><div class="grid">'+R.slice(2, 5).map(function(c){ return ig(c); }).join('')+'</div></div></section>'+CONTACT;
+    /* 벨에포크 메인과 같은 흐름: 꽉 찬 첫 화면 → 소개(큰 워터마크) → 01 · 02 · 03 블록(영상 + 글) → 새 릴스 → 예약 띠 → 연락처 */
+    var blocks = [['View the collection','시즌마다 새로 선보이는 컬렉션과 쇼를 한곳에 모았어요. 시즌을 누르면 인스타그램 하이라이트로 이어져요.','#/collection',R[1]],['View the reels','인스타그램에 올라온 최신 영상을 세로 화면 그대로 볼 수 있어요.','#/reels',R[2]],['Visit the house','A part of LEE MYUNG SOON HOUSE. 방문 상담은 전화로 예약해 주세요.','#/contact',R[3]]];
+    return '<section class="dark bh"><div class="bh-in"><div class="bh-tx">'+sw('classic')+'<div class="eb">BRIDAL COLLECTION</div><h1>C:<em>ZACC</em></h1><div class="ko">당신의 시작을 위한 브라이덜 컬렉션</div>'+
+      '<div class="acts"><a class="btn lt" href="#/contact">상담 예약</a><a class="btn lg" href="#/collection">컬렉션 보기</a></div></div>'+
+      '<div class="bh-film"><div class="phone">'+fr(R[0], false)+'</div><div class="src">영상 출처: 인스타그램 <a href="'+IG+'reels/" target="_blank" rel="noopener">@czacc_official</a></div></div></div>'+
+      '<a class="bh-scroll" href="#bintro" onclick="document.getElementById(\'bintro\').scrollIntoView({behavior:\'smooth\'});return false">SCROLL<i></i></a></section>'+
+      '<section class="c-intro" id="bintro"><div class="wrap"><div class="wm">C:ZACC</div><p>시작바이이명순은 이명순 하우스의 브라이덜 라인이에요. 시즌별 컬렉션과 쇼 영상을 이곳에 모았어요.</p></div></section>'+
+      blocks.map(function(b, i){ return '<section class="bb'+(i % 2 ? ' rev' : '')+'"><div class="bb-film">'+ig(b[3])+'</div><div class="bb-tx"><span class="no">0'+(i + 1)+'</span><h2>'+b[0].replace(/ (\w+)$/, ' <em>$1</em>')+'</h2><p>'+b[1]+'</p><a class="more" href="'+b[2]+'">VIEW MORE</a></div></section>'; }).join('')+
+      '<section class="sec"><div class="wrap"><div class="sh"><div><div class="eb">REELS</div><h2>New <em>arrivals</em></h2></div><p>인스타그램에 올라온 최신 릴스예요. 영상을 누르면 인스타그램에서 재생돼요.</p><a class="more" href="#/reels">VIEW ALL</a></div><div class="grid">'+R.slice(4, 7).map(function(c){ return ig(c); }).join('')+'</div></div></section>'+
+      '<section class="dark bband"><div class="wrap"><div class="eb">RESERVATION</div><h2>Private <em>consultation</em></h2><p>모든 상담은 전화로 예약해요. 궁금한 점은 오른쪽 아래 AI 상담에서 먼저 물어봐도 돼요.</p><div class="acts"><a class="btn lt" href="tel:025111011">02-511-1011 전화하기</a><button class="btn lg" onclick="aiOpen(true)">AI 상담</button></div></div></section>';
   }
   function reels(){
     var nx = [['♡','컬렉션','시즌별 컬렉션 보기','#/collection'],['▶','릴스 전체','영상 '+R.length+'개 모아 보기','#/reels'],['☎','상담 예약','전화로 안내해 드려요','#/contact'],['↗','인스타그램','@czacc_official',IG]];
@@ -159,6 +191,32 @@ footer b{font:500 18px/1 var(--serif);letter-spacing:.22em;color:#efe6d8}footer 
       '<dt>LINK</dt><dd><a href="https://linkbio.co/LEEMYUNGSOONHOUSE" target="_blank" rel="noopener">linkbio.co/LEEMYUNGSOONHOUSE</a></dd><dt>NOTE</dt><dd>모든 문의는 전화로만 안내돼요. 이 데모 페이지에서는 예약 · 문의를 받지 않아요.</dd></dl>'+
       '<p style="text-align:center;margin-top:44px"><a class="btn" href="tel:025111011">전화로 상담 예약</a></p></div></section>'; }
   };
+
+  /* AI 상담: 공개 정보만으로 답하는 규칙 기반 안내(서버 · 외부 전송 없음) */
+  var TEL = '<a href="tel:025111011">02-511-1011</a>';
+  var QA = [
+    [/예약|상담|방문|피팅|투어|가능/, '방문 상담은 전화로 예약해요.\n전화: '+TEL+'\n모든 문의는 전화로만 안내돼요.', '예약'],
+    [/가격|비용|얼마|금액|견적|대여료|패키지/, '드레스 비용은 컬렉션과 진행 내용에 따라 달라요. 정확한 금액은 전화 상담에서 안내받을 수 있어요.\n전화: '+TEL, '비용'],
+    [/컬렉션|시즌|신상|F\/W|S\/S|S\/F|쇼|show/i, '시즌 컬렉션은 COLLECTION 메뉴에 모아 두었어요. 2026 F/W · 2026 show · 2026 S/F · 2026 S/S · 2025 show · 2025 F/W가 있어요.\n<a href="#/collection">컬렉션 보기</a>', '컬렉션'],
+    [/영상|릴스|reels|동영상/i, '최신 릴스 '+R.length+'개를 REELS 메뉴에서 볼 수 있어요.\n<a href="#/reels">릴스 보기</a>', '릴스'],
+    [/위치|주소|어디|오시는|찾아|주차/, '정확한 위치와 방문 안내는 전화로 확인해 주세요.\n전화: '+TEL+'\n<a href="#/contact">연락처 보기</a>', '위치'],
+    [/인스타|instagram|sns/i, '인스타그램 <a href="'+IG+'" target="_blank" rel="noopener">@czacc_official</a>에서 새 소식을 볼 수 있어요.', '인스타'],
+    [/이명순|하우스|브랜드|시작|czacc|c:zacc/i, '시작바이이명순(C:ZACC)은 이명순 하우스의 브라이덜 컬렉션이에요.\n<a href="#/about">소개 보기</a>', '브랜드'],
+    [/시간|영업|휴무|몇시/, '상담 가능 시간은 전화로 확인해 주세요.\n전화: '+TEL, '시간']
+  ];
+  var CHIPS = ['상담 예약은 어떻게 해요?', '시즌 컬렉션 보여 주세요', '비용이 궁금해요', '위치 · 연락처', '릴스 영상 보기'];
+  function aiMsg(who, html){ var b = document.getElementById('ai-b'), d = document.createElement('div'); d.className = 'm '+who; d.innerHTML = html; b.appendChild(d); b.scrollTop = b.scrollHeight; return d; }
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function chips(){ Array.prototype.forEach.call(document.querySelectorAll('#ai-b .m.qsm'), function(x){ x.remove(); }); var d = aiMsg('bot', '<div class="qs">'+CHIPS.map(function(c){ return '<button type="button">'+c+'</button>'; }).join('')+'</div>'); d.classList.add('qsm'); d.style.background = 'transparent'; d.style.border = '0'; d.style.padding = '0';
+    Array.prototype.forEach.call(d.querySelectorAll('button'), function(x){ x.onclick = function(){ aiAsk(x.textContent); }; }); }
+  var started = false;
+  window.aiOpen = function(v){ var a = document.getElementById('ai'); var on = v === undefined ? !a.classList.contains('on') : !!v; a.classList.toggle('on', on);
+    if(on && !started){ started = true; aiMsg('bot', '안녕하세요, C:ZACC 시작바이이명순 AI 상담이에요.\n컬렉션 · 상담 예약 · 연락처를 안내해 드려요.'); chips(); }
+    if(on) setTimeout(function(){ a.querySelector('input').focus(); }, 50); };
+  window.aiAsk = function(q){ q = String(q || '').trim(); if(!q) return; aiMsg('me', esc(q));
+    var hit = QA.filter(function(x){ return x[0].test(q); })[0];
+    setTimeout(function(){ aiMsg('bot', hit ? hit[1] : '그 내용은 제가 확실히 답하기 어려워요. 전화로 문의해 주시면 자세히 안내받을 수 있어요.\n전화: '+TEL); chips(); }, 350); };
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('#ai .m a[href^="#/"]'); if(a) aiOpen(false); });
   function render(){
     var r = (location.hash || '#/').replace(/^#\/?/, '').split(/[/?]/)[0];
     var f = P[r];
