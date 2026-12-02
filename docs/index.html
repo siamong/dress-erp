@@ -3791,15 +3791,53 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         .catch(function(e){ say(msgOf(e)); }); };
     window.mbFindSave = function(){ say('비밀번호 재설정은 매장으로 문의해 주세요'); };
 
+    /* 가상 브랜드 데모: 한 주소에서 BELLE EPOQUE ↔ MAISON ÉLIA(가상 브랜드) 전환 — 문구 · 색만 바꾸고 데이터 · 예약은 같음 */
+    (function(){
+      var BK = 'be_brand', RP = [['BELLE ÉPOQUE', 'MAISON ÉLIA'], ['BELLE EPOQUE', 'MAISON ÉLIA'], ['Belle *Époque*', 'Maison *Élia*'], ['Belle Époque', 'Maison Élia'], ['Belle Epoque', 'Maison Elia'], ['belle epoque wedding', 'maison élia'], ['belle epoque', 'maison élia'], ['벨에포크 웨딩', '메종 엘리아'], ['벨에포크', '메종 엘리아'], ['차유리 디자이너', '엘리아 디자이너']];
+      window.beBrand = function(){ try{ return localStorage.getItem(BK) === 'elia' ? 'elia' : 'be'; }catch(e){ return 'be'; } };
+      function on(){ return beBrand() === 'elia'; }
+      function swap(t){ for(var i = 0; i < RP.length; i++) if(t.indexOf(RP[i][0]) >= 0) t = t.split(RP[i][0]).join(RP[i][1]); return t; }
+      var _BE = window.BE, cache = {src:null, out:null};
+      window.BE = function(){ var b = _BE.apply(this, arguments); if(!on()) return b;
+        var j = JSON.stringify(b); if(cache.src === j) return cache.out;
+        var o = JSON.parse(swap(j)); if(o.popup) o.popup.on = false; cache.src = j; cache.out = o; return o; };
+      function walk(root){ if(!on() || !root) return;
+        if(root.nodeType === 3){ if(root.parentNode && root.parentNode.closest && root.parentNode.closest('#be-brsw')) return; var v = root.nodeValue, w = swap(v); if(w !== v) root.nodeValue = w; return; }
+        if(root.nodeType !== 1) return;
+        if(root.id === 'be-brsw' || (root.closest && root.closest('#be-brsw'))) return;
+        var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n; while((n = tw.nextNode())){ if(n.parentNode && n.parentNode.closest && n.parentNode.closest('#be-brsw')) continue; var x = n.nodeValue, y = swap(x); if(y !== x) n.nodeValue = y; }
+        Array.prototype.forEach.call(root.querySelectorAll ? root.querySelectorAll('[alt],[title],[aria-label],[placeholder]') : [], function(e){ ['alt', 'title', 'aria-label', 'placeholder'].forEach(function(k){ var v = e.getAttribute(k); if(v){ var w = swap(v); if(w !== v) e.setAttribute(k, w); } }); }); }
+      function paint(){ var sr = document.getElementById('site-root'); if(sr) sr.classList.toggle('br-elia', on()); document.body.classList.toggle('br-elia', on());
+        if(on()){ walk(document.body); var t = swap(document.title); if(t !== document.title) document.title = t; } else if(/MAISON ÉLIA|메종 엘리아/.test(document.title)) document.title = document.title.replace('MAISON ÉLIA — 메종 엘리아', 'BELLE EPOQUE — 벨에포크 웨딩');
+        var bar = document.getElementById('be-brsw');
+        if(!bar){ bar = document.createElement('div'); bar.id = 'be-brsw'; document.body.appendChild(bar); }
+        bar.innerHTML = '<span>BRAND</span><button class="'+(on() ? '' : 'on')+'" onclick="beSetBrand(\'be\')">BELLE EPOQUE</button><button class="'+(on() ? 'on' : '')+'" onclick="beSetBrand(\'elia\')">MAISON ÉLIA<small>가상 · 데모</small></button>';
+        bar.style.display = (window.MODE === 'erp') ? 'none' : ''; }
+      window.beSetBrand = function(v){ try{ localStorage.setItem(BK, v); }catch(e){} if(v !== 'elia') location.reload(); else { sRender(false); paint(); } };
+      var css = document.createElement('style'); css.textContent =
+        '#site-root.be.br-elia{--paper:#FFFFFF;--paper2:#F6EEEB;--ink:#2A1F24;--ink2:#5A4A50;--mute:#97868C;--line:#EADDD8;--gold:#B0767E;--dark:#2A1E23}'+
+        'body.br-elia #site-root .be-band,body.br-elia #site-root .be-hero{background-color:#2A1E23}body.br-elia #site-root .eyebrow{color:#B0767E}'+
+        'body.br-elia .be-hl a span{background:linear-gradient(135deg,#E3B7B5,#8E5A63)}body.br-elia .be-rl-me i{background:#F3DCD8}'+
+        '#be-brsw{position:fixed;left:14px;bottom:14px;z-index:90;display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.94);border:1px solid #DDD5CB;border-radius:30px;padding:3px 3px 3px 12px;box-shadow:0 8px 24px rgba(0,0,0,.12);font-family:inherit}'+
+        '#be-brsw span{font-size:9.5px;letter-spacing:.2em;color:#9A9188;margin-right:6px}#be-brsw button{border:0;background:transparent;color:#4B4743;font-size:10.5px;letter-spacing:.14em;padding:8px 12px;border-radius:30px;cursor:pointer;line-height:1.1;display:flex;flex-direction:column;align-items:center}'+
+        '#be-brsw button small{font-size:9px;letter-spacing:.02em;opacity:.7;margin-top:2px}#be-brsw button.on{background:#161412;color:#fff}body.br-elia #be-brsw button.on{background:#2A1E23}'+
+        '@media(max-width:900px){#be-brsw{bottom:auto;top:72px;left:50%;transform:translateX(-50%);padding:2px;box-shadow:0 4px 14px rgba(0,0,0,.15)}#be-brsw span,#be-brsw button small{display:none}#be-brsw button{padding:7px 11px;font-size:9.5px;white-space:nowrap}}';
+      document.head.appendChild(css);
+      var _sr = window.sRender; window.sRender = function(){ var r = _sr.apply(this, arguments); try{ paint(); }catch(e){} return r; };
+      try{ new MutationObserver(function(ms){ if(!on()) return; ms.forEach(function(m){ Array.prototype.forEach.call(m.addedNodes, walk); }); }).observe(document.body, {childList:true, subtree:true}); }catch(e){}
+      try{ paint(); }catch(e){}
+    })();
+
     /* 홈 메인 2가지: CLASSIC(기존) · REELS(세로 영상 · 릴스 그리드 구성) — 한 주소에서 위쪽 버튼으로 전환 */
     (function(){
       var KEY = 'be_home_style';
-      function style(){ try{ return localStorage.getItem(KEY) === 'reels' ? 'reels' : 'classic'; }catch(e){ return 'classic'; } }
-      window.beHomeStyle = function(v){ try{ localStorage.setItem(KEY, v); }catch(e){} sRender(true); try{ window.scrollTo(0, 0); }catch(e){} };
+      function bk(){ return KEY + (window.beBrand && beBrand() === 'elia' ? '_elia' : ''); }
+      function style(){ var v = null; try{ v = localStorage.getItem(bk()); }catch(e){} if(!v) v = (window.beBrand && beBrand() === 'elia') ? 'reels' : 'classic'; return v === 'reels' ? 'reels' : 'classic'; }
+      window.beHomeStyle = function(v){ try{ localStorage.setItem(bk(), v); }catch(e){} sRender(true); try{ window.scrollTo(0, 0); }catch(e){} };
       var css = document.createElement('style'); css.textContent =
-        '.be-sw{position:absolute;left:36px;bottom:36px;z-index:6;display:flex;background:rgba(20,18,16,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);border-radius:30px;padding:3px}'+
+        '.be-sw{position:absolute;left:48px;top:104px;z-index:6;display:flex;background:rgba(20,18,16,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);border-radius:30px;padding:3px}'+
         '.be-sw button{border:0!important;background:transparent!important;color:rgba(255,255,255,.8)!important;-webkit-text-fill-color:currentColor;font-size:11px!important;font-weight:500;line-height:1!important;letter-spacing:.18em;padding:9px 16px!important;border-radius:30px;cursor:pointer;width:auto!important;height:auto!important}.be-sw button.on{background:#fff!important;color:#161412!important}'+
-        '.be-rl{background:#0f0e0d;color:#f4efe7;position:relative;padding:120px 0 90px!important;overflow:hidden}'+
+        '.be-rl{background:var(--dark,#0f0e0d);color:#f4efe7;position:relative;padding:120px 0 90px!important;overflow:hidden}'+
         '.be-rl-in{max-width:1240px;margin:0 auto;padding:0 48px!important;box-sizing:border-box;display:grid;grid-template-columns:1fr auto 1fr;gap:56px;align-items:center}'+
         '.be-rl-l .eyebrow{color:#b9ad9a}.be-rl-l h1{font-family:var(--serif,serif);font-weight:400;font-size:58px;line-height:1.02;margin:18px 0 26px}.be-rl-l p{color:#cfc6b8;font-size:14px;line-height:1.9;max-width:360px}'+
         '.be-rl-l .acts{display:flex;gap:10px;margin-top:32px;flex-wrap:wrap}.be-rl-l .btn.ln{background:transparent!important;color:#f4efe7!important;border:1px solid rgba(255,255,255,.55)!important}'+
@@ -3824,7 +3862,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         '.be-rg-t{position:relative;aspect-ratio:9/16;overflow:hidden;background:#ece6dc;cursor:pointer}.be-rg-t .phw,.be-rg-t>img{display:block;width:100%;height:100%}.be-rg-t svg,.be-rg-t img{width:100%;height:100%;object-fit:cover;transition:transform .6s}'+
         '.be-rg-t:hover svg,.be-rg-t:hover img{transform:scale(1.04)}.be-rg-t:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.55))}'+
         '.be-rg-t em{position:absolute;top:12px;right:12px;z-index:1;color:#fff;font-style:normal;font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.5)}.be-rg-t div{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;color:#fff}.be-rg-t div b{display:block;font-weight:500;font-size:14px}.be-rg-t div small{font-size:11px;opacity:.8;letter-spacing:.1em}'+
-        '@media(max-width:900px){.be-rl{padding:0!important}.be-rl-in{display:block;padding:0!important}.be-rl-l,.be-rl-r{display:none}.be-rl-ph{height:100svh;width:100%;aspect-ratio:auto;border-radius:0;border:0}.be-rl-top{top:150px}.be-rl-bar{top:142px}.be-sw{top:88px;bottom:auto;left:50%;transform:translateX(-50%)}'+
+        '@media(max-width:900px){.be-rl{padding:0!important}.be-rl-in{display:block;padding:0!important}.be-rl-l,.be-rl-r{display:none}.be-rl-ph{height:100svh;width:100%;aspect-ratio:auto;border-radius:0;border:0}.be-rl-top{top:200px}.be-rl-bar{top:192px}.be-sw{top:142px!important;left:50%;transform:translateX(-50%)}'+
         '.be-hl .wrap{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 18px;gap:18px}.be-hl a span{width:68px;height:68px}.be-rg-g{gap:2px}.be-rg-t div b{font-size:12px}}';
       document.head.appendChild(css);
       function sw(cur){ return '<div class="be-sw"><button class="'+(cur === 'classic' ? 'on' : '')+'" onclick="beHomeStyle(\'classic\')">CLASSIC</button><button class="'+(cur === 'reels' ? 'on' : '')+'" onclick="beHomeStyle(\'reels\')">REELS</button></div>'; }
