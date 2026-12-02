@@ -14,7 +14,7 @@ const SRC = SRC0.split(KEEP).join(KEEP_TMP)
   .split(KEEP_TMP).join(KEEP);
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const SUPA = read('tools/vendor/supabase-2.118.0.umd.js');
-const SYNC = read('prod/sync.js'), ADMIN = read('prod/admin.js'), PUBLIC = read('prod/public.js'), PHONE = read('prod/phone.js');
+const SYNC = read('prod/sync.js'), ADMIN = read('prod/admin.js'), PUBLIC = read('prod/public.js'), PHONE = read('prod/phone.js'), DEMO = read('prod/demo-switch.js');
 
 function must(cond, msg){ if(!cond) throw new Error('build: ' + msg); }
 function script(js){ must(!/<\/script/i.test(js), 'inline script contains </script'); return '<script>' + js + '\n</script>'; }
@@ -35,7 +35,7 @@ function build(kind, env){
 
   // 3) 모든 스크립트 뒤 덮어쓰기
   const b = h.lastIndexOf('</body>'); must(b > 0, 'body end');
-  h = h.slice(0, b) + script('window.D7POST && window.D7POST();') + h.slice(b);
+  h = h.slice(0, b) + script('window.D7POST && window.D7POST();') + (kind === 'public' && env === 'dev' ? script(DEMO + '\nwindow.D7DEMO();') : '') + h.slice(b);
 
   // 4) 보안 메타
   const host = new URL(cfg.url).host;
