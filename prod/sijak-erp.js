@@ -6,7 +6,7 @@
 (function(){
   'use strict';
   var REV = 1, SEEN = '';
-  function doc(){ var d = SJ.get(); if(!d){ d = SJ.demo(window.seedDB()); SJ.put(d); } return d; }
+  function doc(){ var d = SJ.get(); if(!d){ d = SJ.demo(window.seedDB()); SJ.put(d); } else if(SJ.looks(d)) SJ.put(d); return d; }
   function json(x){ return Promise.resolve(new Response(JSON.stringify(x), {status:200, headers:{'Content-Type':'application/json'}})); }
   function body(o){ try{ return JSON.parse(o && o.body || '{}'); }catch(e){ return {}; } }
   window.D7DEMORESET = SJ.reset;
@@ -32,7 +32,7 @@
     document.head.appendChild(st); }
   function start(){
     if(typeof window.beSeed === 'function'){ var bs = window.beSeed; window.beSeed = function(){ return SJ.clean(bs.apply(this, arguments)); }; }
-    bar(); SJ.watch('#sjdemo'); document.title = '[제안용 데모] 시작바이이명순 ERP';
+    bar(); SJ.watch('#sjdemo, #d7bar'); document.title = '[제안용 데모] 시작바이이명순 ERP';
     var go = function(){ if(window.D7ADMIN && D7ADMIN.enter) D7ADMIN.enter().then(function(){ setTimeout(function(){ if(window.DB){
         Object.keys(DB).forEach(function(k){ if(DB[k] && typeof DB[k] === 'object') DB[k] = SJ.clean(DB[k]); }); SJ.fixCo(DB);
         try{ D7ADMIN.ST.base = D7SYNC.clone(DB); }catch(e){} SEEN = SJ.put(D7SYNC.clone(DB)); }

@@ -14,7 +14,7 @@ const SRC = SRC0.split(KEEP).join(KEEP_TMP)
   .split(KEEP_TMP).join(KEEP);
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const SUPA = read('tools/vendor/supabase-2.118.0.umd.js');
-const SYNC = read('prod/sync.js'), ADMIN = read('prod/admin.js'), PUBLIC = read('prod/public.js'), PHONE = read('prod/phone.js'), DEMO = read('prod/demo-switch.js'), SJERP = read('prod/sijak-erp.js'), SJC = read('prod/sijak-common.js'), SJSITE = read('prod/sijak-site.js');
+const SYNC = read('prod/sync.js'), ADMIN = read('prod/admin.js'), PUBLIC = read('prod/public.js'), PHONE = read('prod/phone.js'), BAR = read('prod/demo-bar.js'), SJERP = read('prod/sijak-erp.js'), SJC = read('prod/sijak-common.js'), SJSITE = read('prod/sijak-site.js');
 
 function must(cond, msg){ if(!cond) throw new Error('build: ' + msg); }
 function script(js){ must(!/<\/script/i.test(js), 'inline script contains </script'); return '<script>' + js + '\n</script>'; }
@@ -35,7 +35,7 @@ function build(kind, env){
 
   // 3) 모든 스크립트 뒤 덮어쓰기
   const b = h.lastIndexOf('</body>'); must(b > 0, 'body end');
-  h = h.slice(0, b) + script('window.D7POST && window.D7POST();') + (kind === 'public' && env === 'dev' ? script(DEMO + '\nwindow.D7DEMO();') : '') + h.slice(b);
+  h = h.slice(0, b) + script('window.D7POST && window.D7POST();') + (env === 'dev' ? script(BAR + (kind === 'public' ? "\nD7BAR('be-home', './', 'fixed');" : "\nD7BAR('be-erp', '../', 'adbar');")) : '') + h.slice(b);
 
   // 4) 보안 메타
   const host = new URL(cfg.url).host;
@@ -83,6 +83,7 @@ site(path.join(ROOT, 'dist/admin'), S.admin, {'index.html': build('admin', 'prod
 function sijakErp(){ let h = build('admin', 'dev'); const i = h.indexOf('<script'); must(i > 0, 'first script');
   h = h.slice(0, i) + script(SJC + '\n' + SJERP) + h.slice(i);
   must(h.split('"sitePath":"/"').length === 2, 'sijak sitePath'); h = h.replace('"sitePath":"/"', '"sitePath":"../"');   // ERP 의 홈페이지 · 웹 예약 버튼 → 시작바이이명순 홈페이지 데모
+  must(h.split("D7BAR('be-erp', '../', 'adbar')").length === 2, 'sijak bar'); h = h.replace("D7BAR('be-erp', '../', 'adbar')", "D7BAR('sj-erp', '../../', 'adbar')");
   return h.replace(/<title>[^<]*<\/title>/, '<title>[제안용 데모] 시작바이이명순 ERP</title>'); }
 // 시작바이이명순 홈페이지 데모의 피팅 예약: 벨에포크 원본(서버 없이 이 브라우저에 저장하는 판)을 그대로 쓰고 저장 칸만 ERP 데모와 같게
 function sijakSite(){ let h = SRC;
@@ -90,11 +91,13 @@ function sijakSite(){ let h = SRC;
   const rep = (a, b) => { must(h.split(a).length === 2, 'sijakSite: ' + a); h = h.replace(a, b); };
   rep("DB_KEY = 'BELLE_EPOQUE_V1'", "DB_KEY = 'SIJAK_DEMO_V1'");
   rep("new BroadcastChannel('belle-epoque')", "new BroadcastChannel('sijak-demo')");
+  must(h.split("'be_wish'").length === 3, 'be_wish'); h = h.split("'be_wish'").join("'sijak_wish'");   // 홈페이지 컬렉션 ♡ = 예약의 입어볼 드레스
   rep('Store.init(function(){ render();', 'window.SJWRAP && SJWRAP(); Store.init(function(){ render();');
   const i = h.indexOf('<script'); must(i > 0, 'first script'); h = h.slice(0, i) + script(SJC + '\n' + SJSITE) + h.slice(i);
   const cs = h.indexOf('>', h.indexOf('<meta charset')) + 1; h = h.slice(0, cs) + '\n<meta name="robots" content="noindex,nofollow,noarchive">\n' + h.slice(cs);
   return h.replace(/<title>[^<]*<\/title>/, '<title>[제안용 데모] 시작바이이명순 피팅 예약</title>'); }
-const DEVF = {'index.html': build('public', 'dev'), 'admin/index.html': build('admin', 'dev'), 'sijak/index.html': read('prod/sijak.html'), 'sijak/admin/index.html': sijakErp(), 'sijak/reserve/index.html': sijakSite()};
+function sijakHome(){ const h = read('prod/sijak.html'), b = h.lastIndexOf('</body>'); must(b > 0, 'sijak body'); return h.slice(0, b) + script(BAR + "\nD7BAR('sj-home', '../', 'static');") + h.slice(b); }
+const DEVF = {'index.html': build('public', 'dev'), 'admin/index.html': build('admin', 'dev'), 'sijak/index.html': sijakHome(), 'sijak/admin/index.html': sijakErp(), 'sijak/reserve/index.html': sijakSite()};
 // 시작바이이명순 데모 영상: prod/sijak-media/ 에 넣은 파일(예: hero.mp4)을 sijak/media/ 로 복사
 const SM = path.join(ROOT, 'prod/sijak-media');
 if(fs.existsSync(SM)) fs.readdirSync(SM).filter(f => /\.(mp4|webm|jpg|png)$/i.test(f)).forEach(f => { DEVF['sijak/media/' + f] = fs.readFileSync(path.join(SM, f)); });

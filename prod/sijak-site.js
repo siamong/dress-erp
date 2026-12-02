@@ -8,6 +8,7 @@
   var OK = /^#\/(reserve|done|my|visit)(\/|$)/;
   /* Store.init 바로 앞에서 부름(빌드가 넣음): 처음 데이터 = ERP 데모와 같은 가상 데이터 */
   window.SJWRAP = function(){
+    var cur = SJ.get(); if(cur && SJ.looks(cur)) SJ.put(cur);   /* 예전에 만든 데모 데이터에도 룩 추가 */
     var sd = window.seedDB; window.seedDB = function(){ return SJ.demo(sd.apply(this, arguments)); };
     if(typeof window.beSeed === 'function'){ var bs = window.beSeed; window.beSeed = function(){ return SJ.clean(bs.apply(this, arguments)); }; }
   };

@@ -201,7 +201,6 @@ footer b{font:500 18px/1 var(--serif);letter-spacing:.22em;color:#efe6d8}footer 
 <div id="ai"><div class="ah"><div><b>C:ZACC</b><small>AI 상담 · 데모 · 자동 안내</small></div><button onclick="aiOpen(false)" aria-label="닫기">×</button></div><div class="ab" id="ai-b"></div>
 <form onsubmit="aiAsk(this.q.value);this.q.value='';return false"><input name="q" placeholder="궁금한 점을 적어 주세요" autocomplete="off" maxlength="200"><button>보내기</button></form>
 <div class="note">공개된 정보만으로 답하는 데모예요 · 입력한 내용은 저장 · 전송되지 않아요</div></div>
-<div id="demo-sw"><span>DEMO</span><a href="../">BELLE EPOQUE</a><b>C:ZACC 시작바이이명순</b><a href="admin/">ERP</a></div>
 <footer><div class="wrap"><div><b>C:ZACC</b><div style="margin-top:10px">시작바이이명순 · A part of LEE MYUNG SOON HOUSE</div>
 <nav><a href="#/">HOME</a><a href="#/about">ABOUT</a><a href="#/collection">COLLECTION</a><a href="#/reels">REELS</a><a href="#/contact">CONTACT</a></nav></div>
 <div style="max-width:520px">이 페이지는 홈페이지 구성을 보여 드리기 위한 <b style="font:inherit;color:#efe6d8;letter-spacing:0">제안용 데모</b>예요. 시작바이이명순의 공식 사이트가 아니며, 영상 · 소개 글의 권리는 시작바이이명순에 있어요.</div></div></footer>
@@ -279,7 +278,7 @@ footer b{font:500 18px/1 var(--serif);letter-spacing:.22em;color:#efe6d8}footer 
 
   /* 피팅 예약: 벨에포크 피팅 예약을 그대로 넣음(reserve/ · 예약 종류 · 피팅룸 빈 시간 · 확정 코드 · 내 예약 조회)
      예약은 이 브라우저의 데모 저장 칸에 들어가 ERP 데모(admin/) 피팅룸 · 고객관리에 바로 보여요. 서버 · 외부 전송 없음 */
-  function reserve(sub){ var w = wl(), wn = w.length ? '<p class="rvw">컬렉션에서 담은 룩: '+w.map(function(id){ return 'Look '+id.slice(3); }).join(' · ')+' — 요청 사항에 적어 주시면 상담 때 준비해 드리는 흐름이에요.</p>' : '';
+  function reserve(sub){ var w = wl(), wn = w.length ? '<p class="rvw">♥ 컬렉션에서 담은 룩 '+w.map(function(id){ return 'Look '+id.slice(3); }).join(' · ')+' — 예약의 \'입어볼 드레스\'에 들어가요. <a href="#/collection">룩 바꾸기</a></p>' : '<p class="rvw">컬렉션에서 ♡로 담은 룩은 예약의 \'입어볼 드레스\'에 들어가요. <a href="#/collection">룩 담으러 가기</a></p>';
     return '<section class="rvx"><div class="wrap"><div class="rvn"><span><b>DEMO</b> 예약은 이 브라우저 안의 <a href="admin/">ERP 데모</a> 피팅룸으로 들어가요 · 서버로 전송되지 않아요</span><span><a href="#/reserve"'+(sub ? '' : ' class="on"')+'>피팅 예약</a><a href="#/my"'+(sub === 'my' ? ' class="on"' : '')+'>내 예약 조회</a></span></div>'+wn+
       '<iframe id="rvf" src="reserve/#/'+(sub === 'my' ? 'my' : 'reserve')+'" title="피팅 예약" scrolling="no"></iframe></div></section>'; }
   window.addEventListener('message', function(e){ if(e.origin !== location.origin || !e.data || !e.data.sj) return; var f = document.getElementById('rvf');

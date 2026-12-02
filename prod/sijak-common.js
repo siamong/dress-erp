@@ -18,9 +18,19 @@
     if(root.nodeType !== 1 || (skip && root.closest && root.closest(skip))) return;
     var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n; while((n = tw.nextNode())){ if(skip && n.parentNode && n.parentNode.closest && n.parentNode.closest(skip)) continue; var x = n.nodeValue, y = swap(x); if(y !== x) n.nodeValue = y; } }
   function watch(skip){ walk(document.body, skip); try{ new MutationObserver(function(ms){ ms.forEach(function(m){ Array.prototype.forEach.call(m.addedNodes, function(n){ walk(n, skip); }); if(m.type === 'characterData') walk(m.target, skip); }); }).observe(document.body, {childList:true, subtree:true, characterData:true}); }catch(e){} }
-  window.SJ = {KEY:'SIJAK_DEMO_V1', swap:swap, clean:clean, fixCo:fixCo, walk:walk, watch:watch,
+  /* 홈페이지 컬렉션의 룩(Look 01~12 = 인스타그램 릴스)을 데모 드레스로 등록 → 위시가 예약의 '입어볼 드레스' · ERP 드레스에 그대로 보임 */
+  var REELS = ['DdeJMNMyezR','DdeIoTDSlJ3','DXN2R_2kns5','DXMViEMEhxg','DXMVTMHkrKa','DTb5TDJEmAw','DTb5I9LEqLE','DTb4-SDEvDn','DSTseyeEu7j','DSJmpjWkkFl','DQ_J9RKkkXB','DQ_JQbYEsIc'];
+  function looks(d){ if(!d || !Array.isArray(d.dresses) || d.dresses.some(function(x){ return x.id === 'CZ-01'; })) return false;
+    var T = d.dresses.filter(function(x){ return x.line === 'signature'; })[0] || d.dresses[0]; if(!T) return false;
+    var L = REELS.map(function(c, i){ var n = (i < 9 ? '0' : '') + (i + 1), x = JSON.parse(JSON.stringify(T));
+      Object.assign(x, {id:'CZ-' + n, name:'Look ' + n, brand:'C:ZACC', season:'', memo:'인스타그램 릴스 https://www.instagram.com/reel/' + c + '/', reel:c,
+        story:'C:ZACC Look ' + n + ' — 인스타그램 @czacc_official 릴스로 보는 룩이에요. 소재 · 실루엣 · 사이즈는 피팅 상담에서 안내해 드려요. (제안용 데모)',
+        photos:[], img:'', show:true, feat:i < 3, webPick:true, retired:false, ord:i + 1, loc:'CZ-' + n, wears:0, cond:'A', inDate:'2026-11-01'});
+      if(x.sty) x.sty.comment = ''; return x; });
+    d.dresses = L.concat(d.dresses); return true; }
+  window.SJ = {KEY:'SIJAK_DEMO_V1', looks:looks, swap:swap, clean:clean, fixCo:fixCo, walk:walk, watch:watch,
     /* seedDB 결과 → 데모 문서(비밀번호 없앰) */
-    demo:function(seed){ var d = fixCo(clean(seed)); (d.users || []).forEach(function(u){ delete u.pw; }); return d; },
+    demo:function(seed){ var d = fixCo(clean(seed)); looks(d); (d.users || []).forEach(function(u){ delete u.pw; }); return d; },
     get:function(){ try{ var s = localStorage.getItem(SJ.KEY); return s ? JSON.parse(s) : null; }catch(e){ return null; } },
     put:function(d){ d.savedAt = new Date().toISOString(); try{ localStorage.setItem(SJ.KEY, JSON.stringify(d)); }catch(e){} return d.savedAt; },
     reset:function(){ if(!confirm('데모 데이터를 처음 상태로 되돌릴까요? 이 브라우저에서 바꾼 내용(홈페이지 예약 포함)이 모두 지워져요.')) return; try{ localStorage.removeItem(SJ.KEY); }catch(e){} location.reload(); }};
