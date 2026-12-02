@@ -1,13 +1,15 @@
-/* 개발 주소(dress-dev) 전용 상단 메뉴: 업체별 긴 버튼(홈페이지 · 피팅 예약 · ERP)
-   * 빌드에서 dev 페이지에만 넣음 — 공개 홈페이지 · 직원 ERP 에는 안 들어감
+/* 상단 업체별 메뉴(개발 주소 전체 + 공개 홈페이지): 업체별 긴 버튼(홈페이지 · 피팅 예약 · ERP)
+   * 빌드에서 dev 페이지 · 공개 홈페이지에 넣음(직원 ERP 에는 안 들어감)
    * D7BAR(지금 페이지, 사이트 맨 위까지의 상대 경로, 붙이는 방식)
      방식: 'fixed' = 벨에포크 홈페이지(화면 맨 위 고정) · 'adbar' = ERP 상단 바 첫 줄 · 'static' = 페이지 맨 위 */
-window.D7BAR = function(cur, base, how){
+window.D7BAR = function(cur, base, how, U){
   var B = base || './';
   var CO = [
     {k:'be', n:'BELLE EPOQUE', s:'벨에포크', m:[['home', '홈페이지', B], ['reserve', '피팅 예약', B + '#/reserve'], ['erp', 'ERP', B + 'admin/']]},
     {k:'sj', n:'C:ZACC', s:'시작바이이명순 · 제안용', m:[['home', '홈페이지', B + 'sijak/'], ['reserve', '피팅 예약', B + 'sijak/#/reserve'], ['erp', 'ERP', B + 'sijak/admin/']]}
   ];
+  /* U: 주소를 직접 줄 때(공개 홈페이지 → 다른 도메인) {be:[홈, 예약, ERP], sj:[홈, 예약, ERP]} */
+  if(U) CO.forEach(function(o){ if(U[o.k]) o.m.forEach(function(m, i){ if(U[o.k][i]) m[2] = U[o.k][i]; }); });
   var css = '.d7bar{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:stretch;background:#0d0c0b;padding:6px 8px;font-family:"Noto Sans KR",system-ui,sans-serif;box-sizing:border-box;width:100%}'+
     '.d7bar *{box-sizing:border-box}.d7bar>span{display:flex;align-items:center;font-size:10px;letter-spacing:.24em;color:#8f877c;padding:0 6px}'+
     '.d7bar .co{display:flex;gap:4px;border:1px solid #2e2a25;border-radius:8px;padding:3px;min-width:0}'+
