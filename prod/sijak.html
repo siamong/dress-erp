@@ -14,106 +14,157 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Noto Sans KR','Apple SD Gothic Neo',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.7;letter-spacing:-.01em}
-a{color:inherit;text-decoration:none}
-.demo{position:sticky;top:0;z-index:50;background:#7a2e2e;color:#fff;font-size:12.5px;text-align:center;padding:8px 14px;line-height:1.5}
-.demo b{font-weight:500}
-header{position:relative;z-index:40;background:rgba(251,249,246,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.demo{position:sticky;top:0;z-index:60;background:#7a2e2e;color:#fff;font-size:12.5px;text-align:center;padding:8px 14px;line-height:1.5}
+.demo b{font-weight:500}.demo a{text-decoration:underline}
+header{position:relative;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
 .hd{max-width:1240px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{display:flex;flex-direction:column;line-height:1.1}.logo b{font:500 22px/1 var(--serif);letter-spacing:.22em}.logo small{font-size:11px;letter-spacing:.32em;color:var(--ink2);margin-top:5px}
-nav{display:flex;gap:28px;font:500 12px/1 var(--serif);letter-spacing:.2em}nav a:hover{color:var(--acc)}
+nav{display:flex;gap:30px;font:500 12.5px/1 var(--serif);letter-spacing:.2em}nav a{padding:6px 0;border-bottom:1px solid transparent}nav a:hover,nav a.on{color:var(--acc);border-color:var(--acc)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);padding:12px 22px;font-size:12.5px;letter-spacing:.12em;background:var(--ink);color:#fff;transition:.2s}
 .btn:hover{background:transparent;color:var(--ink)}.btn.gh{background:transparent;color:var(--ink)}.btn.gh:hover{background:var(--ink);color:#fff}
 .btn.lt{background:#fff;color:var(--dark);border-color:#fff}.btn.lt:hover{background:transparent;color:#fff}.btn.lg{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}.btn.lg:hover{background:#fff;color:var(--dark)}
-.hero{background:var(--dark);color:#f4efe7;padding:72px 0 80px;overflow:hidden}
-.hero .in{max-width:1240px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1fr auto;gap:64px;align-items:center}
-.eb{font:500 11.5px/1 var(--serif);letter-spacing:.32em;color:#bfae93}
-.hero h1{font-weight:300;font-size:44px;line-height:1.35;margin:22px 0 18px;letter-spacing:-.02em}
-.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.1em}
-.hero p{color:#cfc6b8;max-width:460px}
-.hero .en{font:italic 400 22px/1.3 var(--serif);color:#e8dfd2;margin-top:28px;letter-spacing:.04em}
-.hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
-.phone{width:min(400px,86vw);border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14)}
-.phone iframe{display:block;width:100%;height:700px;border:0}
-.src{font-size:11.5px;color:#9b9286;margin-top:12px;text-align:center}.src a{text-decoration:underline}
-.sea{border-bottom:1px solid var(--line);background:var(--paper)}
-.sea .in{max-width:1240px;margin:0 auto;padding:40px 32px;display:flex;gap:26px;overflow-x:auto;justify-content:center}
-.sea a{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;font:500 12px/1 var(--serif);letter-spacing:.16em;color:var(--ink2)}
-.sea a span{width:78px;height:78px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#d7c3a2,#6f5b44)}
-.sea a i{display:flex;width:100%;height:100%;border-radius:50%;border:3px solid var(--paper);background:var(--dark);color:#efe6d8;align-items:center;justify-content:center;font:italic 400 15px/1.05 var(--serif);text-align:center;font-style:italic}
-.sec{max-width:1240px;margin:0 auto;padding:90px 32px}
+.eb{font:500 11.5px/1 var(--serif);letter-spacing:.32em;color:var(--acc)}
+.dark{background:var(--dark);color:#f4efe7}.dark .eb{color:#bfae93}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.sec{padding:96px 0}
 .sh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px;flex-wrap:wrap}
-.sh h2{font:400 46px/1 var(--serif);letter-spacing:.02em}.sh h2 em{font-style:italic}.sh p{color:var(--ink2);max-width:440px;font-size:14px}
+.sh h2{font:400 46px/1 var(--serif);letter-spacing:.02em;margin-top:12px}.sh h2 em,.ttl em{font-style:italic}.sh p{color:var(--ink2);max-width:440px;font-size:14px}
+.more{font:500 12px/1 var(--serif);letter-spacing:.24em;border-bottom:1px solid currentColor;padding-bottom:4px}
+.ig{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ig iframe{display:block;width:100%;height:640px;border:0}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.rl{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.rl iframe{display:block;width:100%;height:640px;border:0}
-.band{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.band .sec{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.band h2{font:400 44px/1.1 var(--serif)}.band h2 em{font-style:italic}
-.kv{display:grid;grid-template-columns:110px 1fr;gap:14px 18px;font-size:14px}.kv dt{color:var(--mute);font-size:12px;letter-spacing:.14em;padding-top:2px}
-.kv a{border-bottom:1px solid var(--line)}
+.src{font-size:11.5px;color:#9b9286;margin-top:12px;text-align:center}.src a{text-decoration:underline}
+/* 전환 버튼 */
+.sw{display:inline-flex;background:rgba(20,18,16,.06);border:1px solid var(--line);border-radius:30px;padding:3px;margin-bottom:28px}
+.dark .sw{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)}
+.sw button{border:0;background:transparent;color:inherit;opacity:.7;font-size:11px;letter-spacing:.18em;padding:8px 16px;border-radius:30px}.sw button.on{opacity:1;background:var(--ink);color:#fff}.dark .sw button.on{background:#fff;color:var(--dark)}
+/* CLASSIC */
+.c-hero{padding:96px 0 100px;text-align:center}
+.c-hero h1{font:400 92px/1 var(--serif);letter-spacing:.16em;margin:26px 0 22px}
+.c-hero .ko{font-size:22px;font-weight:300;letter-spacing:.02em}.c-hero p{color:#cfc6b8;max-width:520px;margin:14px auto 0}
+.c-hero .acts{display:flex;gap:10px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+.c-film{max-width:1100px;margin:64px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left}
+.c-intro{text-align:center;padding:110px 0}.c-intro .wm{font:400 120px/1 var(--serif);letter-spacing:.2em;color:var(--paper2);margin-bottom:-56px;white-space:nowrap;overflow:hidden}
+.c-intro p{font-size:19px;font-weight:300;line-height:2;max-width:640px;margin:0 auto;position:relative}
+.blk{display:grid;grid-template-columns:1fr 1fr;min-height:420px;border-top:1px solid var(--line)}.blk.rev .bx{order:2}
+.blk .bx{background:var(--dark);color:#efe6d8;display:flex;align-items:center;justify-content:center;font:italic 400 64px/1 var(--serif);letter-spacing:.06em;position:relative;overflow:hidden}
+.blk .bx:after{content:"";position:absolute;inset:26px;border:1px solid rgba(255,255,255,.18)}
+.blk .tx{padding:64px 72px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.blk .no{font:400 15px/1 var(--serif);color:var(--acc);letter-spacing:.2em}.blk h2{font:400 40px/1.1 var(--serif)}.blk p{color:var(--ink2);max-width:420px}
+/* REELS */
+.r-hero{padding:56px 0 80px;overflow:hidden}
+.r-in{display:grid;grid-template-columns:1fr auto 1fr;gap:56px;align-items:center}
+.r-in h1{font:400 58px/1.05 var(--serif);margin:18px 0 22px}.r-in h1 em{font-style:italic}.r-in p{color:#cfc6b8;font-size:14px;max-width:340px}
+.r-in .acts{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.phone{width:min(380px,86vw);border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14)}
+.phone iframe{display:block;width:100%;height:680px;border:0}
+.nx h4{font:500 11px/1 var(--serif);letter-spacing:.26em;color:#b9ad9a;margin-bottom:16px}
+.nx a{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.nx a i{width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.35);font-style:normal;font-size:13px}
+.nx b{display:block;font-weight:400;font-size:14px}.nx small{font-size:11.5px;color:#a79d8e}
+.bub{display:flex;gap:26px;justify-content:center;overflow-x:auto;padding:40px 32px;border-bottom:1px solid var(--line)}
+.bub a{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;font:500 12px/1 var(--serif);letter-spacing:.16em;color:var(--ink2)}
+.bub a span{width:78px;height:78px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#d7c3a2,#6f5b44)}
+.bub a i{display:flex;width:100%;height:100%;border-radius:50%;border:3px solid var(--paper);background:var(--dark);color:#efe6d8;align-items:center;justify-content:center;font:italic 400 15px/1.05 var(--serif);text-align:center}
+/* 하위 페이지 */
+.ph{padding:84px 0 60px;text-align:center;border-bottom:1px solid var(--line)}.ph h1{font:400 60px/1 var(--serif);margin-top:16px}.ph h1 em{font-style:italic}.ph p{color:var(--ink2);margin-top:16px}
+.prose{max-width:720px;margin:0 auto;font-size:16px;line-height:2;color:var(--ink2)}.prose h3{font:400 30px/1.2 var(--serif);color:var(--ink);margin:46px 0 14px}.prose p+p{margin-top:16px}
+.seas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sea{display:flex;flex-direction:column;justify-content:space-between;min-height:260px;padding:30px;background:var(--dark);color:#efe6d8;position:relative;transition:.25s}
+.sea:hover{transform:translateY(-4px)}.sea:after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.16);pointer-events:none}
+.sea b{font:italic 400 44px/1 var(--serif)}.sea small{font-size:12px;letter-spacing:.14em;color:#bfae93}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:16px 20px;font-size:15px;max-width:640px;margin:0 auto}.kv dt{color:var(--mute);font-size:12px;letter-spacing:.16em;padding-top:3px}.kv a{border-bottom:1px solid var(--line)}
+.band{background:var(--paper2);border-top:1px solid var(--line)}
+.band .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-top:80px;padding-bottom:80px}
+.band h2{font:400 44px/1.1 var(--serif);margin-top:14px}.band h2 em{font-style:italic}
 footer{background:var(--dark);color:#a79e92;font-size:12.5px}
-footer .in{max-width:1240px;margin:0 auto;padding:44px 32px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer b{font:500 18px/1 var(--serif);letter-spacing:.22em;color:#efe6d8}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer .wrap{padding-top:44px;padding-bottom:44px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{font:500 18px/1 var(--serif);letter-spacing:.22em;color:#efe6d8}footer nav{margin-top:14px;font-size:11.5px;gap:18px;flex-wrap:wrap}
+@media(max-width:1000px){.grid,.seas{grid-template-columns:repeat(2,minmax(0,1fr))}.r-in{grid-template-columns:1fr auto}.nx{display:none}}
 @media(max-width:820px){
-  .hd{padding:12px 18px}nav{display:none}.hd .btn{padding:9px 14px;font-size:11.5px}
-  .hero{padding:44px 0 56px}.hero .in{grid-template-columns:1fr;gap:36px;padding:0 20px;justify-items:center}.hero .tx{text-align:center}.hero p{margin:0 auto}.hero .acts{justify-content:center}
-  .hero h1{font-size:31px}.sea .in{justify-content:flex-start;padding:28px 18px;gap:16px}.sea a span{width:66px;height:66px}
-  .sec{padding:64px 18px}.sh h2{font-size:36px}.grid{grid-template-columns:1fr;gap:18px}.rl{max-width:420px;margin:0 auto;width:100%}
-  .band .sec{grid-template-columns:1fr;gap:28px}.band h2{font-size:34px}
+  .hd{padding:12px 18px;flex-wrap:wrap;gap:10px}header nav{order:3;width:100%;justify-content:space-between;gap:10px;padding-top:4px;font-size:11px;letter-spacing:.14em}.hd .btn{padding:9px 14px;font-size:11.5px}
+  .wrap{padding:0 18px}.sec{padding:64px 0}.sh h2{font-size:36px}.grid,.seas{grid-template-columns:1fr;gap:18px}.ig{max-width:420px;margin:0 auto;width:100%}
+  .c-hero{padding:56px 0 64px}.c-hero h1{font-size:52px;letter-spacing:.1em}.c-hero .ko{font-size:18px}.c-film{grid-template-columns:1fr;margin-top:40px}
+  .c-intro{padding:72px 0}.c-intro .wm{font-size:58px;margin-bottom:-28px}.c-intro p{font-size:16px}
+  .blk{grid-template-columns:1fr;min-height:0}.blk.rev .bx{order:0}.blk .bx{height:220px;font-size:44px}.blk .tx{padding:36px 22px}.blk h2{font-size:32px}
+  .r-hero{padding:36px 0 56px}.r-in{grid-template-columns:1fr;gap:30px;justify-items:center;text-align:center}.r-in p{margin:0 auto}.r-in .acts{justify-content:center}.r-in h1{font-size:40px}
+  .bub{justify-content:flex-start;padding:28px 18px;gap:16px}.bub a span{width:66px;height:66px}
+  .ph{padding:56px 0 40px}.ph h1{font-size:42px}.band .wrap{grid-template-columns:1fr;gap:28px;padding-top:56px;padding-bottom:56px}.band h2{font-size:34px}
+  .kv{grid-template-columns:92px 1fr}
 }
 </style>
 </head>
 <body>
-<div class="demo"><b>제안용 데모</b> · 시작바이이명순 공식 사이트가 아니에요 · 영상은 인스타그램 <a href="https://www.instagram.com/czacc_official/" target="_blank" rel="noopener" style="text-decoration:underline">@czacc_official</a> 공개 게시물을 퍼가기로 보여 줘요</div>
+<div class="demo"><b>제안용 데모</b> · 시작바이이명순 공식 사이트가 아니에요 · 영상은 인스타그램 <a href="https://www.instagram.com/czacc_official/" target="_blank" rel="noopener">@czacc_official</a> 공개 게시물을 퍼가기로 보여 줘요</div>
 <header><div class="hd">
-  <a class="logo" href="#top"><b>C:ZACC</b><small>시작바이이명순</small></a>
-  <nav><a href="#reels">REELS</a><a href="#season">SEASON</a><a href="#contact">CONTACT</a></nav>
-  <a class="btn" href="tel:025111011">전화 문의</a>
+  <a class="logo" href="#/"><b>C:ZACC</b><small>시작바이이명순</small></a>
+  <nav id="nav"><a href="#/about">ABOUT</a><a href="#/collection">COLLECTION</a><a href="#/reels">REELS</a><a href="#/contact">CONTACT</a></nav>
+  <a class="btn" href="#/contact">상담 예약</a>
 </div></header>
-
-<section class="hero" id="top"><div class="in">
-  <div class="tx">
-    <div class="eb">C:ZACC BY LEE MYUNG SOON</div>
-    <h1>당신의 시작을 위한<br><em>Bridal</em> 컬렉션</h1>
-    <p>A part of LEE MYUNG SOON HOUSE. 새 시즌 컬렉션과 쇼 영상을 세로 화면으로 바로 만나 보세요.</p>
-    <div class="en">Your beginning, in white.</div>
-    <div class="acts"><a class="btn lt" href="tel:025111011">전화로 상담 예약</a><a class="btn lg" href="#reels">릴스 모아 보기</a></div>
-  </div>
-  <div>
-    <div class="phone" id="hero-reel"></div>
-    <div class="src">영상 출처: 인스타그램 <a href="https://www.instagram.com/czacc_official/reels/" target="_blank" rel="noopener">@czacc_official</a></div>
-  </div>
-</div></section>
-
-<section class="sea" id="season"><div class="in" id="seasons"></div></section>
-
-<section class="sec" id="reels">
-  <div class="sh"><h2>Latest <em>reels</em></h2><p>인스타그램에 올라온 최신 릴스를 그대로 보여 줘요. 영상을 누르면 인스타그램에서 재생돼요.</p></div>
-  <div class="grid" id="grid"></div>
-</section>
-
-<section class="band" id="contact"><div class="sec">
-  <div><div class="eb" style="color:var(--acc)">CONTACT</div><h2 style="margin-top:16px">상담은 <em>전화</em>로<br>안내해 드려요</h2></div>
-  <dl class="kv">
-    <dt>PHONE</dt><dd><a href="tel:025111011">02-511-1011</a></dd>
-    <dt>INSTAGRAM</dt><dd><a href="https://www.instagram.com/czacc_official/" target="_blank" rel="noopener">@czacc_official</a></dd>
-    <dt>LINK</dt><dd><a href="https://linkbio.co/LEEMYUNGSOONHOUSE" target="_blank" rel="noopener">linkbio.co/LEEMYUNGSOONHOUSE</a></dd>
-    <dt>NOTE</dt><dd>모든 문의는 전화로만 안내돼요. 이 데모 페이지에서는 예약 · 문의를 받지 않아요.</dd>
-  </dl>
-</div></section>
-
-<footer><div class="in"><div><b>C:ZACC</b><div style="margin-top:10px">시작바이이명순 · A part of LEE MYUNG SOON HOUSE</div></div>
+<main id="main"></main>
+<footer><div class="wrap"><div><b>C:ZACC</b><div style="margin-top:10px">시작바이이명순 · A part of LEE MYUNG SOON HOUSE</div>
+<nav><a href="#/">HOME</a><a href="#/about">ABOUT</a><a href="#/collection">COLLECTION</a><a href="#/reels">REELS</a><a href="#/contact">CONTACT</a></nav></div>
 <div style="max-width:520px">이 페이지는 홈페이지 구성을 보여 드리기 위한 <b style="font:inherit;color:#efe6d8;letter-spacing:0">제안용 데모</b>예요. 시작바이이명순의 공식 사이트가 아니며, 영상 · 소개 글의 권리는 시작바이이명순에 있어요.</div></div></footer>
 
 <script>
 (function(){
+  var IG = 'https://www.instagram.com/czacc_official/';
   var R = ['DdeJMNMyezR','DdeIoTDSlJ3','DXN2R_2kns5','DXMViEMEhxg','DXMVTMHkrKa','DTb5TDJEmAw','DTb5I9LEqLE','DTb4-SDEvDn','DSTseyeEu7j','DSJmpjWkkFl','DQ_J9RKkkXB','DQ_JQbYEsIc'];
-  var S = [['2026 F/W','18073985930476329'],['2026 show','18050021090760105'],['2026 S/F','17995748738928746'],['2026 S/S','17887576056426726'],['2025 show','17872642104420694'],['2025 F/W','17929945691983315']];
-  function fr(code, lazy){ return '<iframe src="https://www.instagram.com/reel/'+code+'/embed/" title="시작바이이명순 인스타그램 릴스" loading="'+(lazy?'lazy':'eager')+'" scrolling="no" allowtransparency="true" allow="encrypted-media; picture-in-picture"></iframe>'; }
-  document.getElementById('hero-reel').innerHTML = fr(R[0], false);
-  document.getElementById('grid').innerHTML = R.slice(1).map(function(c){ return '<div class="rl">'+fr(c, true)+'</div>'; }).join('');
-  document.getElementById('seasons').innerHTML = S.map(function(s){ var t = s[0].split(' '); return '<a href="https://www.instagram.com/stories/highlights/'+s[1]+'/" target="_blank" rel="noopener"><span><i>'+t[0]+'<br>'+t[1]+'</i></span>'+s[0].toUpperCase()+'</a>'; }).join('');
+  var S = [['2026','F/W','18073985930476329'],['2026','show','18050021090760105'],['2026','S/F','17995748738928746'],['2026','S/S','17887576056426726'],['2025','show','17872642104420694'],['2025','F/W','17929945691983315']];
+  var KEY = 'sijak_home_style';
+  function style(){ try{ return localStorage.getItem(KEY) === 'reels' ? 'reels' : 'classic'; }catch(e){ return 'classic'; } }
+  window.setStyle = function(v){ try{ localStorage.setItem(KEY, v); }catch(e){} render(); window.scrollTo(0, 0); };
+  function fr(c, lazy){ return '<iframe src="https://www.instagram.com/reel/'+c+'/embed/" title="시작바이이명순 인스타그램 릴스" loading="'+(lazy === false ? 'eager' : 'lazy')+'" scrolling="no" allowtransparency="true" allow="encrypted-media; picture-in-picture"></iframe>'; }
+  function ig(c, lazy){ return '<div class="ig">'+fr(c, lazy)+'</div>'; }
+  function hl(s){ return 'https://www.instagram.com/stories/highlights/'+s[2]+'/'; }
+  function sw(cur){ return '<div class="sw"><button class="'+(cur === 'classic' ? 'on' : '')+'" onclick="setStyle(\'classic\')">CLASSIC</button><button class="'+(cur === 'reels' ? 'on' : '')+'" onclick="setStyle(\'reels\')">REELS</button></div>'; }
+  var CONTACT = '<section class="band"><div class="wrap"><div><div class="eb">CONTACT</div><h2>상담은 <em>전화</em>로<br>안내해 드려요</h2></div>'+
+    '<div><p style="color:var(--ink2);margin-bottom:22px">모든 문의는 전화로 안내돼요. 이 데모 페이지에서는 예약 · 문의를 받지 않아요.</p><a class="btn" href="tel:025111011">02-511-1011 전화하기</a> <a class="btn gh" href="#/contact" style="margin-left:6px">연락처 보기</a></div></div></section>';
+
+  function classic(){
+    var blocks = [['Collection','01','시즌 컬렉션','시즌마다 새로 선보이는 컬렉션과 쇼를 한곳에 모았어요.','#/collection'],['Reels','02','릴스','인스타그램에 올라온 최신 영상을 세로 화면 그대로 볼 수 있어요.','#/reels'],['Contact','03','상담 예약','방문 상담은 전화로 예약해 주세요.','#/contact']];
+    return '<section class="dark c-hero"><div class="wrap">'+sw('classic')+'<div class="eb">C:ZACC BY LEE MYUNG SOON</div><h1>C:ZACC</h1><div class="ko">당신의 시작을 위한 브라이덜 컬렉션</div><p>A part of LEE MYUNG SOON HOUSE</p>'+
+      '<div class="acts"><a class="btn lt" href="#/contact">상담 예약</a><a class="btn lg" href="#/collection">컬렉션 보기</a></div>'+
+      '<div class="c-film">'+ig(R[0], false)+ig(R[1], false)+'</div><div class="src">영상 출처: 인스타그램 <a href="'+IG+'reels/" target="_blank" rel="noopener">@czacc_official</a></div></div></section>'+
+      '<section class="c-intro"><div class="wrap"><div class="wm">C:ZACC</div><p>시작바이이명순은 이명순 하우스의 브라이덜 라인이에요. 시즌별 컬렉션과 쇼 영상을 이곳에 모았어요.</p></div></section>'+
+      blocks.map(function(b, i){ return '<section class="blk'+(i % 2 ? ' rev' : '')+'"><a class="bx" href="'+b[4]+'">'+b[0]+'</a><div class="tx"><span class="no">'+b[1]+'</span><h2>'+b[2]+'</h2><p>'+b[3]+'</p><a class="more" href="'+b[4]+'" style="align-self:flex-start">VIEW MORE</a></div></section>'; }).join('')+
+      '<section class="sec"><div class="wrap"><div class="sh"><div><div class="eb">NEW</div><h2>Latest <em>reels</em></h2></div><a class="more" href="#/reels">VIEW ALL</a></div><div class="grid">'+R.slice(2, 5).map(function(c){ return ig(c); }).join('')+'</div></div></section>'+CONTACT;
+  }
+  function reels(){
+    var nx = [['♡','컬렉션','시즌별 컬렉션 보기','#/collection'],['▶','릴스 전체','영상 '+R.length+'개 모아 보기','#/reels'],['☎','상담 예약','전화로 안내해 드려요','#/contact'],['↗','인스타그램','@czacc_official',IG]];
+    return '<section class="dark r-hero"><div class="wrap"><div class="r-in"><div>'+sw('reels')+'<div class="eb">C:ZACC BY LEE MYUNG SOON</div><h1>Your <em>beginning</em>,<br>in white.</h1><p>당신의 시작을 위한 브라이덜 컬렉션. 새 시즌 컬렉션과 쇼 영상을 세로 화면으로 만나 보세요.</p>'+
+      '<div class="acts"><a class="btn lt" href="#/contact">상담 예약</a><a class="btn lg" href="#/reels">릴스 전체 보기</a></div></div>'+
+      '<div><div class="phone">'+fr(R[0], false)+'</div><div class="src">영상 출처: 인스타그램 <a href="'+IG+'reels/" target="_blank" rel="noopener">@czacc_official</a></div></div>'+
+      '<div class="nx"><h4>UP NEXT</h4>'+nx.map(function(x){ var ext = /^http/.test(x[3]); return '<a href="'+x[3]+'"'+(ext ? ' target="_blank" rel="noopener"' : '')+'><i>'+x[0]+'</i><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></a>'; }).join('')+'</div></div></div></section>'+
+      '<div class="bub">'+S.map(function(s){ return '<a href="'+hl(s)+'" target="_blank" rel="noopener"><span><i>'+s[0]+'<br>'+s[1]+'</i></span>'+s[0]+' '+s[1].toUpperCase()+'</a>'; }).join('')+'</div>'+
+      '<section class="sec"><div class="wrap"><div class="sh"><div><div class="eb">REELS</div><h2>On the <em>runway</em></h2></div><p>인스타그램에 올라온 최신 릴스예요. 영상을 누르면 인스타그램에서 재생돼요.</p><a class="more" href="#/reels">VIEW ALL</a></div><div class="grid">'+R.slice(1, 7).map(function(c){ return ig(c); }).join('')+'</div></div></section>'+CONTACT;
+  }
+  function head(eb, t, d){ return '<section class="ph"><div class="wrap"><div class="eb">'+eb+'</div><h1>'+t+'</h1>'+(d ? '<p>'+d+'</p>' : '')+'</div></section>'; }
+  var P = {
+    about: function(){ return head('ABOUT', 'C:ZACC <em>by</em> Lee Myung Soon', '당신의 시작을 위한 브라이덜 컬렉션')+
+      '<section class="sec"><div class="wrap"><div class="prose"><h3>A part of LEE MYUNG SOON HOUSE</h3><p>시작바이이명순(C:ZACC)은 이명순 하우스의 브라이덜 라인이에요.</p><p>시즌별 컬렉션과 쇼 소식은 인스타그램 @czacc_official에서 볼 수 있어요.</p>'+
+      '<h3>이 데모에서 볼 수 있는 것</h3><p>시즌 컬렉션, 최신 릴스, 상담 안내를 한 사이트에서 이어서 볼 수 있게 구성했어요. 메인은 CLASSIC과 REELS 두 가지 화면으로 바꿔 볼 수 있어요.</p>'+
+      '<p style="margin-top:34px"><a class="btn" href="#/collection">컬렉션 보기</a> <a class="btn gh" href="#/contact" style="margin-left:6px">상담 예약</a></p></div></div></section>'; },
+    collection: function(){ return head('COLLECTION', 'Season <em>collection</em>', '시즌을 누르면 인스타그램 하이라이트로 이어져요')+
+      '<section class="sec"><div class="wrap"><div class="seas">'+S.map(function(s){ return '<a class="sea" href="'+hl(s)+'" target="_blank" rel="noopener"><small>'+s[0]+'</small><b>'+s[1]+'</b><small>VIEW ON INSTAGRAM ↗</small></a>'; }).join('')+'</div>'+
+      '<div class="sh" style="margin-top:80px"><div><div class="eb">FILM</div><h2>Collection <em>film</em></h2></div><a class="more" href="#/reels">VIEW ALL REELS</a></div><div class="grid">'+R.slice(0, 3).map(function(c){ return ig(c); }).join('')+'</div></div></section>'+CONTACT; },
+    reels: function(){ return head('REELS', 'All <em>reels</em>', '인스타그램 @czacc_official 최신 릴스 '+R.length+'개')+
+      '<section class="sec"><div class="wrap"><div class="grid">'+R.map(function(c){ return ig(c); }).join('')+'</div><p style="text-align:center;margin-top:40px"><a class="btn gh" href="'+IG+'reels/" target="_blank" rel="noopener">인스타그램에서 더 보기 ↗</a></p></div></section>'; },
+    contact: function(){ return head('CONTACT', 'Contact <em>us</em>', '상담 예약은 전화로 안내해 드려요')+
+      '<section class="sec"><div class="wrap"><dl class="kv"><dt>PHONE</dt><dd><a href="tel:025111011">02-511-1011</a></dd><dt>INSTAGRAM</dt><dd><a href="'+IG+'" target="_blank" rel="noopener">@czacc_official</a></dd>'+
+      '<dt>LINK</dt><dd><a href="https://linkbio.co/LEEMYUNGSOONHOUSE" target="_blank" rel="noopener">linkbio.co/LEEMYUNGSOONHOUSE</a></dd><dt>NOTE</dt><dd>모든 문의는 전화로만 안내돼요. 이 데모 페이지에서는 예약 · 문의를 받지 않아요.</dd></dl>'+
+      '<p style="text-align:center;margin-top:44px"><a class="btn" href="tel:025111011">전화로 상담 예약</a></p></div></section>'; }
+  };
+  function render(){
+    var r = (location.hash || '#/').replace(/^#\/?/, '').split(/[/?]/)[0];
+    var f = P[r];
+    document.getElementById('main').innerHTML = f ? f() : (style() === 'reels' ? reels() : classic());
+    Array.prototype.forEach.call(document.querySelectorAll('#nav a'), function(a){ a.classList.toggle('on', a.getAttribute('href') === '#/'+r); });
+    document.title = '[제안용 데모] 시작바이이명순'+(f ? ' · '+r.toUpperCase() : ' 홈페이지 시안');
+  }
+  window.addEventListener('hashchange', function(){ render(); window.scrollTo(0, 0); });
+  render();
 })();
 </script>
 </body>
