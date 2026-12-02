@@ -83,4 +83,8 @@ site(path.join(ROOT, 'dist/admin'), S.admin, {'index.html': build('admin', 'prod
 function sijakErp(){ let h = build('admin', 'dev'); const i = h.indexOf('<script'); must(i > 0, 'first script');
   h = h.slice(0, i) + script(SJERP) + h.slice(i);
   return h.replace(/<title>[^<]*<\/title>/, '<title>[제안용 데모] 시작바이이명순 ERP</title>'); }
-site(path.join(ROOT, 'dist/dev'), S.dev, {'index.html': build('public', 'dev'), 'admin/index.html': build('admin', 'dev'), 'sijak/index.html': read('prod/sijak.html'), 'sijak/admin/index.html': sijakErp()}, 'User-agent: *\nDisallow: /\n');
+const DEVF = {'index.html': build('public', 'dev'), 'admin/index.html': build('admin', 'dev'), 'sijak/index.html': read('prod/sijak.html'), 'sijak/admin/index.html': sijakErp()};
+// 시작바이이명순 데모 영상: prod/sijak-media/ 에 넣은 파일(예: hero.mp4)을 sijak/media/ 로 복사
+const SM = path.join(ROOT, 'prod/sijak-media');
+if(fs.existsSync(SM)) fs.readdirSync(SM).filter(f => /\.(mp4|webm|jpg|png)$/i.test(f)).forEach(f => { DEVF['sijak/media/' + f] = fs.readFileSync(path.join(SM, f)); });
+site(path.join(ROOT, 'dist/dev'), S.dev, DEVF, 'User-agent: *\nDisallow: /\n');
