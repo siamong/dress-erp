@@ -79,4 +79,4 @@ function site(dir, domain, files, robots){
 const S = cfg.sites;
 site(path.join(ROOT, 'docs'), S.public, {'index.html': build('public', 'prod')}, 'User-agent: *\nAllow: /\n');
 site(path.join(ROOT, 'dist/admin'), S.admin, {'index.html': build('admin', 'prod')}, 'User-agent: *\nDisallow: /\n');
-site(path.join(ROOT, 'dist/dev'), S.dev, {'index.html': build('public', 'dev'), 'admin/index.html': build('admin', 'dev')}, 'User-agent: *\nDisallow: /\n');
+site(path.join(ROOT, 'dist/dev'), S.dev, {'index.html': build('public', 'dev'), 'admin/index.html': build('admin', 'dev'), 'sijak/index.html': read('prod/sijak.html')}, 'User-agent: *\nDisallow: /\n');
