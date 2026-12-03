@@ -138,7 +138,8 @@ footer b{font:500 18px/1 var(--serif);letter-spacing:.22em;color:#efe6d8}footer 
 .rl-cap{position:absolute;left:16px;right:70px;bottom:20px;color:#fff}.rl-me{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}
 .rl-me i{width:32px;height:32px;border-radius:50%;background:#f4efe7;color:#161412;display:flex;align-items:center;justify-content:center;font:italic 13px/1 var(--serif)}
 .rl-cap p{font-size:12.5px;line-height:1.6;margin:9px 0 7px;color:rgba(255,255,255,.9)}.rl-cap small{font-size:11px;opacity:.75}
-.rl-ph.emb .shd,.rl-ph.emb .rl-bar,.rl-ph.emb .rl-top,.rl-ph.emb .rl-side,.rl-ph.emb .rl-cap{display:none}
+.rl-ph.emb .shd,.rl-ph.emb .rl-bar,.rl-ph.emb .rl-top,.rl-ph.emb .rl-cap{display:none}
+.rl-ph.emb .rl-side{bottom:auto;top:44%;transform:translateY(-50%);z-index:2}.rl-ph.emb .rl-side a,.rl-ph.emb .rl-side button{text-shadow:0 1px 4px rgba(0,0,0,.6);cursor:pointer}.rl-ph.emb .rl-side b{background:rgba(0,0,0,.42)}
 .rl-r h4{font-size:11px;letter-spacing:.24em;color:#b9ad9a;font-weight:500;margin-bottom:16px}.rl-nx{display:grid;gap:12px}
 .rl-nx a{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;color:#f4efe7}
 .rl-nx a>span:first-child{display:flex;align-items:center;justify-content:center;width:64px;aspect-ratio:9/16;border-radius:8px;background:linear-gradient(160deg,#3a332c,#1b1815);font:italic 13px/1.1 var(--serif);text-align:center;color:#e8dcc8}
@@ -154,6 +155,7 @@ footer b{font:500 18px/1 var(--serif);letter-spacing:.22em;color:#efe6d8}footer 
 .rl-t em{position:absolute;top:12px;right:12px;z-index:1;color:#fff;font-style:normal;font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .rl-t div{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;color:#fff}.rl-t div b{display:block;font-weight:500;font-size:14px}.rl-t div small{font-size:11px;opacity:.8;letter-spacing:.1em}
 @media(max-width:900px){.rl{padding:62px 0 0}.rl-in{display:block;padding:0}.rl-l,.rl-r{display:none}.rl-ph{height:calc(100svh - 170px);width:100%;aspect-ratio:auto;border-radius:0;border:0}
+  .rl-ph.emb .rl-side{top:38%;gap:14px}
   .rl .sw{left:50%;top:12px;transform:translateX(-50%);z-index:3;white-space:nowrap}
   .rl-hl .wrap{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 18px;gap:18px}.rl-hl a span{width:68px;height:68px}.rl-gg{gap:2px}.rl-t div b{font-size:12px}}
 /* 컬렉션 · 피팅 예약 — 벨에포크와 같은 구성 */
@@ -232,14 +234,14 @@ footer b{font:500 18px/1 var(--serif);letter-spacing:.22em;color:#efe6d8}footer 
       '<section class="sec"><div class="wrap"><div class="sh"><div><div class="eb">REELS</div><h2>New <em>arrivals</em></h2></div><p>인스타그램에 올라온 최신 릴스예요. 영상을 누르면 인스타그램에서 재생돼요.</p><a class="more" href="#/reels">VIEW ALL</a></div><div class="grid">'+R.slice(4, 7).map(function(c){ return ig(c); }).join('')+'</div></div></section>'+
       '<section class="dark bband"><div class="wrap"><div class="eb">RESERVATION</div><h2>Private <em>consultation</em></h2><p>모든 상담은 전화로 예약해요. 궁금한 점은 오른쪽 아래 AI 상담에서 먼저 물어봐도 돼요.</p><div class="acts"><a class="btn lt" href="tel:025111011">02-511-1011 전화하기</a><button class="btn lg" onclick="aiOpen(true)">AI 상담</button></div></div></section>';
   }
-  /* 첫 화면 영상: sijak/media/hero.mp4 파일이 있으면 벨에포크처럼 소리 없이 자동 반복 재생, 없으면 인스타그램 퍼가기 */
-  var HERO = 'media/hero.mp4';
-  window.heroFail = function(v){ var ph = v.closest('.rl-ph'); if(!ph) return; ph.classList.add('emb'); v.outerHTML = fr(R[0], false); };
+  /* REELS 첫 화면 영상: 인스타그램 릴스(퍼가기) + 벨에포크 릴스처럼 오른쪽 아이콘(컬렉션 · 예약 · 상담 · 공유) */
+  var MAIN = 'DPNnvV7EocG', MAINURL = 'https://www.instagram.com/reel/'+MAIN+'/';
+  window.sjShare = function(){ var u = MAINURL, t = 'C:ZACC 시작바이이명순 릴스';
+    if(navigator.share){ navigator.share({title:t, url:u}).catch(function(){}); return; }
+    try{ navigator.clipboard.writeText(u).then(function(){ alert('릴스 주소를 복사했어요.\n'+u); }, function(){ prompt('릴스 주소', u); }); }catch(e){ prompt('릴스 주소', u); } };
   function reels(){
-    var vid = '<video src="'+HERO+'" autoplay muted loop playsinline preload="auto" onerror="heroFail(this)"></video>';
-    var phone = '<div class="rl-ph">'+vid+'<div class="shd"></div><div class="rl-bar"><i></i></div><div class="rl-top"><span>REELS</span><span>C:ZACC</span></div>'+
-      '<div class="rl-side"><a href="#/collection"><b>♡</b>컬렉션</a><a href="#/reserve"><b>✦</b>예약</a><button onclick="aiOpen(true)"><b>❝</b>상담</button><a href="'+IG+'" target="_blank" rel="noopener"><b>↗</b>인스타</a></div>'+
-      '<div class="rl-cap"><div class="rl-me"><i>C</i>czacc_official</div><p>BRIDAL COLLECTION — 당신의 시작을 위한 브라이덜 컬렉션</p><small>♪ C:ZACC film</small></div></div>';
+    var phone = '<div class="rl-ph emb">'+fr(MAIN, false)+
+      '<div class="rl-side"><a href="#/collection"><b>♡</b>컬렉션</a><a href="#/reserve"><b>✦</b>예약</a><button onclick="aiOpen(true)"><b>❝</b>상담</button><button onclick="sjShare()"><b>↗</b>공유</button></div></div>';
     var next = S.slice(0, 3).map(function(s){ return '<a href="'+hl(s)+'" target="_blank" rel="noopener"><span>'+s[0]+'<br>'+s[1]+'</span><span><b>'+s[0]+' '+s[1].toUpperCase()+'</b><small>COLLECTION · 인스타그램 하이라이트</small></span></a>'; }).join('');
     var hero = '<section class="rl">'+sw('reels')+'<div class="rl-in"><div class="rl-l"><div class="eb">C:ZACC BY LEE MYUNG SOON</div><h1>Your <em>beginning</em>,<br>in white.</h1><p>당신의 시작을 위한 브라이덜 컬렉션. 새 시즌 컬렉션과 쇼 영상을 세로 화면으로 만나 보세요.</p>'+
       '<div class="acts"><a class="btn lt" href="#/reserve">피팅 예약</a><a class="btn lg" href="#/collection">컬렉션 보기</a></div></div>'+phone+
