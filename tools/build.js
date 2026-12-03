@@ -36,7 +36,7 @@ function build(kind, env){
   // 3) 모든 스크립트 뒤 덮어쓰기
   const b = h.lastIndexOf('</body>'); must(b > 0, 'body end');
   h = h.slice(0, b) + script('window.D7POST && window.D7POST();') + (env === 'dev' ? script(BAR + (kind === 'public' ? "\nD7BAR('be-home', './', 'fixed');" : "\nD7BAR('be-erp', '../', 'adbar');"))
-    : kind === 'public' ? script(BAR + "\nD7BAR('be-home', './', 'fixed', " + JSON.stringify({be:['./', './#/reserve', 'https://' + cfg.sites.admin + '/'], sj:['https://' + cfg.sites.dev + '/sijak/', 'https://' + cfg.sites.dev + '/sijak/#/reserve', 'https://' + cfg.sites.dev + '/sijak/admin/']}) + ");") : '') + h.slice(b);
+    : kind === 'public' ? script(BAR + "\nD7BAR('be-home', './', 'fixed', " + JSON.stringify({be:['./', './#/reserve', 'https://' + cfg.sites.admin + '/', 'https://' + cfg.sites.admin + '/?as=mk'], sj:['https://' + cfg.sites.dev + '/sijak/', 'https://' + cfg.sites.dev + '/sijak/#/reserve', 'https://' + cfg.sites.dev + '/sijak/admin/', 'https://' + cfg.sites.dev + '/sijak/admin/#/maker/login']}) + ");") : '') + h.slice(b);
 
   // 4) 보안 메타
   const host = new URL(cfg.url).host;

@@ -5,10 +5,10 @@
 window.D7BAR = function(cur, base, how, U){
   var B = base || './';
   var CO = [
-    {k:'be', n:'BELLE EPOQUE', s:'벨에포크', m:[['home', '홈페이지', B], ['reserve', '피팅 예약', B + '#/reserve'], ['erp', 'ERP', B + 'admin/']]},
-    {k:'sj', n:'C:ZACC', s:'시작바이이명순 · 제안용', m:[['home', '홈페이지', B + 'sijak/'], ['reserve', '피팅 예약', B + 'sijak/#/reserve'], ['erp', 'ERP', B + 'sijak/admin/']]}
+    {k:'be', n:'BELLE EPOQUE', s:'벨에포크', m:[['home', '홈페이지', B], ['reserve', '피팅 예약', B + '#/reserve'], ['erp', 'ERP', B + 'admin/'], ['maker', '제조사', B + 'admin/?as=mk']]},
+    {k:'sj', n:'C:ZACC', s:'시작바이이명순 · 제안용', m:[['home', '홈페이지', B + 'sijak/'], ['reserve', '피팅 예약', B + 'sijak/#/reserve'], ['erp', 'ERP', B + 'sijak/admin/'], ['maker', '제조사', B + 'sijak/admin/#/maker/login']]}
   ];
-  /* U: 주소를 직접 줄 때(공개 홈페이지 → 다른 도메인) {be:[홈, 예약, ERP], sj:[홈, 예약, ERP]} */
+  /* U: 주소를 직접 줄 때(공개 홈페이지 → 다른 도메인) {be:[홈, 예약, ERP, 제조사], sj:[홈, 예약, ERP, 제조사]} */
   if(U) CO.forEach(function(o){ if(U[o.k]) o.m.forEach(function(m, i){ if(U[o.k][i]) m[2] = U[o.k][i]; }); });
   var css = '.d7bar{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:stretch;background:#0d0c0b;padding:6px 8px;font-family:"Noto Sans KR",system-ui,sans-serif;box-sizing:border-box;width:100%}'+
     '.d7bar *{box-sizing:border-box}.d7bar>span{display:flex;align-items:center;font-size:10px;letter-spacing:.24em;color:#8f877c;padding:0 6px}'+
@@ -18,7 +18,8 @@ window.D7BAR = function(cur, base, how, U){
     '.d7bar .co a:hover{background:#2c2723}.d7bar .co a.on{background:#efe6d8;color:#141210!important;font-weight:500}.d7bar .co.sj a.on{background:#c9a8a1}'+
     '@media(max-width:820px){.d7bar{grid-template-columns:1fr;gap:5px;padding:5px}.d7bar>span{display:none}.d7bar .co b{padding:0 8px;font-size:11px;min-width:92px}.d7bar .co b small{font-size:9px}.d7bar .co a{min-height:30px;font-size:11.5px!important;padding:0 6px}}';
   function now(){ var k = cur; if(cur === 'be-home' || cur === 'sj-home'){ var h = location.hash || '';
-      if(/^#\/(reserve|done|my)/.test(h)) k = cur.slice(0, 2) + '-reserve'; } return k; }
+      if(/^#\/(reserve|done|my)/.test(h)) k = cur.slice(0, 2) + '-reserve'; }
+    if(/-erp$/.test(cur) && (/[?&]as=mk\b/.test(location.search) || /^#\/(maker\/login|erp\/mk)/.test(location.hash||''))) k = cur.slice(0, 2) + '-maker'; return k; }
   function html(){ var c = now(); return '<span>DEMO</span>' + CO.map(function(o){ return '<div class="co ' + o.k + '"><b>' + o.n + '<small>' + o.s + '</small></b>' +
     o.m.map(function(m){ return '<a href="' + m[2] + '"' + (c === o.k + '-' + m[0] ? ' class="on"' : '') + '>' + m[1] + '</a>'; }).join('') + '</div>'; }).join(''); }
   function mk(){ var d = document.createElement('div'); d.className = 'd7bar'; d.id = 'd7bar'; d.innerHTML = html(); return d; }

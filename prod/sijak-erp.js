@@ -30,13 +30,16 @@
     document.body.appendChild(b);
     var st = document.createElement('style'); st.textContent = '#sjdemo{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7a2e2e;color:#fff;font:12px/1.5 "Noto Sans KR",system-ui,sans-serif;text-align:center;padding:6px 10px}#sjdemo b{font-weight:500}#sjdemo a,#sjdemo button{color:#fff;margin-left:10px;text-decoration:underline;background:none;border:0;font:inherit;cursor:pointer}#d7test,.lfoot6,#adbar #who{display:none!important}body{padding-bottom:30px}';
     document.head.appendChild(st); }
+  /* 제조사 로그인(#/maker/login)으로 들어오면: 데이터만 불러오고 대표로 들어가지 않음 → 제조사 로그인 화면 */
+  var MK0 = /^#\/maker\/login/.test(location.hash);
   function start(){
     if(typeof window.beSeed === 'function'){ var bs = window.beSeed; window.beSeed = function(){ return SJ.clean(bs.apply(this, arguments)); }; }
     bar(); SJ.watch('#sjdemo, #d7bar'); document.title = '[제안용 데모] 시작바이이명순 ERP';
     var go = function(){ if(window.D7ADMIN && D7ADMIN.enter) D7ADMIN.enter().then(function(){ setTimeout(function(){ if(window.DB){
         Object.keys(DB).forEach(function(k){ if(DB[k] && typeof DB[k] === 'object') DB[k] = SJ.clean(DB[k]); }); SJ.fixCo(DB);
         try{ D7ADMIN.ST.base = D7SYNC.clone(DB); }catch(e){} SEEN = SJ.put(D7SYNC.clone(DB)); }
-      document.title = '[제안용 데모] 시작바이이명순 ERP'; }, 50); }); else setTimeout(go, 100); };
+      document.title = '[제안용 데모] 시작바이이명순 ERP';
+      if(MK0){ MK0 = false; S.user = null; S.ltab = 'maker'; try{ mode('erp'); }catch(e){} render(); try{ history.replaceState(null, '', '#/maker/login'); }catch(e){} } }, 50); }); else setTimeout(go, 100); };
     setTimeout(go, 300);
     /* 다른 탭(홈페이지 예약)에서 바뀌면 바로 한 번 받아 옴 */
     window.addEventListener('storage', function(e){ if(e.key === SJ.KEY) document.dispatchEvent(new Event('visibilitychange')); });
