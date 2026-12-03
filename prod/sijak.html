@@ -227,7 +227,7 @@ footer b{font:500 18px/1 var(--serif);letter-spacing:.22em;color:#efe6d8}footer 
     var blocks = [['View the collection','시즌마다 새로 선보이는 컬렉션과 쇼를 한곳에 모았어요. 시즌을 누르면 인스타그램 하이라이트로 이어져요.','#/collection',R[1]],['View the reels','인스타그램에 올라온 최신 영상을 세로 화면 그대로 볼 수 있어요.','#/reels',R[2]],['Visit the house','A part of LEE MYUNG SOON HOUSE. 방문 상담은 전화로 예약해 주세요.','#/contact',R[3]]];
     return '<section class="dark bh"><div class="bh-in"><div class="bh-tx">'+sw('classic')+'<div class="eb">BRIDAL COLLECTION</div><h1>C:<em>ZACC</em></h1><div class="ko">당신의 시작을 위한 브라이덜 컬렉션</div>'+
       '<div class="acts"><a class="btn lt" href="#/reserve">피팅 예약</a><a class="btn lg" href="#/collection">컬렉션 보기</a></div></div>'+
-      '<div class="bh-film"><div class="phone">'+fr(R[0], false)+'</div><div class="src">영상 출처: 인스타그램 <a href="'+IG+'reels/" target="_blank" rel="noopener">@czacc_official</a></div></div></div>'+
+      '<div class="bh-film"><div class="phone">'+fr(MAIN, false)+'</div><div class="src">영상 출처: 인스타그램 <a href="'+IG+'reels/" target="_blank" rel="noopener">@czacc_official</a></div></div></div>'+
       '<a class="bh-scroll" href="#bintro" onclick="document.getElementById(\'bintro\').scrollIntoView({behavior:\'smooth\'});return false">SCROLL<i></i></a></section>'+
       '<section class="c-intro" id="bintro"><div class="wrap"><div class="wm">C:ZACC</div><p>시작바이이명순은 이명순 하우스의 브라이덜 라인이에요. 시즌별 컬렉션과 쇼 영상을 이곳에 모았어요.</p></div></section>'+
       blocks.map(function(b, i){ return '<section class="bb'+(i % 2 ? ' rev' : '')+'"><div class="bb-film">'+ig(b[3])+'</div><div class="bb-tx"><span class="no">0'+(i + 1)+'</span><h2>'+b[0].replace(/ (\w+)$/, ' <em>$1</em>')+'</h2><p>'+b[1]+'</p><a class="more" href="'+b[2]+'">VIEW MORE</a></div></section>'; }).join('')+
