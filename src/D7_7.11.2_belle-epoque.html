@@ -11090,7 +11090,7 @@ function mfrAdd(id, files){ var r = mfReq(id); if(!r) return; mfrUp(files, funct
     var q = ['확인했습니다 :)','예약 확정되었습니다.','드레스 준비해 두겠습니다.','통화 가능하실 때 연락 주세요.'];
     return '<div class="ccchat">'+
       '<div class="cchd"><b>'+esc(c.bride)+' 신부님과 1:1 채팅</b><span class="b '+(a?'ok':'')+'">MY WEDDING '+(a?'사용 중':'미가입')+'</span>'+
-        (a?'':'<small>신부님이 MY WEDDING에 로그인하면 이 대화를 볼 수 있어요.</small>')+
+        (a?'':'<small>신부님이 MY WEDDING에 로그인하면 이 대화를 볼 수 있어요. 먼저 남긴 메시지도 그대로 보여요.</small>'+(typeof mbInvite==='function'?'<button class="btn g sm" onclick="mbInvite(\''+id+'\')">MY WEDDING 초대 문자</button>':''))+
         '<button class="btn g sm" onclick="CARD.id=null;closeDw();chatOpen(\''+th(id)+'\')">채팅창으로 크게</button></div>'+
       '<div class="cmsgs" id="ccmsgs">'+chatMsgs(th(id))+'</div>'+
       '<div class="cq">'+q.map(function(t){ return '<button type="button" onclick="ccChatSend(\''+id+'\','+JSON.stringify(t).replace(/"/g,'&quot;')+')">'+esc(t)+'</button>'; }).join('')+'</div>'+
@@ -11120,6 +11120,35 @@ function mfrAdd(id, files){ var r = mfReq(id); if(!r) return; mfrUp(files, funct
     /* 헤더의 고객 채팅 버튼 → 카드 안 탭으로 */
     $$('#modal .cc6 .cca button').forEach(function(b){ if(/chatOpen\('CU:/.test(b.getAttribute('onclick')||'')) b.setAttribute('onclick', "cardTab('chat')"); });
     if(on){ var cc = document.querySelector('#modal .cc6'); if(cc) cc.classList.add('ccon'); markRead(id); scroll(); } };
+
+  /* ── 대화방 자동 생성 ──
+     진행 중인 모든 고객(삭제 · 완료 제외)은 고객카드가 생기는 순간 1:1 대화방이 채팅 목록에 자동으로 생겨요.
+     메시지가 하나도 없으면 데이터는 쓰지 않고 목록에만 보여요(첫 메시지를 보내면 그때 저장). */
+  function liveClient(c){ return c && !c.deleted && c.stage!=='완료' && (!c.wdate || c.wdate>=addDays(TODAY,-30)); }
+  window.ccLive = liveClient;
+  var HIDEV = false, _cl0 = chatList;
+  /* 전체 목록 · 떠 있는 채팅창에는 대화가 있는 방만, '고객 채팅' 메뉴에는 모든 방 */
+  chatList = function(sel, compact, kind){ HIDEV = !kind; try{ return _cl0.apply(this, arguments); } finally{ HIDEV = false; } };
+  var _cth = chatThreads;
+  chatThreads = function(u){ var T = _cth(u); u = u || me(); if(!u || !isStaff(u)) return T;
+    var have = {}; T.forEach(function(t){ have[t.id] = 1; });
+    if(HIDEV) return T;
+    DB.clients.forEach(function(c){ var id = 'CU:'+c.id; if(have[id] || !liveClient(c)) return;
+      T.push({id:id, name:c.bride+' 신부님', sub:'고객 1:1 · '+(custAcc(c.id)?'MY WEDDING 사용 중':'대화 시작 전')+(c.wdate?' · 본식 '+c.wdate.slice(5).replace('-','.'):''), kind:'cu', last:null, unread:0}); });
+    return T; };
+  /* 신부님이 MY WEDDING에 처음 들어오면 대화방에 환영 인사 */
+  function welcome(cid){ if(!cid || chatAll().some(function(m){ return m.th==='CU:'+cid; })) return false; var c = clientOf(cid);
+    chatSys('CU:'+cid, (c?c.bride+' 신부님, ':'')+'벨에포크 웨딩 담당자와 1:1 대화방이 열렸어요. 예약 · 드레스 · 결제 등 궁금한 점을 편하게 남겨 주세요.'); return true; }
+  window.ccWelcome = welcome;
+  if(typeof custLogin==='function'){ var _cl = custLogin; custLogin = function(phone, pw, silent){ var r = _cl.apply(this, arguments);
+    try{ var ph = digits(phone), c = DB.clients.filter(function(x){ return !x.deleted && digits(x.phone)===ph; })[0]; if(c && custAcc(c.id) && welcome(c.id)) Store.save('chat'); }catch(e){}
+    return r; }; }
+  /* 고객 채팅 시작: MY WEDDING 사용 여부와 관계없이 진행 중인 모든 신부님 + 검색 */
+  chatNewCust = function(){ modal('고객 채팅 시작', '<p class="hint6" style="margin-top:0">진행 중인 신부님은 대화방이 자동으로 있어요. 골라서 바로 대화를 시작하세요. MY WEDDING 미가입 신부님은 로그인하면 남긴 메시지를 볼 수 있어요.</p><input class="inp" id="ccnq" placeholder="이름 · 전화번호 검색" oninput="ccNewList()" style="width:100%;margin-bottom:8px"><div class="clsel" id="ccnl"></div>', '<button class="btn g" onclick="closeDw()">닫기</button>'); ccNewList(); var q = document.getElementById('ccnq'); if(q && window.innerWidth>820) q.focus(); };
+  window.ccNewList = function(){ var q = String((document.getElementById('ccnq')||{}).value||'').trim(), qd = digits(q), el = document.getElementById('ccnl'); if(!el) return;
+    var L = DB.clients.filter(function(c){ return !c.deleted && (q ? (c.bride.indexOf(q)>=0 || (c.groom||'').indexOf(q)>=0 || (qd && digits(c.phone).indexOf(qd)>=0)) : liveClient(c)); })
+      .sort(function(a,b){ return (a.wdate||'9')<(b.wdate||'9') ? -1 : 1; });
+    el.innerHTML = L.length ? L.slice(0,100).map(function(c){ var a = custAcc(c.id); return '<a onclick="closeDw();CH.th=\'CU:'+c.id+'\';CH.q=\'\';go(\'#/chat/cust\');render()"><b>'+esc(c.bride)+'</b> '+esc(c.phone)+' <span class="b '+(a?'ok':'')+'" style="font-size:10px">'+(a?'MY WEDDING':'미가입')+'</span><small>본식 '+(c.wdate||'미정')+' · '+esc(c.stage)+'</small></a>'; }).join('') : '<div class="cempty">찾는 신부님이 없어요.</div>'; };
   /* 열려 있는 카드의 채팅 탭은 새 메시지가 오면 그 자리에서 갱신 */
   var _cp = chatPaint;
   chatPaint = function(){ _cp(); if(CARD.id && CARD.tab==='chat' && document.querySelector('#modal .ccp[data-t="chat"]')){ var m = document.getElementById('ccmsgs'); if(m){ var h = chatMsgs(th(CARD.id)); if(m.innerHTML!==h){ m.innerHTML = h; scroll(); markRead(CARD.id); } } } };
