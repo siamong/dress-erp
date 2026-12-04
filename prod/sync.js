@@ -8,7 +8,22 @@
   function isIdArr(a){ if(!Array.isArray(a)) return false; for(var i = 0; i < a.length; i++){ var e = a[i]; if(!isObj(e) || typeof e.id !== 'string' || !e.id) return false; } return true; }
   function uniqIds(a){ var s = {}; for(var i = 0; i < a.length; i++){ if(s[a[i].id]) return false; s[a[i].id] = 1; } return true; }
   function clone(x){ return x === undefined ? undefined : JSON.parse(JSON.stringify(x)); }
-  function same(a, b){ if(a === b) return true; return JSON.stringify(a) === JSON.stringify(b); }
+  /* 같은지 비교: JSON.stringify 결과가 같은지와 같은 뜻(키 순서는 무시). 문서 전체를 매번 문자열로 만들지 않아 저장이 빨라짐 */
+  function skip(v){ return v === undefined || typeof v === 'function' || typeof v === 'symbol'; }
+  function same(a, b){
+    if(a === b) return true;
+    if(a === null || b === null || typeof a !== 'object' || typeof b !== 'object'){
+      if(typeof a === 'object' || typeof b === 'object') return JSON.stringify(a) === JSON.stringify(b);
+      return JSON.stringify(a) === JSON.stringify(b);
+    }
+    if(typeof a.toJSON === 'function' || typeof b.toJSON === 'function') return JSON.stringify(a) === JSON.stringify(b);
+    var aa = Array.isArray(a), ba = Array.isArray(b); if(aa !== ba) return false;
+    if(aa){ if(a.length !== b.length) return false; for(var i = 0; i < a.length; i++){ var x = skip(a[i]) ? null : a[i], y = skip(b[i]) ? null : b[i]; if(!same(x, y)) return false; } return true; }
+    var n = 0, k;
+    for(k in a){ if(!Object.prototype.hasOwnProperty.call(a, k) || skip(a[k])) continue; n++; if(!Object.prototype.hasOwnProperty.call(b, k) || skip(b[k]) || !same(a[k], b[k])) return false; }
+    for(k in b){ if(Object.prototype.hasOwnProperty.call(b, k) && !skip(b[k])) n--; }
+    return n === 0;
+  }
 
   function diff(a, b, path, out){
     if(same(a, b)) return out;

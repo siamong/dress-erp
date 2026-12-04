@@ -69,7 +69,17 @@ function build(kind, env){
 //  dist/admin/ → 직원 ERP(dress-admin.greenroot.im)   · siamong/dress-admin
 //  dist/dev/   → 개발용(dress-dev.greenroot.im, / + /admin/) · siamong/dress-dev
 const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 12);
+// 속도: 스크립트 안의 \uXXXX(한글 · 기호, 6바이트)를 실제 글자(2~3바이트)로 바꿔 파일 크기 · 읽기 시간을 줄임.
+//  \\uXXXX(백슬래시 두 개 = 글자 그대로), 줄바꿈 문자(2028 · 2029), 서로게이트, BOM 은 건드리지 않음. 실행 결과는 같음.
+function slim(h){
+  return h.replace(/(<script[^>]*>)([\s\S]*?)(<\/script>)/g, (m, a, js, z) => a + js.replace(/(?<!\\)((?:\\\\)*)\\u([0-9A-Fa-f]{4})/g, (all, bs, hx) => {
+    const c = parseInt(hx, 16);
+    if(c < 0xA0 || c === 0x2028 || c === 0x2029 || (c >= 0xD800 && c <= 0xDFFF) || c === 0xFEFF) return all;
+    return bs + String.fromCharCode(c);
+  }) + z);
+}
 function site(dir, domain, files, robots){
+  Object.keys(files).forEach(f => { if(/\.html$/.test(f) && typeof files[f] === 'string') files[f] = slim(files[f]); });
   fs.rmSync(dir, {recursive: true, force: true}); fs.mkdirSync(dir, {recursive: true});
   Object.keys(files).forEach(f => { fs.mkdirSync(path.dirname(path.join(dir, f)), {recursive: true}); fs.writeFileSync(path.join(dir, f), files[f]); console.log(path.relative(ROOT, path.join(dir, f)), files[f].length, sha(files[f])); });
   fs.writeFileSync(path.join(dir, 'CNAME'), domain + '\n');
