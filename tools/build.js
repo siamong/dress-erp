@@ -36,7 +36,7 @@ function build(kind, env){
   // 3) 모든 스크립트 뒤 덮어쓰기
   const b = h.lastIndexOf('</body>'); must(b > 0, 'body end');
   h = h.slice(0, b) + script('window.D7POST && window.D7POST();') + (env === 'dev' ? script(BAR + (kind === 'public' ? "\nD7BAR('be-home', './', 'fixed');" : "\nD7BAR('be-erp', '../', 'adbar');"))
-    : kind === 'public' ? script(BAR + "\nD7BAR('be-home', './', 'fixed', " + JSON.stringify({be:['./', './#/reserve', 'https://' + cfg.sites.admin + '/', 'https://' + cfg.sites.admin + '/?as=mk'], sj:['https://' + cfg.sites.dev + '/sijak/', 'https://' + cfg.sites.dev + '/sijak/#/reserve', 'https://' + cfg.sites.dev + '/sijak/admin/', 'https://' + cfg.sites.dev + '/sijak/admin/#/maker/login']}) + ");") : '') + h.slice(b);
+    : kind === 'public' ? script(BAR + "\nD7BAR('be-home', './', 'fixed', " + JSON.stringify({be:['./', './#/reserve', 'https://' + cfg.sites.admin + '/', 'https://' + cfg.sites.admin + '/?as=mk'], sj:['https://' + cfg.sites.dev + '/sijak/', 'https://' + cfg.sites.dev + '/sijak/#/reserve', 'https://' + cfg.sites.dev + '/sijak/admin/', 'https://' + cfg.sites.dev + '/sijak/admin/#/maker/login'], rr:['https://' + cfg.sites.dev + '/roserosa/', 'https://' + cfg.sites.dev + '/roserosa/#/reserve', 'https://' + cfg.sites.dev + '/roserosa/admin/', 'https://' + cfg.sites.dev + '/roserosa/admin/#/maker/login']}) + ");") : '') + h.slice(b);
 
   // 4) 보안 메타
   const host = new URL(cfg.url).host;
@@ -90,26 +90,37 @@ function site(dir, domain, files, robots){
 const S = cfg.sites;
 site(path.join(ROOT, 'docs'), S.public, {'index.html': build('public', 'prod')}, 'User-agent: *\nAllow: /\n');
 site(path.join(ROOT, 'dist/admin'), S.admin, {'index.html': build('admin', 'prod')}, 'User-agent: *\nDisallow: /\n');
-// 시작바이이명순 제안용 ERP 데모: dev 직원 ERP 빌드 + 서버 없이 가상 데이터로 여는 스크립트(맨 앞에 삽입)
-function sijakErp(){ let h = build('admin', 'dev'); const i = h.indexOf('<script'); must(i > 0, 'first script');
-  h = h.slice(0, i) + script(SJC + '\n' + SJERP) + h.slice(i);
-  must(h.split('"sitePath":"/"').length === 2, 'sijak sitePath'); h = h.replace('"sitePath":"/"', '"sitePath":"../"');   // ERP 의 홈페이지 · 웹 예약 버튼 → 시작바이이명순 홈페이지 데모
-  must(h.split("D7BAR('be-erp', '../', 'adbar')").length === 2, 'sijak bar'); h = h.replace("D7BAR('be-erp', '../', 'adbar')", "D7BAR('sj-erp', '../../', 'adbar')");
-  return h.replace(/<title>[^<]*<\/title>/, '<title>[제안용 데모] 시작바이이명순 ERP</title>'); }
-// 시작바이이명순 홈페이지 데모의 피팅 예약: 벨에포크 원본(서버 없이 이 브라우저에 저장하는 판)을 그대로 쓰고 저장 칸만 ERP 데모와 같게
-function sijakSite(){ let h = SRC;
+// 제안용 데모 브랜드(시작바이이명순 · 로즈로사): dev 직원 ERP 빌드 + 서버 없이 가상 데이터로 여는 스크립트(맨 앞에 삽입)
+// 로즈로사는 시작바이이명순 데모 스크립트를 그대로 쓰고 이름 · 저장 칸 · 릴스만 바꿈(BRAND.rr.t)
+const RR_REELS = ['Dd50E2Au9f3','Dd3brqhuOXJ','Dd3bVqWy9e3','Da4t3ZXy5fw','Da4t0khyCea','Da4txvMyyQ2','DawZn-eSr8y','DawXOxWSVtg','DawVN0GyBxz','DapGDLlyV5o','DapBvHrSwD3','DaoyJj3S2tQ'];
+function rrT(s){ const R = [["'C:*ZACC*'", "'Rose *Rosa*'"], ['SIJAK_DEMO_V1', 'ROSEROSA_DEMO_V1'], ['@czacc_official', '@roserosa.wedding'], ['c:zacc', 'rose rosa'], ['C:ZACC', 'ROSE ROSA'], ["'czacc'", "'roserosa'"], ['시작바이이명순', '로즈로사'], ["id:'CZ-'", "id:'RR-'"], ["loc:'CZ-'", "loc:'RR-'"], ["x.id === 'CZ-01'", "x.id === 'RR-01'"], ['/sijak/', '/roserosa/']];
+  R.forEach(r => { s = s.split(r[0]).join(r[1]); });
+  s = s.replace(/var REELS = \[[^\]]*\];/, 'var REELS = ' + JSON.stringify(RR_REELS) + ';');
+  must(!/ZACC|czacc|시작바이|CZ-|SIJAK/.test(s), 'rrT left: ' + (s.match(/ZACC|czacc|시작바이|CZ-|SIJAK/) || [])[0]); return s; }
+const BRAND = {
+  sj:{dir:'sijak', t:s => s, key:'SIJAK_DEMO_V1', bc:'sijak-demo', wish:'sijak_wish', name:'시작바이이명순', home:'prod/sijak.html', media:'prod/sijak-media'},
+  rr:{dir:'roserosa', t:rrT, key:'ROSEROSA_DEMO_V1', bc:'roserosa-demo', wish:'roserosa_wish', name:'로즈로사', home:'prod/roserosa.html', media:'prod/roserosa-media'}};
+function demoErp(k){ const B = BRAND[k]; let h = build('admin', 'dev'); const i = h.indexOf('<script'); must(i > 0, 'first script');
+  h = h.slice(0, i) + script(B.t(SJC + '\n' + SJERP)) + h.slice(i);
+  must(h.split('"sitePath":"/"').length === 2, k + ' sitePath'); h = h.replace('"sitePath":"/"', '"sitePath":"../"');   // ERP 의 홈페이지 · 웹 예약 버튼 → 그 브랜드 홈페이지 데모
+  must(h.split("D7BAR('be-erp', '../', 'adbar')").length === 2, k + ' bar'); h = h.replace("D7BAR('be-erp', '../', 'adbar')", "D7BAR('" + k + "-erp', '../../', 'adbar')");
+  return h.replace(/<title>[^<]*<\/title>/, '<title>[제안용 데모] ' + B.name + ' ERP</title>'); }
+// 홈페이지 데모의 피팅 예약: 벨에포크 원본(서버 없이 이 브라우저에 저장하는 판)을 그대로 쓰고 저장 칸만 ERP 데모와 같게
+function demoSite(k){ const B = BRAND[k]; let h = SRC;
   const a0 = h.indexOf('<div id="adbar">'), a1 = h.indexOf('</div></div>', a0); must(a0 > 0 && a1 > a0, 'adbar'); h = h.slice(0, a0) + h.slice(a1 + '</div></div>'.length);
-  const rep = (a, b) => { must(h.split(a).length === 2, 'sijakSite: ' + a); h = h.replace(a, b); };
-  rep("DB_KEY = 'BELLE_EPOQUE_V1'", "DB_KEY = 'SIJAK_DEMO_V1'");
-  rep("new BroadcastChannel('belle-epoque')", "new BroadcastChannel('sijak-demo')");
-  must(h.split("'be_wish'").length === 3, 'be_wish'); h = h.split("'be_wish'").join("'sijak_wish'");   // 홈페이지 컬렉션 ♡ = 예약의 입어볼 드레스
+  const rep = (a, b) => { must(h.split(a).length === 2, 'demoSite: ' + a); h = h.replace(a, b); };
+  rep("DB_KEY = 'BELLE_EPOQUE_V1'", "DB_KEY = '" + B.key + "'");
+  rep("new BroadcastChannel('belle-epoque')", "new BroadcastChannel('" + B.bc + "')");
+  must(h.split("'be_wish'").length === 3, 'be_wish'); h = h.split("'be_wish'").join("'" + B.wish + "'");   // 홈페이지 컬렉션 ♡ = 예약의 입어볼 드레스
   rep('Store.init(function(){ render();', 'window.SJWRAP && SJWRAP(); Store.init(function(){ render();');
-  const i = h.indexOf('<script'); must(i > 0, 'first script'); h = h.slice(0, i) + script(SJC + '\n' + SJSITE) + h.slice(i);
+  const i = h.indexOf('<script'); must(i > 0, 'first script'); h = h.slice(0, i) + script(B.t(SJC + '\n' + SJSITE)) + h.slice(i);
   const cs = h.indexOf('>', h.indexOf('<meta charset')) + 1; h = h.slice(0, cs) + '\n<meta name="robots" content="noindex,nofollow,noarchive">\n' + h.slice(cs);
-  return h.replace(/<title>[^<]*<\/title>/, '<title>[제안용 데모] 시작바이이명순 피팅 예약</title>'); }
-function sijakHome(){ const h = read('prod/sijak.html'), b = h.lastIndexOf('</body>'); must(b > 0, 'sijak body'); return h.slice(0, b) + script(BAR + "\nD7BAR('sj-home', '../', 'static');") + h.slice(b); }
-const DEVF = {'index.html': build('public', 'dev'), 'admin/index.html': build('admin', 'dev'), 'sijak/index.html': sijakHome(), 'sijak/admin/index.html': sijakErp(), 'sijak/reserve/index.html': sijakSite()};
-// 시작바이이명순 데모 영상: prod/sijak-media/ 에 넣은 파일(예: hero.mp4)을 sijak/media/ 로 복사
-const SM = path.join(ROOT, 'prod/sijak-media');
-if(fs.existsSync(SM)) fs.readdirSync(SM).filter(f => /\.(mp4|webm|jpg|png)$/i.test(f)).forEach(f => { DEVF['sijak/media/' + f] = fs.readFileSync(path.join(SM, f)); });
+  return h.replace(/<title>[^<]*<\/title>/, '<title>[제안용 데모] ' + B.name + ' 피팅 예약</title>'); }
+function demoHome(k){ const h = read(BRAND[k].home), b = h.lastIndexOf('</body>'); must(b > 0, k + ' body'); return h.slice(0, b) + script(BAR + "\nD7BAR('" + k + "-home', '../', 'static');") + h.slice(b); }
+const DEVF = {'index.html': build('public', 'dev'), 'admin/index.html': build('admin', 'dev')};
+Object.keys(BRAND).forEach(k => { const B = BRAND[k];
+  DEVF[B.dir + '/index.html'] = demoHome(k); DEVF[B.dir + '/admin/index.html'] = demoErp(k); DEVF[B.dir + '/reserve/index.html'] = demoSite(k);
+  // 데모 영상: prod/<브랜드>-media/ 에 넣은 파일(예: hero.mp4)을 <브랜드>/media/ 로 복사
+  const M = path.join(ROOT, B.media);
+  if(fs.existsSync(M)) fs.readdirSync(M).filter(f => /\.(mp4|webm|jpg|png)$/i.test(f)).forEach(f => { DEVF[B.dir + '/media/' + f] = fs.readFileSync(path.join(M, f)); }); });
 site(path.join(ROOT, 'dist/dev'), S.dev, DEVF, 'User-agent: *\nDisallow: /\n');
