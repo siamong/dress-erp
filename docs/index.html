@@ -10987,6 +10987,256 @@ function vMfChat(){ mfChat(); if(mfMarkRead('SELF', 'shop')) Store.save('mfg-cha
   var st = document.createElement('style'); st.textContent = css; (document.head||document.documentElement).appendChild(st); })();
 
 </script>
+<script>
+/* ═══════════ 제조 — 제조사 갤러리 · 갤러리 주문 ═══════════
+   제조사(웨딩북 호치민)가 상품을 등록하면 드레스샵이 갤러리에서 골라 바로 주문해요.
+   섹션: 웨딩드레스 · 2부 드레스 · 파티복 (MF_CAT)
+   흐름: [샵] 갤러리 → 상세주문(색상 · 사이즈별 벌수) → [제조사] 주문 승인(운송비 · 출고 예정일) → [샵] 결제 등록
+         → [제조사] 입금 확인 → 제작 · 출고 준비 → [제조사] 배송 등록(운송사 · 운송장) → [샵] 수령 확인 → 입고 완료
+   데이터: DB.mfg.cat = [{id, maker, sec, style, name, en, sil, neck, sleeve, fabric, tone, colors[], sizes[], price(USD), moq, lead(일), desc, img, ref:{brand, code, url}, st:판매 중|숨김, at}]
+           DB.mfg.gord = [{id, no, maker, shop, at, by, items:[{pid, style, name, color, sizes{}, unit, note}], due, memo, st, ap{ship, etd, note, at, by}, pay{method, amt, ref, at, by, okAt, okBy}, ship{carrier, track, sentAt, eta}, recv{at, by, ok, note}, hist[]}]
+   참고 디자인: Allure Bridals 공개 컬렉션의 실루엣 · 원단 구성만 참고했어요. 사진 · 설명은 가져오지 않고 일러스트와 '참고 디자인 보기' 링크만 둬요.
+   금액: 제조사 가격은 USD, 원화 환산은 DB.mfg.fx · 표시 · 입력 모두 천 단위 콤마 */
+var GO_ST = ['승인 대기', '결제 대기', '입금 확인 중', '제작 · 출고 준비', '배송 중', '입고 완료'];
+var GO_EN = {'승인 대기':'Awaiting approval', '결제 대기':'Awaiting payment', '입금 확인 중':'Confirm payment', '제작 · 출고 준비':'In production', '배송 중':'Shipped', '입고 완료':'Received', '반려':'Declined', '취소':'Cancelled'};
+var GAL_REF = 'https://allurebridals.com/collections/womens-collection';
+var GAL_HEX = {'블랙':'#2b2a2a', '버건디':'#7b2338', '에메랄드':'#2f6b5a', '네이비':'#27324f', '더스티 핑크':'#d9aeb0', '세이지':'#a9b79c', '샴페인 골드':'#e3cf9e', '라이트 골드':'#ead9a8', '블러시':'#f1d6cf', '라벤더':'#c9bfe0', '스카이 블루':'#bcd3e6'};
+var GAL = {sec:'', q:'', cart:[], st:''};
+
+function galDB(){ var z = mfDB(); if(!z.cat){ z.cat = galSeedCat(); } if(!z.gord){ galDB.cat0 = z.cat; z.gord = galSeedOrd(); } z.gord.forEach(function(o){ (o.items||[]).forEach(function(x){ if(!x.name){ var p = (z.cat||[]).filter(function(c){ return c.id===x.pid; })[0]; if(p){ x.name = p.name; x.style = p.style; } } }); }); return z; }
+function galSeedCat(){
+  var at = addDays(TODAY, -20)+' 10:00';
+  var P = function(id, sec, style, name, en, sil, neck, sleeve, fabric, tone, colors, sizes, price, moq, lead, desc, code){
+    return {id:id, maker:'MK1', sec:sec, style:style, name:name, en:en, sil:sil, neck:neck, sleeve:sleeve, fabric:fabric, tone:tone, colors:colors, sizes:sizes, price:price, moq:moq, lead:lead, desc:desc, img:'', ref:code ? {brand:'Allure Bridals', code:code, url:GAL_REF} : null, st:'판매 중', at:at}; };
+  var S5 = ['44', '55', '66', '77', '88'], S6 = S5.concat(['맞춤']);
+  return [
+    P('GP-W01', 'wedding', 'WB-W-2701', '새틴 크레센트 A라인', 'Satin crescent A-line', 'A라인', '스트랩리스', '민소매', '미카도 새틴', '아이보리', ['아이보리', '오프화이트'], S6, 520, 1, 40, '초승달 모양 네크라인과 바스크 웨이스트. 스커트에 입체 꽃 아플리케를 흩뿌린 새틴 A라인이에요.', 'D461'),
+    P('GP-W02', 'wedding', 'WB-W-2702', '브로케이드 드롭웨이스트 볼가운', 'Brocade drop-waist ball gown', '프린세스', '스트랩리스', '민소매', '브로케이드', '라이트 샴페인', ['라이트 샴페인', '아이보리'], S6, 640, 1, 45, '코르셋 보디스와 낮은 허리선, 뒤 허리에 큰 리본. 무늬 직조 원단으로 볼륨이 커요.', 'D462'),
+    P('GP-W03', 'wedding', 'WB-W-2703', '오간자 러플 볼가운', 'Organza ruffle ball gown', '벨라인', '스트랩리스', '민소매', '오간자', '퓨어 화이트', ['퓨어 화이트', '아이보리'], S6, 590, 1, 45, '캣아이 네크라인, 비즈 보디스, 층층이 러플이 들어간 오간자 스커트.', 'D463'),
+    P('GP-W04', 'wedding', 'WB-W-2704', '하이 홀터 라인 레이스', 'High-halter linear lace', '슬림', '하이넥', '민소매', '라인 레이스', '아이보리', ['아이보리'], S5, 480, 1, 35, '높은 홀터 네크라인과 오픈 백. 세로 선 레이스로 몸선을 길게 보여요.', 'D465'),
+    P('GP-W05', 'wedding', 'WB-W-2705', '스위트하트 레이스 볼가운', 'Sweetheart lace ball gown', '프린세스', '스트랩리스', '민소매', '레이스 · 튤', '아이보리', ['아이보리', '오프화이트'], S6, 560, 1, 45, '스위트하트 네크라인과 바스크 웨이스트, 옆선 러플과 레이스 페플럼 트레인.', 'D466'),
+    P('GP-W06', 'wedding', 'WB-W-2706', '오간디 러플 머메이드', 'Organdy ruffle mermaid', '머메이드', '하이넥', '민소매', '오간디', '오프화이트', ['오프화이트', '아이보리'], S6, 610, 1, 45, '크럼캐처 네크라인, 아래로 쏟아지는 러플과 레이스 아플리케 머메이드.', 'D468'),
+    P('GP-W07', 'wedding', 'WB-W-2707', '시퀸 레이스 슬릿 + 오버스커트', 'Sequin lace slit + overskirt', '슬림', '브이넥', '민소매', '시퀸 레이스', '아이보리', ['아이보리'], S6, 650, 1, 45, '슬릿 들어간 시퀸 레이스 드레스에 리본 달린 오간자 오버스커트를 탈부착. 본식 · 2부 겸용.', 'D477'),
+    P('GP-W08', 'wedding', 'WB-W-2708', '플로럴 스파클 튤 오프숄더', 'Floral sparkle tulle off-shoulder', '벨라인', '오프숄더', '오프숄더', '스파클 튤', '아이보리', ['아이보리', '블러시'], S6, 600, 1, 45, '반짝이 튤 위에 꽃 레이스 아플리케. 오프숄더 볼가운이에요.', 'DP451'),
+    P('GP-S01', 'second', 'WB-S-2711', '비즈 시스 + 탈부착 소매', 'Beaded sheath + detachable sleeves', '슬림', '스트랩리스', '탈부착 롱', '비즈 · 시퀸', '라이트 샴페인', ['라이트 샴페인', '아이보리'], S5, 380, 1, 30, '전체 톤온톤 비즈와 시퀸, 스위트하트 네크라인과 앞 슬릿. 긴 소매는 떼었다 붙여요.', 'D460'),
+    P('GP-S02', 'second', 'WB-S-2712', '시폰 스쿱넥 루싱', 'Chiffon scoop-neck ruched', 'A라인', '스퀘어넥', '민소매', '시폰', '아이보리', ['아이보리', '블러시'], S5, 260, 2, 25, '주름 잡힌 보디스와 가볍게 흐르는 시폰 스커트. 움직이기 편한 2부 드레스.', 'D464'),
+    P('GP-S03', 'second', 'WB-S-2713', '니들 레이스 시스', 'Needle lace sheath', '슬림', '브이넥', '민소매', '니들 레이스', '아이보리', ['아이보리'], S5, 340, 1, 30, '니들 레이스 보디스에 레이스 아플리케와 비즈. 보헤미안 무드의 슬림 라인.', 'DP454'),
+    P('GP-S04', 'second', 'WB-S-2714', '새틴 미디 오프숄더', 'Satin midi off-shoulder', 'A라인', '오프숄더', '오프숄더', '새틴', '오프화이트', ['오프화이트', '블러시', '라벤더'], S5, 220, 2, 21, '무릎 아래 미디 길이, 구김 적은 새틴. 2부 · 애프터 파티용.', ''),
+    P('GP-S05', 'second', 'WB-S-2715', '튤 미니 + 탈부착 리본', 'Tulle mini + detachable bow', '벨라인', '스트랩리스', '민소매', '튤', '퓨어 화이트', ['퓨어 화이트', '아이보리'], S5, 200, 2, 21, '볼륨 있는 튤 미니. 뒤 리본은 떼었다 붙여요. 하우스 웨딩 · 2부용.', ''),
+    P('GP-P01', 'party', 'WB-P-2721', '시퀸 비즈 시스 이브닝', 'Sequin beaded sheath evening', '슬림', '스트랩리스', '민소매', '시퀸 · 비즈', '샴페인 골드', ['샴페인 골드', '블랙'], S5, 320, 2, 25, '드레스 전체에 시퀸과 비즈, 뒤에 진주 단추가 트레인까지 이어져요.', 'DP458'),
+    P('GP-P02', 'party', 'WB-P-2722', '골드 자카드 볼가운', 'Gold jacquard ball gown', '벨라인', '스퀘어넥', '민소매', '메탈릭 자카드', '라이트 골드', ['라이트 골드'], S5, 420, 1, 35, '빛을 받는 메탈릭 자카드, 스쿱 네크라인과 바스크 웨이스트의 볼가운.', 'D472'),
+    P('GP-P03', 'party', 'WB-P-2723', '새틴 슬립 드레스', 'Satin slip dress', '슬림', '브이넥', '스트랩', '실크 새틴', '블랙', ['블랙', '버건디', '에메랄드', '샴페인 골드'], S5, 180, 3, 20, '바이어스 재단 새틴 슬립. 브라이덜 샤워 · 하객 · 이브닝 파티용.', ''),
+    P('GP-P04', 'party', 'WB-P-2724', '크레이프 오프숄더 롱', 'Crepe off-shoulder long', '슬림', '오프숄더', '오프숄더', '크레이프', '네이비', ['네이비', '블랙', '버건디'], S5, 190, 3, 20, '깔끔한 크레이프 롱 드레스, 옆 슬릿. 구김이 적어 대여용으로 좋아요.', ''),
+    P('GP-P05', 'party', 'WB-P-2725', '플리츠 시폰 A라인', 'Pleated chiffon A-line', 'A라인', '브이넥', '민소매', '시폰', '더스티 핑크', ['더스티 핑크', '세이지', '네이비', '라벤더'], S5, 170, 3, 20, '가는 플리츠 시폰 A라인. 브라이즈메이드 · 파티복 세트로 맞추기 좋아요.', '')
+  ]; }
+function galSeedOrd(){
+  var d = function(n, t){ return addDays(TODAY, n)+' '+(t||'10:00'); };
+  var C = galDB.cat0 || [], L = function(pid, color, sizes, unit){ var p = C.filter(function(x){ return x.id===pid; })[0] || {}; return {pid:pid, style:p.style||'', name:p.name||'', color:color, sizes:sizes, unit:unit, note:''}; };
+  return [
+    {id:'GO-2611-001', no:'GO-2611-001', maker:'MK1', shop:'SELF', at:d(-16), by:'대표', due:addDays(TODAY, 2), memo:'12월 웨딩 시즌 재고', st:'배송 중',
+      items:[L('GP-W01', '아이보리', {'55':1, '66':1}, 520), L('GP-S02', '아이보리', {'55':2}, 260)],
+      ap:{ship:180, etd:addDays(TODAY, -2), note:'재고 원단으로 바로 제작 가능', at:d(-15, '14:20'), by:'Nguyen Thi Lan'},
+      pay:{method:'T/T 송금', amt:1740, ref:'IBK 해외송금 2611-0042', at:d(-14, '11:00'), by:'대표', okAt:d(-13, '09:30'), okBy:'Nguyen Thi Lan'},
+      ship:{carrier:'DHL Express', track:'AWB 5566778899', sentAt:addDays(TODAY, -2), eta:addDays(TODAY, 1)},
+      hist:[{at:d(-2, '17:40'), who:'maker', by:'Tran Van Minh', t:'배송 등록 · DHL AWB 5566778899'}, {at:d(-13, '09:30'), who:'maker', by:'Nguyen Thi Lan', t:'입금 확인 · 제작 시작'}, {at:d(-14, '11:00'), who:'shop', by:'대표', t:'결제 등록 · $1,740 T/T'}, {at:d(-15, '14:20'), who:'maker', by:'Nguyen Thi Lan', t:'주문 승인 · 운송비 $180'}, {at:d(-16), who:'shop', by:'대표', t:'주문 보냄 · 4벌'}]},
+    {id:'GO-2612-002', no:'GO-2612-002', maker:'MK1', shop:'SELF', at:d(-3), by:'대표', due:addDays(TODAY, 30), memo:'브라이덜 샤워 대여용', st:'결제 대기',
+      items:[L('GP-P03', '블랙', {'55':3, '66':2}, 180), L('GP-P05', '더스티 핑크', {'55':3}, 170)],
+      ap:{ship:120, etd:addDays(TODAY, 21), note:'Black satin in stock. Dusty pink needs 5 days for fabric.', at:d(-2, '16:05'), by:'Nguyen Thi Lan'},
+      hist:[{at:d(-2, '16:05'), who:'maker', by:'Nguyen Thi Lan', t:'주문 승인 · 운송비 $120 · 출고 예정 '+addDays(TODAY, 21)}, {at:d(-3), who:'shop', by:'대표', t:'주문 보냄 · 8벌'}]},
+    {id:'GO-2612-003', no:'GO-2612-003', maker:'MK1', shop:'SELF', at:d(0, '09:15'), by:'대표', due:addDays(TODAY, 40), memo:'', st:'승인 대기',
+      items:[L('GP-S04', '블러시', {'55':2, '66':2}, 220)],
+      hist:[{at:d(0, '09:15'), who:'shop', by:'대표', t:'주문 보냄 · 4벌'}]},
+    {id:'GO-2612-004', no:'GO-2612-004', maker:'MK1', shop:'S2', at:d(-1, '13:40'), by:'메종드마리 실장', due:addDays(TODAY, 50), memo:'본식 라인 보강', st:'승인 대기',
+      items:[L('GP-W05', '아이보리', {'44':1, '55':1}, 560), L('GP-W08', '블러시', {'55':1}, 600)],
+      hist:[{at:d(-1, '13:40'), who:'shop', by:'메종드마리 실장', t:'주문 보냄 · 3벌'}]}
+  ]; }
+
+/* ── 공용 ── */
+function galP(id){ return galDB().cat.filter(function(p){ return p.id===id; })[0]; }
+function goR(id){ return galDB().gord.filter(function(o){ return o.id===id; })[0]; }
+function galSec(k){ return MF_CAT[k] || ['', '']; }
+function galQ(sz){ var n = 0; for(var k in (sz||{})) n += +sz[k] || 0; return n; }
+function goQty(o){ return (o.items||[]).reduce(function(s, x){ return s + galQ(x.sizes); }, 0); }
+function goGoods(o){ return (o.items||[]).reduce(function(s, x){ return s + galQ(x.sizes)*(+x.unit||0); }, 0); }
+function goTotal(o){ return goGoods(o) + (o.ap ? (+o.ap.ship||0) : 0); }
+function goShopName(id){ if(id==='SELF') return (DB.shop||{}).name || '우리 샵'; var s = (mfChat().shops||[]).filter(function(x){ return x.id===id; })[0]; return s ? s.ko : id; }
+function goList(){ var a = mfMe(), L = galDB().gord.slice(); L = a ? L.filter(function(o){ return o.maker===a.maker; }) : L.filter(function(o){ return o.shop==='SELF'; }); return L.sort(function(x, y){ return x.at<y.at ? 1 : -1; }); }
+function goNext(o){ return {'승인 대기':['maker', '주문 확인 후 승인 (운송비 · 출고 예정일) · Approve order'], '결제 대기':['shop', '주문 금액 결제 후 결제 등록'], '입금 확인 중':['maker', '입금 확인 · Confirm payment'], '제작 · 출고 준비':['maker', '제작 · 포장 후 배송 등록 · Register shipment'], '배송 중':['shop', '물건 받으면 수령 확인']}[o.st] || ['', '']; }
+function goNo(){ var z = galDB(), n = 0, no; z.gseq = Math.max(z.gseq||0, z.gord.length); do{ z.gseq++; no = 'GO-'+TODAY.slice(2, 4)+TODAY.slice(5, 7)+'-'+('00'+z.gseq).slice(-3); } while(goR(no)); return no; }
+function goLog(o, t){ o.hist = o.hist || []; o.hist.unshift({at:nowStr(), who:mfIsMaker() ? 'maker' : 'shop', by:mfIsMaker() ? (mfMe()||{}).name : ((me()||{}).name || '샵'), t:t}); }
+function goBadge(st){ var t = {'승인 대기':'warn', '결제 대기':'warn', '입금 확인 중':'warn', '제작 · 출고 준비':'blue', '배송 중':'blue', '입고 완료':'ok', '반려':'bad', '취소':'bad'}[st]; return '<span class="b '+(t||'')+'">'+esc(st)+(mfIsMaker() && GO_EN[st] ? ' · '+GO_EN[st] : '')+'</span>'; }
+function galUsdKrw(n){ return '<b>'+usd(n)+'</b> <span class="mut">≈ '+won(n*mfFx())+'원</span>'; }
+function galImg(p, sfx){ if(p.img) return '<img src="'+esc(p.img)+'" alt="" loading="lazy" onerror="this.remove()">';
+  var s = ''; try{ s = dressSVG({id:p.id, name:p.name, sil:p.sil, line:p.sil, neck:p.neck, sleeve:p.sleeve, fabric:p.fabric, tone:p.tone, train:p.sec==='wedding' ? '채플' : '없음', bead:/비즈|시퀸/.test(p.fabric)}, {key:p.id, sfx:sfx||'g'}); }catch(e){ s = ''; }
+  var hx = GAL_HEX[p.tone]; if(hx) s = s.replace(/#F7F1E6/g, hx); return s; }
+function galSave(reason, msg){ try{ dlog('제조 · '+msg, 'shop'); }catch(e){} Store.save('mfg-'+reason); if(msg) toast(msg); render(); }
+
+/* ── 샵: 제조사 갤러리 ── */
+function galSecTabs(){ var all = galDB().cat.filter(function(p){ return mfIsMaker() || p.st==='판매 중'; });
+  return '<div class="mfflt">'+[''].concat(Object.keys(MF_CAT)).map(function(k){ var n = all.filter(function(p){ return !k || p.sec===k; }).length; return '<button class="'+(GAL.sec===k ? 'on' : '')+'" onclick="GAL.sec=\''+k+'\';render()">'+(k ? galSec(k)[0]+(mfIsMaker() ? ' · '+galSec(k)[1] : '') : (mfIsMaker() ? '전체 · All' : '전체'))+' <small>'+n+'</small></button>'; }).join('')+
+    '<input class="inp" placeholder="'+(mfIsMaker() ? '스타일 번호 · 이름 · Search' : '스타일 번호 · 이름 · 원단 검색')+'" value="'+esc(GAL.q)+'" oninput="GAL.q=this.value;clearTimeout(GAL.t);GAL.t=setTimeout(render,350)"></div>'; }
+function galFiltered(all){ var q = GAL.q.toLowerCase(); return galDB().cat.filter(function(p){ if(!all && p.st!=='판매 중') return false; if(GAL.sec && p.sec!==GAL.sec) return false; if(q && (p.style+' '+p.name+' '+p.en+' '+p.fabric+' '+p.sil).toLowerCase().indexOf(q)<0) return false; return true; }); }
+function galCartN(){ return GAL.cart.reduce(function(s, x){ return s + galQ(x.sizes); }, 0); }
+function galCartAmt(){ return GAL.cart.reduce(function(s, x){ var p = galP(x.pid); return s + galQ(x.sizes)*(p ? +p.price : 0); }, 0); }
+function vMfGal(){ var m = mfDB().makers[0]||{}, L = galFiltered(false);
+  var h = head('제조사 갤러리', esc(m.ko||'제조사')+'가 등록한 드레스예요. 골라서 색상 · 사이즈별 벌수를 정해 주문하면, 제조사 승인 → 결제 → 배송까지 이어져요.', '<button class="btn g" onclick="ROUTE.h=\'#/mfg/gord\';render()">갤러리 주문 '+goList().filter(function(o){ return o.st!=='입고 완료' && o.st!=='취소' && o.st!=='반려'; }).length+'건</button>'+(mfCan() ? '<button class="btn" onclick="galCart()">주문서 '+(GAL.cart.length ? '· '+galCartN()+'벌' : '')+'</button>' : ''));
+  h += '<div class="pflow" style="grid-template-columns:repeat(5,1fr);margin:0 0 12px">'+[['갤러리', '웨딩드레스 · 2부 드레스 · 파티복'], ['상세주문', '색상 · 사이즈별 벌수 · 요청사항'], ['제조사 승인', '운송비 · 출고 예정일 확정'], ['결제', '주문 금액 결제 → 제조사 입금 확인'], ['배송 · 입고', '운송장 확인 → 수령 확인']].map(function(x, i){ return '<div><i>'+(i+1)+'</i><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'; }).join('')+'</div>';
+  h += galSecTabs();
+  var secs = GAL.sec ? [GAL.sec] : Object.keys(MF_CAT);
+  secs.forEach(function(k){ var P = L.filter(function(p){ return p.sec===k; }); if(!P.length) return;
+    h += '<h5 class="h56 galh">'+galSec(k)[0]+' <small>'+galSec(k)[1]+' · '+P.length+'</small></h5><div class="galg">'+P.map(function(p){ return galCard(p); }).join('')+'</div>'; });
+  if(!L.length) h += '<div class="box"><div class="empty">조건에 맞는 드레스가 없어요</div></div>';
+  h += '<p class="mut galnote">일러스트는 실루엣 · 네크라인 참고용이에요. 실제 사진은 제조사가 상품 등록에서 올려요. 일부 상품은 Allure Bridals 공개 컬렉션의 디자인 구성을 참고했어요.</p>';
+  if(GAL.cart.length && mfCan()) h += '<div class="galbar"><span>주문서 <b>'+GAL.cart.length+'</b>개 상품 · <b>'+galCartN()+'</b>벌 · '+galUsdKrw(galCartAmt())+'</span><button class="btn" onclick="galCart()">주문서 보기 · 주문하기</button></div>';
+  return h; }
+function galCard(p){ var inCart = GAL.cart.filter(function(x){ return x.pid===p.id; }).reduce(function(s, x){ return s+galQ(x.sizes); }, 0);
+  return '<div class="galc" onclick="galOpen(\''+p.id+'\')"><div class="galph">'+galImg(p, 'c')+(inCart ? '<em class="galin">주문서 '+inCart+'벌</em>' : '')+(p.st!=='판매 중' ? '<em class="galhid">숨김</em>' : '')+'</div>'+
+    '<div class="galtx"><small class="mono">'+esc(p.style)+'</small><b>'+esc(p.name)+'</b><span>'+esc(p.sil)+' · '+esc(p.fabric)+'</span><div class="galpr">'+usd(p.price)+' <span class="mut">≈ '+won(p.price*mfFx())+'원</span></div><div class="galmeta">MOQ '+p.moq+'벌 · 제작 '+p.lead+'일'+(p.colors.length>1 ? ' · '+p.colors.length+'색' : '')+'</div></div></div>'; }
+function galOpen(pid){ var p = galP(pid); if(!p) return; OPEN = {kind:'gp', id:pid}; var M = mfIsMaker();
+  var b = '<div class="galdt"><div class="galph big">'+galImg(p, 'd')+'</div><div>';
+  b += '<div class="mut mono">'+esc(p.style)+' · '+galSec(p.sec)[0]+' '+galSec(p.sec)[1]+'</div><h3 class="galnm">'+esc(p.name)+' <small>'+esc(p.en)+'</small></h3><p class="galds">'+esc(p.desc)+'</p>';
+  b += '<div class="kv"><dt>실루엣</dt><dd>'+esc(p.sil)+'</dd><dt>네크라인</dt><dd>'+esc(p.neck)+'</dd><dt>소매</dt><dd>'+esc(p.sleeve)+'</dd><dt>원단</dt><dd>'+esc(p.fabric)+'</dd><dt>색상</dt><dd>'+p.colors.map(esc).join(' · ')+'</dd><dt>사이즈</dt><dd>'+p.sizes.join(' · ')+'</dd><dt>단가</dt><dd>'+galUsdKrw(p.price)+' <span class="mut">/ 1벌</span></dd><dt>최소 주문</dt><dd>'+p.moq+'벌</dd><dt>제작 기간</dt><dd>약 '+p.lead+'일 (승인 · 입금 확인 후)</dd>'+
+    (p.ref ? '<dt>참고 디자인</dt><dd>'+esc(p.ref.brand)+(p.ref.code ? ' '+esc(p.ref.code) : '')+' · <a href="'+esc(p.ref.url)+'" target="_blank" rel="noopener noreferrer">원본 보기 ↗</a></dd>' : '')+'</div>';
+  if(!M && mfCan() && p.st==='판매 중'){
+    b += '<div class="mfsec"><h4>상세주문</h4><div class="frm"><div class="f w"><label>색상</label><select class="inp" id="gcol">'+p.colors.map(function(c){ return '<option>'+esc(c)+'</option>'; }).join('')+'</select></div></div>'+
+      '<div class="galsz">'+p.sizes.map(function(s){ return '<label><span>'+s+'</span><input class="inp num" type="number" min="0" step="1" id="gq-'+s+'" value="0" oninput="galSum(\''+p.id+'\')"></label>'; }).join('')+'</div>'+
+      '<div class="frm" style="margin-top:8px"><div class="f w"><label>요청사항 (맞춤 치수 · 기장 · 변경)</label><textarea class="inp" id="gnote" rows="2" placeholder="예) 맞춤 1벌: 가슴 84 · 허리 64 · 엉덩이 90 · 키 165"></textarea></div></div>'+
+      '<div class="galsum" id="gsum">사이즈별 벌수를 입력해 주세요</div></div>'; }
+  b += '</div></div>';
+  var f = M ? '<button class="btn g" onclick="gpEdit(\''+p.id+'\')">수정 · Edit</button><button class="btn" onclick="closeDw()">닫기 · Close</button>' :
+    (mfCan() && p.st==='판매 중' ? '<button class="btn g" onclick="closeDw()">닫기</button><button class="btn g" onclick="galAdd(\''+p.id+'\')">주문서에 담기</button><button class="btn" onclick="galAdd(\''+p.id+'\',1)">바로 주문하기</button>' : '<button class="btn" onclick="closeDw()">닫기</button>');
+  modal(esc(p.style)+' · '+esc(p.name), b, f); var md = $('#modal .mdl'); if(md) md.classList.add('mfwide'); }
+function galRead(p){ var sz = {}; p.sizes.forEach(function(s){ var e = $('#gq-'+s), n = e ? Math.max(0, Math.floor(+e.value||0)) : 0; if(n) sz[s] = n; }); return sz; }
+function galSum(pid){ var p = galP(pid), sz = galRead(p), n = galQ(sz), e = $('#gsum'); if(!e) return;
+  e.innerHTML = n ? '<b>'+n+'벌</b> × '+usd(p.price)+' = '+galUsdKrw(n*p.price)+(n<p.moq ? ' <span class="galw">최소 '+p.moq+'벌부터 주문할 수 있어요</span>' : '') : '사이즈별 벌수를 입력해 주세요'; }
+function galAdd(pid, now){ var p = galP(pid), sz = galRead(p), n = galQ(sz); if(!n){ toast('사이즈별 벌수를 입력해 주세요', true); return; } if(n<p.moq){ toast('최소 '+p.moq+'벌부터 주문할 수 있어요', true); return; }
+  var c = ($('#gcol')||{}).value || p.colors[0], note = mfV('gnote'), ex = GAL.cart.filter(function(x){ return x.pid===pid && x.color===c && !note && !x.note; })[0];
+  if(ex){ for(var k in sz) ex.sizes[k] = (ex.sizes[k]||0) + sz[k]; } else GAL.cart.push({pid:pid, color:c, sizes:sz, note:note});
+  if(now){ galCart(); return; } closeDw(); render(); toast('주문서에 담았어요 · '+p.name+' '+n+'벌'); }
+function galCart(){ if(!mfCan()) return; OPEN = {kind:'gc'}; var tot = galCartAmt(), b = '';
+  if(!GAL.cart.length) b = '<div class="empty">주문서가 비어 있어요. 갤러리에서 드레스를 골라 벌수를 넣어 주세요.</div>';
+  else { b += '<div class="tw"><table class="t"><tr><th>상품</th><th>색상</th><th>사이즈 · 벌수</th><th class="num">벌수</th><th class="num">단가</th><th class="num">금액</th><th></th></tr>'+GAL.cart.map(function(x, i){ var p = galP(x.pid)||{}, n = galQ(x.sizes);
+      return '<tr><td><span class="mono mut">'+esc(p.style)+'</span><br><b>'+esc(p.name)+'</b><div class="mut" style="font-size:11px">'+galSec(p.sec)[0]+(x.note ? ' · '+esc(x.note) : '')+'</div></td><td>'+esc(x.color)+'</td><td>'+Object.keys(x.sizes).map(function(k){ return k+' × '+x.sizes[k]; }).join(', ')+'</td><td class="num">'+n+'벌</td><td class="num">'+usd(p.price)+'</td><td class="num"><b>'+usd(n*p.price)+'</b></td><td><button class="btn sm g" onclick="GAL.cart.splice('+i+',1);galCart();render()">빼기</button></td></tr>'; }).join('')+
+      '<tr><td colspan="3"><b>합계</b> <span class="mut">(운송비는 제조사 승인 때 정해져요)</span></td><td class="num"><b>'+galCartN()+'벌</b></td><td></td><td class="num">'+galUsdKrw(tot)+'</td><td></td></tr></table></div>';
+    b += '<div class="frm" style="margin-top:12px"><div class="f"><label>입고 희망일</label><input class="inp" type="date" id="gdue" value="'+addDays(TODAY, 45)+'"></div><div class="f"><label>제조사</label><input class="inp" value="'+esc((mfDB().makers[0]||{}).ko||'')+'" disabled></div></div><div class="frm"><div class="f w"><label>주문 메모</label><textarea class="inp" id="gmemo" rows="2" placeholder="포장 · 라벨 · 배송 요청 등"></textarea></div></div>'; }
+  modal('주문서 · 상세주문', b, '<button class="btn g" onclick="closeDw()">계속 고르기</button>'+(GAL.cart.length ? '<button class="btn" onclick="galSubmit()">제조사에 주문 보내기</button>' : ''));
+  var md = $('#modal .mdl'); if(md) md.classList.add('mfwide'); }
+function galSubmit(){ if(!GAL.cart.length || !mfCan()) return; var z = galDB(), no = goNo(), n = galCartN();
+  var o = {id:no, no:no, maker:(z.makers[0]||{}).id || 'MK1', shop:'SELF', at:nowStr(), by:(me()||{}).name || '샵', due:mfV('gdue'), memo:mfV('gmemo'), st:'승인 대기',
+    items:GAL.cart.map(function(x){ var p = galP(x.pid)||{}; return {pid:x.pid, style:p.style, name:p.name, color:x.color, sizes:x.sizes, unit:+p.price||0, note:x.note||''}; }), hist:[]};
+  goLog(o, '주문 보냄 · '+n+'벌 · '+usd(goGoods(o))); z.gord.push(o); GAL.cart = []; closeDw(); galSave('gord', '주문을 보냈어요 · '+no+' · 제조사 승인을 기다려요'); ROUTE.h = '#/mfg/gord'; render(); goOpen(no); }
+
+/* ── 주문 목록 · 상세 (샵 · 제조사 공용) ── */
+function goTrack(o){ var i = GO_ST.indexOf(o.st), M = mfIsMaker(); if(i<0) return '<div class="mftrk"><span class="on bad">'+esc(o.st)+'</span></div>';
+  return '<div class="mftrk">'+GO_ST.map(function(s, k){ return '<span class="'+(k<i ? 'ok' : k===i ? 'on' : '')+'">'+s+(M ? '<small>'+GO_EN[s]+'</small>' : '')+'</span>'; }).join('')+'</div>'; }
+function goRows(L, empty){ var M = mfIsMaker();
+  return '<div class="box bd0"><div class="tw"><table class="t"><tr><th>'+(M ? '주문 · Order' : '주문 번호')+'</th>'+(M ? '<th>드레스샵 · Shop</th>' : '')+'<th>상품</th><th class="num">벌수</th><th>단계</th><th>다음 할 일</th><th class="num">금액</th><th>입고 희망</th></tr>'+
+    (L.length ? L.map(function(o){ var nx = goNext(o), mine = nx[0] && (nx[0]==='maker')===M;
+      return '<tr class="ck" onclick="goOpen(\''+o.id+'\')"><td class="mono">'+esc(o.no)+'<div class="mut" style="font-size:11px">'+esc(String(o.at).slice(0, 10))+'</div></td>'+(M ? '<td><b>'+esc(goShopName(o.shop))+'</b></td>' : '')+
+        '<td>'+o.items.map(function(x){ return '<div><b>'+esc(x.name)+'</b> <span class="mut">'+esc(x.color)+' · '+galQ(x.sizes)+'벌</span></div>'; }).join('')+'</td><td class="num">'+goQty(o)+'벌</td><td>'+goBadge(o.st)+'</td>'+
+        '<td style="font-size:12px">'+(nx[1] ? (mine ? '<b class="mfme">● </b>' : '<span class="mut">')+esc(nx[1])+(mine ? '' : '</span>') : '<span class="mut">-</span>')+'</td><td class="num">'+usd(goTotal(o))+(o.ap ? '' : '<div class="mut" style="font-size:10.5px">운송비 전</div>')+'</td><td class="mono">'+(o.due ? fmtD(o.due) : '-')+'</td></tr>'; }).join('') : '<tr><td colspan="8" class="empty">'+(empty||'없어요')+'</td></tr>')+'</table></div></div>'; }
+function goFilter(L){ var f = GAL.st; if(!f) return L; if(f==='진행 중') return L.filter(function(o){ return GO_ST.indexOf(o.st)>=0 && o.st!=='입고 완료'; }); if(f==='종료') return L.filter(function(o){ return o.st==='반려' || o.st==='취소'; }); return L.filter(function(o){ return o.st===f; }); }
+function goFlt(){ return '<div class="mfflt">'+['', '진행 중'].concat(GO_ST, ['종료']).map(function(s){ return '<button class="'+(GAL.st===s ? 'on' : '')+'" onclick="GAL.st=\''+s+'\';render()">'+(s||'전체')+'</button>'; }).join('')+'</div>'; }
+function vMfGord(){ var L = goList(), todo = L.filter(function(o){ return goNext(o)[0]==='shop'; }), act = L.filter(function(o){ return GO_ST.indexOf(o.st)>=0 && o.st!=='입고 완료'; }), unpaid = L.filter(function(o){ return o.st==='결제 대기'; }).reduce(function(s, o){ return s+goTotal(o); }, 0);
+  var h = head('갤러리 주문', '제조사 갤러리에서 주문한 드레스예요. 상세주문 → 제조사 승인 → 결제 → 배송 → 입고 순서로 진행돼요.', '<button class="btn" onclick="ROUTE.h=\'#/mfg/gal\';render()">+ 갤러리에서 주문</button>');
+  h += '<div class="kpis" style="grid-template-columns:repeat(4,1fr)"><div class="kpi"><label>진행 중 주문</label><b>'+act.length+'</b><span>'+act.reduce(function(s, o){ return s+goQty(o); }, 0)+'벌</span></div><div class="kpi"><label>샵이 할 일</label><b>'+todo.length+'</b><span>결제 · 수령 확인</span></div><div class="kpi"><label>결제할 금액</label><b>'+usd(unpaid)+'</b><span>약 '+won(unpaid*mfFx())+'원</span></div><div class="kpi"><label>배송 중</label><b>'+L.filter(function(o){ return o.st==='배송 중'; }).length+'</b><span>베트남 → 서울</span></div></div>';
+  return h + goFlt() + goRows(goFilter(L), '갤러리 주문이 없어요'); }
+function vMkGord(){ var L = goList(), wait = L.filter(function(o){ return o.st==='승인 대기'; });
+  return head(mfL('갤러리 주문', 'Catalog orders'), '드레스샵들이 갤러리에서 보낸 주문이에요. 승인 → 입금 확인 → 제작 → 배송 등록 순서로 처리해요. · Approve, confirm payment, then ship.')+
+    (wait.length ? '<div class="mfnext me"><b>승인 대기 '+wait.length+'건 · '+wait.length+' to approve</b> 주문을 열어 운송비와 출고 예정일을 정하고 승인해 주세요.</div>' : '')+goFlt()+goRows(goFilter(L), '주문이 없어요 · No orders'); }
+function goOpen(id){ var o = goR(id); if(!o) return; OPEN = {kind:'go', id:id}; var M = mfIsMaker(), nx = goNext(o), mine = nx[0] && (nx[0]==='maker')===M, fx = mfFx();
+  var sec = function(t, en, body){ return '<div class="mfsec"><h4>'+t+(M && en ? ' <small class="mfen">'+en+'</small>' : '')+'</h4>'+body+'</div>'; };
+  var b = goTrack(o);
+  if(nx[1]) b += '<div class="mfnext '+(mine ? 'me' : '')+'"><b>'+(mine ? (M ? '지금 할 일 · Your action' : '샵이 할 일') : (nx[0]==='maker' ? (M ? '' : '제조사 처리 중') : (M ? '샵 처리 대기 · Waiting for shop' : '')))+'</b> '+esc(nx[1])+'</div>';
+  b += '<div class="mfacts">'+goActs(o)+'</div>';
+  b += sec('주문', 'Order', '<div class="kv"><dt>주문 번호</dt><dd class="mono">'+esc(o.no)+'</dd><dt>드레스샵</dt><dd><b>'+esc(goShopName(o.shop))+'</b></dd><dt>제조사</dt><dd>'+esc((mfMaker(o.maker)||{}).ko||'')+'</dd><dt>주문일</dt><dd>'+esc(o.at)+' · '+esc(o.by)+'</dd><dt>입고 희망</dt><dd>'+(o.due ? fmtD(o.due) : '-')+'</dd>'+(o.memo ? '<dt>메모</dt><dd>'+esc(o.memo)+'</dd>' : '')+'</div>');
+  b += sec('상세주문 · 벌수', 'Items', '<div class="tw"><table class="t"><tr><th></th><th>상품</th><th>색상</th><th>사이즈 · 벌수</th><th class="num">벌수</th><th class="num">단가</th><th class="num">금액</th></tr>'+o.items.map(function(x){ var p = galP(x.pid)||{sizes:[]};
+      return '<tr><td style="width:44px"><div class="galmini">'+galImg(Object.assign({}, p, {tone:p.colors && p.colors.indexOf(x.color)>=0 ? x.color : p.tone}), 'o'+o.id.replace(/\W/g, ''))+'</div></td><td><span class="mono mut">'+esc(x.style)+'</span><br><b>'+esc(x.name)+'</b>'+(x.note ? '<div class="mut" style="font-size:11px">'+esc(x.note)+'</div>' : '')+'</td><td>'+esc(x.color)+'</td><td><div class="mfsz">'+Object.keys(x.sizes).map(function(k){ return '<span><b>'+k+'</b>'+x.sizes[k]+'</span>'; }).join('')+'</div></td><td class="num">'+galQ(x.sizes)+'벌</td><td class="num">'+usd(x.unit)+'</td><td class="num">'+usd(galQ(x.sizes)*x.unit)+'</td></tr>'; }).join('')+
+    '<tr><td></td><td colspan="3">상품 합계</td><td class="num"><b>'+goQty(o)+'벌</b></td><td></td><td class="num">'+usd(goGoods(o))+'</td></tr><tr><td></td><td colspan="5">운송비'+(o.ap ? '' : ' <span class="mut">(제조사 승인 때 정해져요)</span>')+'</td><td class="num">'+(o.ap ? usd(o.ap.ship) : '-')+'</td></tr><tr><td></td><td colspan="5"><b>결제 금액</b></td><td class="num"><b>'+usd(goTotal(o))+'</b><div class="mut" style="font-size:11px">≈ '+won(goTotal(o)*fx)+'원</div></td></tr></table></div>');
+  if(o.ap) b += sec('제조사 승인', 'Approval', '<div class="kv"><dt>승인</dt><dd>'+esc(o.ap.at)+' · '+esc(o.ap.by)+'</dd><dt>운송비</dt><dd>'+usd(o.ap.ship)+'</dd><dt>출고 예정</dt><dd>'+(o.ap.etd ? fmtD(o.ap.etd) : '-')+'</dd>'+(o.ap.note ? '<dt>제조사 메모</dt><dd>'+esc(o.ap.note)+'</dd>' : '')+'</div>');
+  if(o.pay) b += sec('결제', 'Payment', '<div class="kv"><dt>결제 방법</dt><dd>'+esc(o.pay.method)+'</dd><dt>금액</dt><dd>'+galUsdKrw(o.pay.amt)+'</dd><dt>송금 · 승인 번호</dt><dd class="mono">'+esc(o.pay.ref||'-')+'</dd><dt>결제 등록</dt><dd>'+esc(o.pay.at)+' · '+esc(o.pay.by)+'</dd><dt>입금 확인</dt><dd>'+(o.pay.okAt ? '<span class="b ok">확인</span> '+esc(o.pay.okAt)+' · '+esc(o.pay.okBy) : '<span class="b warn">제조사 확인 전</span>')+'</dd></div>');
+  if(o.ship) b += sec('배송', 'Shipping', '<div class="kv"><dt>운송사</dt><dd>'+esc(o.ship.carrier)+'</dd><dt>운송장</dt><dd class="mono">'+esc(o.ship.track)+'</dd><dt>출고</dt><dd>'+(o.ship.sentAt ? fmtD(o.ship.sentAt) : '-')+'</dd><dt>도착 예정</dt><dd>'+(o.ship.eta ? fmtD(o.ship.eta) : '-')+'</dd>'+(o.recv ? '<dt>수령</dt><dd><span class="b ok">입고</span> '+esc(o.recv.at)+' · '+esc(o.recv.by)+' · 양호 '+o.recv.ok+'벌'+(o.recv.note ? ' · '+esc(o.recv.note) : '')+'</dd>' : '')+'</div>');
+  if(o.why) b += sec('반려 · 취소 사유', 'Reason', '<div>'+esc(o.why)+'</div>');
+  b += sec('히스토리', 'History', '<div class="mftl">'+(o.hist||[]).map(function(x){ return '<div><span class="mono">'+esc(x.at)+'</span><b>'+(x.who==='maker' ? '제조사' : '샵')+' · '+esc(x.by)+'</b>'+esc(x.t)+'</div>'; }).join('')+'</div>');
+  modal(esc(o.no)+' · 갤러리 주문 '+goBadge(o.st), '<div class="mfd">'+b+'</div>', '<button class="btn" onclick="closeDw()">닫기'+(M ? ' · Close' : '')+'</button>');
+  var md = $('#modal .mdl'); if(md) md.classList.add('mfwide'); }
+function goActs(o){ var M = mfIsMaker(), A = [], B = function(t, fn, cls){ A.push('<button class="btn '+(cls||'')+'" onclick="'+fn+'">'+t+'</button>'); }; if(!mfCan()) return '';
+  if(M){ if(o.st==='승인 대기'){ B('주문 승인 · Approve', 'goApprove(\''+o.id+'\')'); B('반려 · Decline', 'goDecline(\''+o.id+'\')', 'g'); }
+    if(o.st==='입금 확인 중') B('입금 확인 · Confirm payment', 'goPayOk(\''+o.id+'\')');
+    if(o.st==='제작 · 출고 준비') B('배송 등록 · Register shipment', 'goShip(\''+o.id+'\')'); }
+  else { if(o.st==='결제 대기') B('결제 등록', 'goPay(\''+o.id+'\')');
+    if(o.st==='배송 중') B('수령 확인 · 입고', 'goRecv(\''+o.id+'\')');
+    if(o.st==='승인 대기' || o.st==='결제 대기') B('주문 취소', 'goCancel(\''+o.id+'\')', 'g'); }
+  return A.join(''); }
+function goForm(id, title, body, fn, btn){ modal(title, body, '<button class="btn g" onclick="goOpen(\''+id+'\')">'+(mfIsMaker() ? '뒤로 · Back' : '뒤로')+'</button><button class="btn" onclick="'+fn+'">'+btn+'</button>'); }
+function goApprove(id){ var o = goR(id); if(!o) return; var lead = Math.max.apply(null, o.items.map(function(x){ return (galP(x.pid)||{}).lead || 30; }));
+  goForm(id, esc(o.no)+' · 주문 승인 · Approve', '<p class="mut">상품 '+goQty(o)+'벌 · '+usd(goGoods(o))+'. 운송비와 출고 예정일을 정하면 드레스샵에 결제 요청이 가요. · Set shipping cost and ship date; the shop will be asked to pay.</p>'+
+    '<div class="frm"><div class="f"><label>운송비 (USD) · Shipping</label>'+mfNumIn('gaship', o.items.length>1 ? 180 : 120, '0')+'</div><div class="f"><label>출고 예정일 · Ship date</label><input class="inp" type="date" id="gaetd" value="'+addDays(TODAY, lead)+'"></div></div><div class="frm"><div class="f w"><label>메모 · Note</label><textarea class="inp" id="ganote" rows="2" placeholder="원단 재고 · 제작 일정 등"></textarea></div></div>', 'goApproveSave(\''+id+'\')', '승인 · Approve'); }
+function goApproveSave(id){ var o = goR(id); if(!o || o.st!=='승인 대기') return; o.ap = {ship:mfN('gaship'), etd:mfV('gaetd'), note:mfV('ganote'), at:nowStr(), by:(mfMe()||{}).name||''}; o.st = '결제 대기'; goLog(o, '주문 승인 · 운송비 '+usd(o.ap.ship)+' · 출고 예정 '+o.ap.etd); galSave('gord-ap', '승인했어요 · Approved '+o.no); goOpen(id); }
+function goDecline(id){ var o = goR(id); if(!o) return; var w = prompt('반려 사유 · Reason'); if(w==null) return; o.st = '반려'; o.why = w; goLog(o, '반려 · '+w); galSave('gord-dc', '반려했어요 · Declined'); goOpen(id); }
+function goCancel(id){ var o = goR(id); if(!o || !confirm('이 주문을 취소할까요?')) return; o.st = '취소'; o.why = '샵 취소'; goLog(o, '주문 취소'); galSave('gord-cc', '주문을 취소했어요'); goOpen(id); }
+function goPay(id){ var o = goR(id); if(!o) return; var t = goTotal(o);
+  goForm(id, esc(o.no)+' · 결제 등록', '<p class="mut">결제 금액 <b>'+usd(t)+'</b> (≈ '+won(t*mfFx())+'원). 송금 · 결제한 뒤 등록하면 제조사가 입금을 확인하고 제작을 시작해요.</p><div class="frm"><div class="f"><label>결제 방법</label><select class="inp" id="gpm"><option>T/T 송금</option><option>해외 카드</option><option>PayPal</option><option>기타</option></select></div><div class="f"><label>금액 (USD)</label>'+mfNumIn('gpamt', t)+'</div></div><div class="frm"><div class="f"><label>송금 · 승인 번호</label><input class="inp" id="gpref" placeholder="예) IBK 해외송금 2612-0001"></div><div class="f"><label>결제일</label><input class="inp" type="date" id="gpdt" value="'+TODAY+'"></div></div>'+
+    ((mfMaker(o.maker)||{}).bank ? '<div class="okbox" style="margin-top:8px">제조사 계좌 · '+esc(mfMaker(o.maker).bank)+'</div>' : ''), 'goPaySave(\''+id+'\')', '결제 등록'); }
+function goPaySave(id){ var o = goR(id); if(!o || o.st!=='결제 대기') return; var a = mfN('gpamt'); if(!a){ toast('금액을 넣어 주세요', true); return; } o.pay = {method:mfV('gpm'), amt:a, ref:mfV('gpref'), at:(mfV('gpdt')||TODAY)+' '+nowStr().slice(11), by:(me()||{}).name||'샵'}; o.st = '입금 확인 중'; goLog(o, '결제 등록 · '+usd(a)+' '+o.pay.method); galSave('gord-pay', '결제를 등록했어요 · 제조사 입금 확인을 기다려요'); goOpen(id); }
+function goPayOk(id){ var o = goR(id); if(!o || !o.pay || !confirm('입금을 확인했나요? '+usd(o.pay.amt)+' · Payment received?')) return; o.pay.okAt = nowStr(); o.pay.okBy = (mfMe()||{}).name||''; o.st = '제작 · 출고 준비'; goLog(o, '입금 확인 · 제작 시작'); galSave('gord-pok', '입금 확인 · Production started'); goOpen(id); }
+function goShip(id){ var o = goR(id); if(!o) return;
+  goForm(id, esc(o.no)+' · 배송 등록 · Shipment', '<div class="frm"><div class="f"><label>운송사 · Carrier</label><select class="inp" id="gscar"><option>DHL Express</option><option>FedEx</option><option>EMS</option><option>Vietnam Airlines Cargo</option><option>해상 · Sea freight</option></select></div><div class="f"><label>운송장 · Tracking / AWB</label><input class="inp" id="gstrk" placeholder="AWB …"></div></div><div class="frm"><div class="f"><label>출고일 · Sent</label><input class="inp" type="date" id="gssent" value="'+TODAY+'"></div><div class="f"><label>도착 예정 · ETA</label><input class="inp" type="date" id="gseta" value="'+addDays(TODAY, 4)+'"></div></div>', 'goShipSave(\''+id+'\')', '배송 등록 · Save'); }
+function goShipSave(id){ var o = goR(id); if(!o) return; var t = mfV('gstrk'); if(!t){ toast('운송장 번호를 넣어 주세요 · Tracking number', true); return; } o.ship = {carrier:mfV('gscar'), track:t, sentAt:mfV('gssent'), eta:mfV('gseta')}; o.st = '배송 중'; goLog(o, '배송 등록 · '+o.ship.carrier+' '+t); galSave('gord-ship', '배송 등록 · Shipped'); goOpen(id); }
+function goRecv(id){ var o = goR(id); if(!o) return; var n = goQty(o);
+  goForm(id, esc(o.no)+' · 수령 확인', '<p class="mut">받은 물건을 확인해 주세요. 주문 '+n+'벌.</p><div class="frm"><div class="f"><label>양호 (벌)</label><input class="inp num" type="number" min="0" id="grok" value="'+n+'"></div><div class="f"><label>불량 · 부족 (벌)</label><input class="inp num" type="number" min="0" id="grbad" value="0"></div></div><div class="frm"><div class="f w"><label>검수 메모</label><textarea class="inp" id="grnote" rows="2" placeholder="비즈 · 봉제 · 치수 확인"></textarea></div></div>', 'goRecvSave(\''+id+'\')', '입고 완료'); }
+function goRecvSave(id){ var o = goR(id); if(!o) return; var ok = Math.max(0, +mfV('grok')||0), bad = Math.max(0, +mfV('grbad')||0), nt = mfV('grnote'); o.recv = {at:nowStr(), by:(me()||{}).name||'샵', ok:ok, bad:bad, note:nt + (bad ? (nt ? ' · ' : '')+'불량 · 부족 '+bad+'벌' : '')}; o.st = '입고 완료'; goLog(o, '수령 확인 · 양호 '+ok+'벌'+(bad ? ' · 불량 '+bad+'벌' : '')); galSave('gord-recv', '입고 완료 · '+o.no); goOpen(id); }
+
+/* ── 제조사: 상품 등록 ── */
+function vMkProd(){ var a = mfMe(), L = galFiltered(true).filter(function(p){ return !a || p.maker===a.maker; });
+  var h = head(mfL('상품 등록', 'Products'), '여기 등록한 드레스가 드레스샵의 제조사 갤러리에 보여요. 섹션 · 가격(USD) · 최소 주문 · 제작 기간을 정해 주세요. · Products listed here appear in each shop\'s gallery.', '<button class="btn" onclick="gpEdit()">+ 상품 등록 · New product</button>');
+  h += galSecTabs();
+  h += '<div class="box bd0"><div class="tw"><table class="t"><tr><th></th><th>스타일 · Style</th><th>섹션 · Section</th><th>실루엣 · 원단</th><th>색상 · 사이즈</th><th class="num">가격 · Price</th><th class="num">MOQ · 제작</th><th>상태 · Status</th><th></th></tr>'+
+    (L.length ? L.map(function(p){ return '<tr class="ck" onclick="galOpen(\''+p.id+'\')"><td style="width:44px"><div class="galmini">'+galImg(p, 'm')+'</div></td><td><span class="mono">'+esc(p.style)+'</span><br><b>'+esc(p.name)+'</b><div class="mut" style="font-size:11px">'+esc(p.en)+'</div></td><td>'+galSec(p.sec)[0]+'<div class="mut" style="font-size:11px">'+galSec(p.sec)[1]+'</div></td><td>'+esc(p.sil)+'<div class="mut" style="font-size:11px">'+esc(p.fabric)+'</div></td><td style="font-size:12px">'+p.colors.map(esc).join(', ')+'<div class="mut">'+p.sizes.join(' · ')+'</div></td><td class="num"><b>'+usd(p.price)+'</b></td><td class="num">'+p.moq+'벌<div class="mut">'+p.lead+'일</div></td>'+
+      '<td>'+(p.st==='판매 중' ? '<span class="b ok">판매 중 · Live</span>' : '<span class="b">숨김 · Hidden</span>')+'</td><td onclick="event.stopPropagation()"><button class="btn sm g" onclick="gpEdit(\''+p.id+'\')">수정</button> <button class="btn sm g" onclick="gpHide(\''+p.id+'\')">'+(p.st==='판매 중' ? '숨김' : '판매')+'</button></td></tr>'; }).join('') : '<tr><td colspan="9" class="empty">상품이 없어요 · No products</td></tr>')+'</table></div></div>';
+  return h; }
+function gpEdit(pid){ var p = pid ? galP(pid) : null, isNew = !p; p = p || {sec:GAL.sec||'wedding', style:'', name:'', en:'', sil:'A라인', neck:'스트랩리스', sleeve:'민소매', fabric:'', tone:'아이보리', colors:['아이보리'], sizes:['44', '55', '66', '77', '88'], price:'', moq:1, lead:30, desc:'', img:'', ref:null, st:'판매 중'}; OPEN = {kind:'gpe', id:pid||''};
+  var sel = function(id, arr, v){ return '<select class="inp" id="'+id+'">'+arr.map(function(x){ var k = x[0], t = x[1]; return '<option value="'+esc(k)+'"'+(k===v ? ' selected' : '')+'>'+esc(t)+'</option>'; }).join('')+'</select>'; };
+  var opts = function(a){ return a.map(function(x){ return [x, x]; }); };
+  var b = '<div class="frm"><div class="f"><label>섹션 · Section</label>'+sel('gesec', Object.keys(MF_CAT).map(function(k){ return [k, MF_CAT[k][0]+' · '+MF_CAT[k][1]]; }), p.sec)+'</div><div class="f"><label>스타일 번호 · Style no.</label><input class="inp" id="gesty" value="'+esc(p.style)+'" placeholder="WB-W-2709"></div></div>'+
+    '<div class="frm"><div class="f"><label>이름 (한국어) · Name</label><input class="inp" id="genm" value="'+esc(p.name)+'"></div><div class="f"><label>이름 (영어) · English name</label><input class="inp" id="geen" value="'+esc(p.en)+'"></div></div>'+
+    '<div class="frm g3"><div class="f"><label>실루엣 · Silhouette</label>'+sel('gesil', opts(['A라인', '벨라인', '프린세스', '머메이드', '슬림']), p.sil)+'</div><div class="f"><label>네크라인 · Neckline</label>'+sel('geneck', opts(['스트랩리스', '브이넥', '오프숄더', '하이넥', '스퀘어넥']), p.neck)+'</div><div class="f"><label>소매 · Sleeve</label><input class="inp" id="gesl" value="'+esc(p.sleeve)+'"></div></div>'+
+    '<div class="frm"><div class="f"><label>원단 · Fabric</label><input class="inp" id="gefab" value="'+esc(p.fabric)+'"></div><div class="f"><label>색상 (쉼표로) · Colors</label><input class="inp" id="gecol" value="'+esc(p.colors.join(', '))+'"></div></div>'+
+    '<div class="frm"><div class="f w"><label>사이즈 · Sizes</label><div class="mfkind">'+MF_SIZES.map(function(s){ return '<label><input type="checkbox" class="gesz" value="'+s+'"'+(p.sizes.indexOf(s)>=0 ? ' checked' : '')+'> '+s+'</label>'; }).join('')+'</div></div></div>'+
+    '<div class="frm g3"><div class="f"><label>가격 (USD / 1벌) · Price</label>'+mfNumIn('gepr', p.price, '0')+'</div><div class="f"><label>최소 주문 (벌) · MOQ</label><input class="inp num" type="number" min="1" id="gemoq" value="'+p.moq+'"></div><div class="f"><label>제작 기간 (일) · Lead time</label><input class="inp num" type="number" min="1" id="gelead" value="'+p.lead+'"></div></div>'+
+    '<div class="frm"><div class="f w"><label>설명 · Description</label><textarea class="inp" id="gedesc" rows="3">'+esc(p.desc)+'</textarea></div></div>'+
+    '<div class="frm"><div class="f"><label>사진 주소 (https) · Photo URL</label><input class="inp" id="geimg" value="'+esc(p.img)+'" placeholder="직접 찍은 사진 주소 · 비우면 일러스트"></div><div class="f"><label>참고 디자인 주소 · Reference URL</label><input class="inp" id="geref" value="'+esc(p.ref ? p.ref.url : '')+'" placeholder="https://…"></div></div>'+
+    '<p class="mut" style="font-size:11.5px">다른 회사 사진은 허락 없이 올리지 마세요. 참고 디자인은 링크로만 남겨요. · Use only photos you own; keep other brands as reference links.</p>';
+  modal(isNew ? '상품 등록 · New product' : esc(p.style)+' · 수정 · Edit', b, '<button class="btn g" onclick="'+(isNew ? 'closeDw()' : 'galOpen(\''+pid+'\')')+'">취소 · Cancel</button><button class="btn" onclick="gpSave(\''+(pid||'')+'\')">저장 · Save</button>'); }
+function gpSave(pid){ var z = galDB(), a = mfMe(), p = pid ? galP(pid) : null, nm = mfV('genm'), pr = mfN('gepr'), sz = [].slice.call(document.querySelectorAll('#modal .gesz')).filter(function(e){ return e.checked; }).map(function(e){ return e.value; });
+  if(!nm){ toast('이름을 넣어 주세요 · Name', true); return; } if(!pr){ toast('가격을 넣어 주세요 · Price', true); return; } if(!sz.length){ toast('사이즈를 골라 주세요 · Sizes', true); return; }
+  var img = mfV('geimg'), ru = mfV('geref'); if(img && !/^https:\/\//.test(img)){ toast('사진 주소는 https:// 로 시작해야 해요', true); return; } if(ru && !/^https?:\/\//.test(ru)){ toast('참고 주소를 확인해 주세요', true); return; }
+  var isNew = !p; if(isNew){ var n = 0; z.cat.forEach(function(x){ var m = /^GP-N(\d+)$/.exec(x.id); if(m) n = Math.max(n, +m[1]); }); p = {id:'GP-N'+('00'+(n+1)).slice(-3), maker:a ? a.maker : 'MK1', st:'판매 중', at:nowStr()}; z.cat.push(p); }
+  var sec = mfV('gesec'); Object.assign(p, {sec:sec, style:mfV('gesty') || ('WB-'+(MF_CAT[sec]||['', '', 'X'])[2]+'-'+p.id.slice(3)), name:nm, en:mfV('geen'), sil:mfV('gesil'), neck:mfV('geneck'), sleeve:mfV('gesl'), fabric:mfV('gefab'), colors:mfV('gecol').split(',').map(function(s){ return s.trim(); }).filter(Boolean), sizes:sz, price:pr, moq:Math.max(1, +mfV('gemoq')||1), lead:Math.max(1, +mfV('gelead')||30), desc:mfV('gedesc'), img:img});
+  if(!p.colors.length) p.colors = ['아이보리']; p.tone = p.colors[0]; p.ref = ru ? {brand:(p.ref && p.ref.brand) || '참고', code:(p.ref && p.ref.code) || '', url:ru} : null;
+  closeDw(); galSave('cat', (isNew ? '상품을 등록했어요 · Added ' : '저장했어요 · Saved ')+p.style); }
+function gpHide(pid){ var p = galP(pid); if(!p) return; p.st = p.st==='판매 중' ? '숨김' : '판매 중'; galSave('cat-st', p.style+' · '+(p.st==='판매 중' ? '판매 중 · Live' : '숨김 · Hidden')); }
+
+/* ── 메뉴 · 화면 연결 ── */
+(function(){ var m = MENU.filter(function(x){ return x.k==='mfg'; })[0]; if(m && !m.subs.some(function(s){ return s[0]==='gal'; })){ var i = m.subs.map(function(s){ return s[0]; }).indexOf('req'); m.subs.splice(i>=0 ? i : 2, 0, ['gal', '제조사 갤러리'], ['gord', '갤러리 주문']); }
+  var k = MKMENU[0].subs; if(!k.some(function(s){ return s[0]==='prod'; })){ var j = k.map(function(s){ return s[0]; }).indexOf('req'); k.splice(j>=0 ? j : 2, 0, ['prod', '상품 등록 · Products'], ['gord', '갤러리 주문 · Catalog orders']); }
+  var V = {'mfg/gal':vMfGal, 'mfg/gord':vMfGord, 'mk/prod':vMkProd, 'mk/gord':vMkGord}; for(var x in V){ VIEWS[x] = V[x]; if(typeof VIEWS11!=='undefined') VIEWS11[x] = V[x]; if(/^mk\//.test(x)) MKVIEWS[x] = V[x]; }
+  /* 대시보드 · 제조사 할 일에 갤러리 주문 */
+  var _d = VIEWS['mfg/dash']; if(_d){ var nd = function(){ var x = _d.apply(this, arguments), L = goList().filter(function(o){ return goNext(o)[0]==='shop'; }); var box = '<h5 class="h56">갤러리 주문 · 샵이 할 일</h5>'+goRows(L, '갤러리 주문에서 처리할 일이 없어요')+'<div style="height:14px"></div>'; var i = x.indexOf('<h5 class="h56">샵이 할 일'); return i>=0 ? x.slice(0, i)+box+x.slice(i) : x+box; }; VIEWS['mfg/dash'] = nd; if(typeof VIEWS11!=='undefined') VIEWS11['mfg/dash'] = nd; }
+  var _h = MKVIEWS['mk/home']; if(_h){ var nh = function(){ var x = _h.apply(this, arguments), L = goList().filter(function(o){ return goNext(o)[0]==='maker'; }); if(!L.length) return x; return x+'<h5 class="h56" style="margin-top:16px">갤러리 주문 · 할 일 <small class="mfen">Catalog orders to process</small></h5>'+goRows(L); }; MKVIEWS['mk/home'] = nh; VIEWS['mk/home'] = nh; if(typeof VIEWS11!=='undefined') VIEWS11['mk/home'] = nh; }
+  try{ Store.onChange(function(){ if(OPEN && OPEN.kind==='go' && $('#modal .mdl.mfwide') && !(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) goOpen(OPEN.id); }, 'mfg'); }catch(e){} })();
+
+(function(){ var css = '.galg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-bottom:18px}.galc{border:1px solid var(--line,#e6e1d8);border-radius:10px;background:#fff;overflow:hidden;cursor:pointer;transition:box-shadow .15s,transform .15s}.galc:hover{box-shadow:0 6px 18px rgba(26,23,20,.08);transform:translateY(-2px)}'+
+  '.galph{position:relative;aspect-ratio:2/3;background:#efeae2;display:flex;align-items:center;justify-content:center;overflow:hidden}.galph svg,.galph img{width:100%;height:100%;object-fit:cover;display:block}.galph.big{border-radius:10px}.galin{position:absolute;left:8px;top:8px;background:#1a1714;color:#fff;font-style:normal;font-size:11px;padding:3px 8px;border-radius:10px}.galhid{position:absolute;right:8px;top:8px;background:#8a2c2c;color:#fff;font-style:normal;font-size:11px;padding:3px 8px;border-radius:10px}'+
+  '.galtx{padding:10px 12px 12px;display:grid;gap:2px}.galtx small{font-size:10.5px;color:#9a9188}.galtx b{font-size:13.5px;font-weight:500}.galtx span{font-size:11.5px;color:#7a7268}.galpr{font-size:13px;margin-top:4px}.galpr .mut{font-size:11px}.galmeta{font-size:10.5px;color:#9a9188}'+
+  '.galh{margin:6px 0 8px}.galh small{font-weight:400;color:#9a9188;margin-left:6px}.galnote{font-size:11.5px;margin:4px 0 70px}.galbar{position:sticky;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#1a1714;color:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:13px}.galbar .mut{color:#c9c2b8}.galbar .btn{background:#fff;color:#1a1714;border-color:#fff}'+
+  '.galdt{display:grid;grid-template-columns:280px 1fr;gap:20px}.galnm{font-size:20px;font-weight:500;margin:4px 0 6px}.galnm small{font-size:12px;color:#9a9188;font-weight:400}.galds{font-size:13px;line-height:1.6;color:#4a443d;margin:0 0 10px}'+
+  '.galsz{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin-top:8px}.galsz label{display:grid;gap:3px;font-size:12px;text-align:center}.galsz label span{color:#7a7268}.galsz input{text-align:center}.galsum{margin-top:10px;padding:9px 12px;border-radius:6px;background:#f6f3ee;font-size:13px}.galw{color:#8a2c2c;margin-left:8px;font-size:12px}'+
+  '.mkt nav a{padding:8px 8px}.galmini{width:40px;height:56px;border-radius:4px;overflow:hidden;background:#efeae2}.galmini svg,.galmini img{width:100%;height:100%;object-fit:cover;display:block}.frm.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.frm+.frm{margin-top:10px}.mfflt button small{opacity:.6;margin-left:2px}'+
+  '@media(max-width:820px){.galdt{grid-template-columns:1fr}.galph.big{max-width:260px;margin:0 auto}.frm.g3{grid-template-columns:1fr}.galbar{flex-direction:column;align-items:stretch}}';
+  css = css.replace(/(^|[{}])([^{}@]+)\{/g, function(m, p, sel){ return p + sel.split(',').map(function(x){ x = x.trim(); return x.indexOf('#erp-root')===0 ? x : '#erp-root '+x; }).join(',') + '{'; });
+  var st = document.createElement('style'); st.textContent = css; (document.head||document.documentElement).appendChild(st); })();
+</script>
 <script>window.D7POST && window.D7POST();
 </script><script>/* 상단 업체별 메뉴(개발 주소 전체 + 공개 홈페이지): 업체별 긴 버튼(홈페이지 · 피팅 예약 · ERP)
    * 빌드에서 dev 페이지 · 공개 홈페이지에 넣음(직원 ERP 에는 안 들어감)
