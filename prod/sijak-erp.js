@@ -32,7 +32,18 @@
     document.head.appendChild(st); }
   /* 제조사 메뉴(#/maker/login)로 들어오면: 데이터만 불러오고 대표 대신 데모 제조사 계정으로 바로 로그인 */
   var MK0 = /^#\/maker\/login/.test(location.hash);
+  /* 데모: 제조사 로그인 화면에 어떤 이메일 · 비밀번호를 넣어도 데모 제조사 계정으로 바로 들어감(실제 계정 · 서버 없음) */
+  function demoMaker(){ try{ return mfDB().accts.filter(function(x){ var m = mfMaker(x.maker); return x.st === '활성' && x.pw && /\.demo$/i.test(x.email || '') && m && m.st === '활성'; })[0] || null; }catch(e){ return null; } }
+  function easyLogin(){ if(typeof window.mfLogin !== 'function' || window.mfLogin.sjEasy) return; var f = window.mfLogin;
+    window.mfLogin = function(email, pw){ try{ var a = mfDB().accts.filter(function(x){ return String(x.email || '').toLowerCase() === String(email || '').trim().toLowerCase(); })[0];
+        if(!(a && a.pw === pw)){ var d = demoMaker(); if(d) return f.call(this, d.email, d.pw); } }catch(e){}
+      return f.apply(this, arguments); };
+    window.mfLogin.sjEasy = true; }
   function start(){
+    easyLogin();
+    /* 데모: 제조사 로그인 화면의 '직원 로그인으로' → 로그인 없이 직원 ERP(대표)로 바로 */
+    document.addEventListener('click', function(e){ var a = e.target && e.target.closest && e.target.closest('.mkl-foot a'); if(!a || !/직원/.test(a.textContent)) return; e.preventDefault(); e.stopPropagation();
+      try{ sessionStorage.removeItem('ad_user'); }catch(x){} location.href = location.pathname; }, true);
     if(typeof window.beSeed === 'function'){ var bs = window.beSeed; window.beSeed = function(){ return SJ.clean(bs.apply(this, arguments)); }; }
     bar(); SJ.watch('#sjdemo, #d7bar'); document.title = '[제안용 데모] 시작바이이명순 ERP';
     var go = function(){ if(window.D7ADMIN && D7ADMIN.enter) D7ADMIN.enter().then(function(){ setTimeout(function(){ if(window.DB){
@@ -41,7 +52,7 @@
       document.title = '[제안용 데모] 시작바이이명순 ERP';
       if(MK0){ MK0 = false; S.user = null; S.ltab = 'maker'; try{ mode('erp'); }catch(e){}
         /* 데모 제조사 계정으로 바로 로그인(로그인 화면 건너뜀) · 데모 계정이 없으면 로그인 화면 */
-        var ma = null; try{ ma = mfDB().accts.filter(function(x){ var m = mfMaker(x.maker); return x.st === '활성' && x.pw && /\.demo$/i.test(x.email || '') && m && m.st === '활성'; })[0]; }catch(e){}
+        var ma = demoMaker();
         if(ma && mfLogin(ma.email, ma.pw)) return;
         render(); try{ history.replaceState(null, '', '#/maker/login'); }catch(e){} } }, 50); }); else setTimeout(go, 100); };
     setTimeout(go, 300);
