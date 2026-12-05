@@ -1,0 +1,689 @@
+전 세계 {n}개국 배송|Shipping to {n} countries|世界{n}か国へ配送|配送至全球{n}个国家
+한국 디자이너 오리지널|Original Korean designers|韓国デザイナーのオリジナル|韩国设计师原创
+제작 {n}–{n}주|Made in {n}–{n} weeks|制作{n}〜{n}週間|制作{n}–{n}周
+IPPO 이뽀|IPPO|IPPO イッポ|IPPO 伊宝
+이뽀|IPPO|イッポ|伊宝
+홈|Home|ホーム|首页
+컬렉션|Collection|コレクション|系列
+악세사리|Accessories|アクセサリー|配饰
+전통|Traditional|伝統|传统
+뷰티|Beauty|ビューティー|美妆
+디자이너|Designers|デザイナー|设计师
+제작|Production|制作|制作
+배송|Shipping|配送|配送
+쇼핑백 {n}|Bag {n}|ショッピングバッグ {n}|购物袋 {n}
+주문 조회|Track order|注文照会|订单查询
+◆ 도매 파트너 로그인|◆ Wholesale partner login|◆ 卸売パートナーログイン|◆ 批发合作伙伴登录
+도매 파트너 로그인|Wholesale partner login|卸売パートナーログイン|批发合作伙伴登录
+한 벌부터 주문 가능|Order from a single piece|1着からご注文可能|一件起订
+사이즈 무료 조정|Free size adjustment|サイズ調整無料|免费尺寸调整
+수령 후 현지 수선비 최대 US$ {n} 지원|Up to US$ {n} for local alterations after delivery|受け取り後の現地お直し代を最大US$ {n}まで補助|收货后当地修改费最高补贴US$ {n}
+입고 싶고,|Want to wear it,|着たくて、|想穿上，
+갖고 싶고,|want to own it,|欲しくて、|想拥有，
+돋보이고 싶은|want to stand out in|輝きたい|想要出众的
+K-패션|K-fashion|Kファッション|韩流时尚
+한국 디자이너의 브랜드를|Korean designer brands|韓国デザイナーのブランドを|把韩国设计师品牌
+세계의 여성에게.|for women around the world.|世界の女性へ。|带给全世界的女性。
+한국 디자이너의 브랜드를 세계의 여성에게.|Korean designer brands for women around the world.|韓国デザイナーのブランドを世界の女性へ。|把韩国设计师品牌带给全世界的女性。
+한국 디자이너의 브랜드를 세계의 여성에게|Korean designer brands for women around the world|韓国デザイナーのブランドを世界の女性へ|把韩国设计师品牌带给全世界的女性
+문양 하나에도 이유가 있습니다. 청담·성수 아틀리에가 한국의 색과 문양에서 출발해 만든 오리지널 컬렉션을, 한 벌부터 주문하실 수 있습니다.|Every motif has a reason. Order original collections created by ateliers in Cheongdam and Seongsu, inspired by Korean colors and patterns, starting from a single piece.|文様ひとつにも理由があります。清潭・聖水のアトリエが韓国の色と文様から生み出したオリジナルコレクションを、1着からご注文いただけます。|每一个纹样都有它的意义。由清潭、圣水工作室从韩国的色彩与纹样出发打造的原创系列，一件即可下单。
+컬렉션 보기|View collection|コレクションを見る|浏览系列
+제작 · 배송 안내|Production & shipping|制作・配送のご案内|制作与配送说明
+배송 안내|Shipping info|配送のご案内|配送说明
+한 벌부터 주문|Order from one piece|1着から注文|一件起订
+{n}개국 배송|Ships to {n} countries|{n}か国へ配送|配送{n}个国家
+스타일 선택|Choose a style|スタイルを選ぶ|选择款式
+사이즈 확인|Size check|サイズ確認|确认尺寸
+주문|Order|注文|下单
+결제|Payment|お支払い|付款
+검품|Inspection|検品|质检
+특송|Express shipping|国際特急便|国际快递
+수령|Delivery|お受け取り|收货
+수선비 지원|Alteration support|お直し代補助|修改费补贴
+자세히 →|Learn more →|詳しく見る →|了解更多 →
+자세히|Learn more|詳しく見る|了解更多
+웨딩드레스|Wedding dresses|ウェディングドレス|婚纱
+{n} 스타일 →|{n} styles →|{n}スタイル →|{n}款 →
+{n} 스타일|{n} styles|{n}スタイル|{n}款
+파티|Party|パーティー|派对
+이브닝|Evening|イブニング|晚礼服
+한복 모던|Modern hanbok|モダン韓服|现代韩服
+이번 시즌 신상|New this season|今シーズンの新作|本季新品
+머메이드|Mermaid|マーメイド|鱼尾
+벨라인|Ball gown|ベルライン|蓬蓬裙
+모던 한복|Modern hanbok|モダン韓服|现代韩服
+가장 사랑받은 스타일|Most loved styles|人気のスタイル|人气款式
+후기 수 기준|By number of reviews|レビュー数順|按评价数
+A라인|A-line|Aライン|A字型
+슬립|Slip|スリップ|吊带裙
+베이스|Base|ベース|底妆
+사이즈가 걱정되시나요?|Worried about sizing?|サイズが心配ですか？|担心尺码吗？
+가슴·허리·힙·총장 네 값만 알려주시면 무료로 조정해 드립니다. 수령 후 현지 수선비도 최대 US$ {n}까지 지원합니다.|Just tell us four measurements (bust, waist, hips, length) and we adjust the size for free. We also cover up to US$ {n} for local alterations after delivery.|バスト・ウエスト・ヒップ・着丈の4つの数値をお知らせいただければ無料で調整します。受け取り後の現地お直し代も最大US$ {n}まで補助します。|只需告诉我们胸围、腰围、臀围、衣长四个数值，即可免费调整尺寸。收货后当地修改费也最高补贴US$ {n}。
+사이즈 가이드|Size guide|サイズガイド|尺码指南
+서울에서 만들어 보내드립니다|Made in Seoul, shipped to you|ソウルで作ってお届けします|在首尔制作并寄送给您
+청담·성수 아틀리에가 주문을 받은 뒤 제작합니다. 재고 대량생산이 아닌, 한 벌씩 만드는 방식입니다.|Our Cheongdam and Seongsu ateliers make each piece after your order. No mass-produced stock, every dress is made one at a time.|清潭・聖水のアトリエがご注文を受けてから制作します。在庫の大量生産ではなく、1着ずつ仕立てる方式です。|清潭、圣水工作室在接单后制作。不是批量库存，而是一件一件制作。
+디자이너 보기|View designers|デザイナーを見る|查看设计师
+{n}개국 특송 배송|Express shipping to {n} countries|{n}か国へ特急配送|国际快递至{n}个国家
+전량 검품 후 특송으로 발송합니다. 제작 {n}–{n}주 + 배송 {n}–{n}일이 기준입니다.|Every piece is inspected before express shipping. Standard time is {n}–{n} weeks of production plus {n}–{n} days of delivery.|全品検品後、特急便で発送します。制作{n}〜{n}週間＋配送{n}〜{n}日が目安です。|全部质检后以快递发出。标准为制作{n}–{n}周＋配送{n}–{n}天。
+한국 디자이너의 브랜드를 세계의 여성에게. 오방색과 전통 문양에서 출발한 디자인을 서울에서 만들어, 작업지시서 기반으로 생산·검품해 전 세계로 보냅니다.|Korean designer brands for women around the world. Designs inspired by the five traditional colors and Korean motifs are made in Seoul, produced and inspected to spec, and shipped worldwide.|韓国デザイナーのブランドを世界の女性へ。五方色と伝統文様から生まれたデザインをソウルで作り、作業指示書に基づいて生産・検品し、世界中へお届けします。|把韩国设计师品牌带给全世界的女性。以五方色与传统纹样为灵感的设计在首尔制作，按工艺单生产、质检后发往全球。
+한 벌 주문 가능|Single-piece orders|1着から注文可|一件起订
+관리자 콘솔 →|Admin console →|管理コンソール →|管理后台 →
+제조사 포털 →|Factory portal →|メーカーポータル →|工厂门户 →
+도매 파트너 포털 →|Wholesale partner portal →|卸売パートナーポータル →|批发合作伙伴门户 →
+디자이너 포털 →|Designer portal →|デザイナーポータル →|设计师门户 →
+디자이너 아틀리에 →|Designer atelier →|デザイナーアトリエ →|设计师工作室 →
+메인터넌스 콘솔 →|Maintenance console →|メンテナンスコンソール →|维护后台 →
+부티크|Boutique|ブティック|精品店
+리테일러이신가요?|or a retailer?|リテーラーですか？|或零售商吗？
+부티크·리테일러이신가요?|Are you a boutique or retailer?|ブティック・リテーラーの方ですか？|您是精品店或零售商吗？
+도매 계정으로 로그인하시면 수량별 단가와 라인시트를 확인하고 단가 요청을 보낼 수 있습니다.|Log in with a wholesale account to see tiered prices and line sheets and send price requests.|卸売アカウントでログインすると、数量別単価とラインシートを確認し、見積依頼を送れます。|使用批发账号登录即可查看分量价格和产品目录，并发送报价请求。
+도매 계정으로 로그인하시면 수량별 단가가 담긴 라인시트를 보고 단가 요청을 보낼 수 있습니다.|Log in with a wholesale account to view line sheets with tiered prices and send price requests.|卸売アカウントでログインすると、数量別単価入りのラインシートを見て見積依頼を送れます。|使用批发账号登录即可查看含分量价格的产品目录并发送报价请求。
+도매 로그인|Wholesale login|卸売ログイン|批发登录
+거래 계정 신청|Apply for a trade account|取引アカウント申請|申请交易账号
+한국어|Korean|韓国語|韩语
+IPPO 글로벌 메뉴|IPPO global menu|IPPOグローバルメニュー|IPPO全球菜单
+전체 컬렉션|All collections|全コレクション|全部系列
+전체|All|すべて|全部
+스타일명|Style name|スタイル名|款式名
+품번|Style no.|品番|款号
+디자이너|Designer|デザイナー|设计师
+미니|Mini|ミニ|短裙
+티아라|Tiara|ティアラ|皇冠
+헤어피스|Hairpiece|ヘアピース|发饰
+귀걸이|Earrings|イヤリング|耳环
+목걸이|Necklace|ネックレス|项链
+베일|Veil|ベール|头纱
+백|Bag|バッグ|包
+슈즈|Shoes|シューズ|鞋
+립|Lip|リップ|唇彩
+아이|Eye|アイ|眼妆
+스킨|Skin|スキン|护肤
+세트|Set|セット|套装
+갓|Gat (traditional hat)|カッ（伝統の笠）|笠帽
+관모|Headwear|冠帽|冠帽
+화관|Flower crown|花冠|花冠
+비녀|Binyeo hairpin|ピニョ（かんざし）|簪子
+떨잠|Tteoljam ornament|トルジャム（揺れ飾り）|颤簪
+뒤꽂이|Back hairpin|ティッコジ（後ろ挿し）|后插簪
+첩지|Cheopji ornament|チョプチ（髪飾り）|帖子发饰
+노리개|Norigae|ノリゲ|诺里盖佩饰
+매듭|Knot|メドゥプ（組紐結び）|绳结
+댕기|Daenggi ribbon|テンギ（髪リボン）|发带
+주머니|Pouch|巾着|荷包
+보자기|Bojagi wrap|ポジャギ|包袱布
+꽃신|Flower shoes|コッシン（花靴）|花鞋
+운혜|Unhye shoes|ウネ（雲鞋）|云鞋
+버선|Beoseon socks|ポソン（足袋）|布袜
+부채|Fan|扇子|扇子
+선추|Fan tassel|扇子飾り|扇坠
+가락지|Paired rings|カラクチ（対の指輪）|对戒
+반지|Ring|指輪|戒指
+프린세스|Princess|プリンセス|公主型
+슬림|Slim|スリム|修身
+한국 전통 길상 모티프를 금속 세공과 담수진주로 재해석하는 브라이덜 악세사리 공방. 티아라·귀걸이·백·슈즈까지 전개합니다.|A bridal accessory studio reinterpreting auspicious Korean motifs with metalwork and freshwater pearls. Tiaras, earrings, bags and shoes.|韓国伝統の吉祥モチーフを金属細工と淡水パールで再解釈するブライダルアクセサリー工房。ティアラ・イヤリング・バッグ・シューズまで展開しています。|以金属工艺与淡水珍珠重新诠释韩国传统吉祥图案的婚礼配饰工坊，产品涵盖皇冠、耳环、包与鞋。
+브라이덜 악세사리|Bridal accessories|ブライダルアクセサリー|婚礼配饰
+전통 장신구|Traditional ornaments|伝統装身具|传统饰品
+주문 단위|Minimum order|注文単位|起订量
+{n}점부터|From {n} pcs|{n}点から|{n}件起
+제작 기간|Production time|制作期間|制作周期
+{n}주|{n} weeks|{n}週間|{n}周
+{n}개국 특송|Express to {n} countries|{n}か国へ特急便|快递至{n}国
+입점 디자이너|Our designers|出店デザイナー|入驻设计师
+{n}개 하우스|{n} houses|{n}ハウス|{n}个品牌
+벨에포크 웨딩|Belle Époque Wedding|ベルエポック ウェディング|美好年代婚纱
+청담의 웨딩드레스 셀렉트 하우스|A wedding dress select house in Cheongdam|清潭のウェディングドレス セレクトハウス|清潭的婚纱精选店
+청담에서 운영하는 웨딩드레스 하우스. 시그니처 · 프리미엄 · 수입 라인을 피팅룸 예약부터 촬영 · 본식까지 한 번에 진행합니다.|A wedding dress house in Cheongdam. Signature, premium and imported lines, with everything from fitting appointments to photo shoots and the ceremony handled in one place.|清潭のウェディングドレスハウス。シグネチャー・プレミアム・インポートラインを、フィッティング予約から撮影・挙式までワンストップでご提供します。|位于清潭的婚纱店。签名、高端与进口系列，从试衣预约到拍摄、婚礼一站式完成。
+ERP 연동|ERP linked|ERP連携|ERP对接
+{n}–{n}주|{n}–{n} weeks|{n}〜{n}週間|{n}–{n}周
+시그니처 모티프|Signature motif|シグネチャーモチーフ|标志图案
+아르누보 곡선|Art Nouveau curves|アールヌーボーの曲線|新艺术曲线
+시작바이이명순|Sijak by Lee Myung-soon|シジャク バイ イ・ミョンスン|始作 by 李明顺
+당신의 시작을 위한 브라이덜 컬렉션|A bridal collection for your new beginning|あなたの始まりのためのブライダルコレクション|为你的新开始而作的婚纱系列
+이명순 하우스의 브라이덜 라인. 시즌 컬렉션과 쇼 영상으로 소개하는 룩을 글로벌에 선보입니다.|The bridal line of the Lee Myung-soon house, presenting seasonal collections and show-film looks to the world.|イ・ミョンスン ハウスのブライダルライン。シーズンコレクションとショー映像で紹介するルックを世界へ。|李明顺品牌的婚纱系列，通过季度系列与走秀影像向全球展示造型。
+시작의 선|The line of beginning|始まりの線|起始之线
+로즈로사|Rose Rosa|ローズロサ|罗斯罗莎
+가장 아름다운 날을 위한 웨딩드레스|Wedding dresses for the most beautiful day|いちばん美しい日のためのウェディングドレス|为最美的一天而生的婚纱
+(주)로즈로사 웨딩드레스. 릴스로 보는 드레스 컬렉션과 시그니처 웨딩 슈즈를 선보입니다. 해외 문의 @roserosa_global.|Rose Rosa Wedding Dress Co. Discover the dress collection through reels, plus signature wedding shoes. International inquiries: @roserosa_global.|ローズロサ ウェディングドレス。リールで見るドレスコレクションとシグネチャーウェディングシューズをご紹介します。海外のお問い合わせは @roserosa_global。|罗斯罗莎婚纱。通过短视频呈现婚纱系列与标志性婚鞋。海外咨询 @roserosa_global。
+장미|Rose|バラ|玫瑰
+최크리스토프|Christophe Choi|クリストフ・チェ|崔克里斯托夫
+{n}년 청담에서 시작한 오뜨 꾸뛰르 브라이덜 하우스. 실크 미카도와 프렌치 레이스를 중심으로, 미니멀한 구조 위에 한 겹의 장식을 얹는 방식으로 알려져 있습니다.|A haute couture bridal house founded in Cheongdam in {n}. Known for silk mikado and French lace, adding a single layer of ornament to a minimal structure.|{n}年に清潭で始まったオートクチュールのブライダルハウス。シルクミカドとフレンチレースを中心に、ミニマルな構造に一層だけ装飾を重ねるスタイルで知られています。|{n}年创立于清潭的高级定制婚纱品牌。以真丝米卡多与法式蕾丝为主，以在极简结构上只加一层装饰而闻名。
+연화문|Lotus motif|蓮華文|莲花纹
+제이초이|J. Choi|ジェイ・チェ|J. Choi
+벨라인과 클래식 실루엣에 집중하는 하우스. 국내 생산 {n}%, 패턴실을 직접 운영합니다.|A house focused on ball gowns and classic silhouettes. {n}% made in Korea, with its own pattern room.|ベルラインとクラシックなシルエットに注力するハウス。国内生産{n}%、パターン室を自社運営しています。|专注蓬蓬裙与经典廓形的品牌。{n}%韩国本土生产，自设版房。
+조각보|Jogakbo patchwork|チョガッポ（パッチワーク）|拼布
+이승진|Lee Seungjin|イ・スンジン|李承真
+슬립·미니·투피스 등 모던 브라이덜과 파티 라인을 다루는 스튜디오. 소량 생산에 강점이 있습니다.|A studio for modern bridal and party lines including slips, minis and two-pieces. Strong in small-batch production.|スリップ・ミニ・ツーピースなどモダンブライダルとパーティーラインを手がけるスタジオ。少量生産を得意としています。|主打吊带、短款、两件式等现代婚纱与派对系列的工作室，擅长小批量生产。
+문살|Lattice|格子（ムンサル）|窗棂格
+하우스 오브 에이미|House of Amy|ハウス・オブ・エイミー|House of Amy
+실크 슬립 드레스를 시그니처로 하는 하우스. 이브닝과 브라이덜의 경계를 넘나드는 라인을 전개합니다.|A house whose signature is the silk slip dress, with lines that move between evening and bridal.|シルクスリップドレスをシグネチャーとするハウス。イブニングとブライダルの境界を行き来するラインを展開しています。|以真丝吊带裙为标志的品牌，系列游走于晚装与婚纱之间。
+나전 국화문|Mother-of-pearl chrysanthemum|螺鈿菊花文|螺钿菊花纹
+로맨틱 A라인과 볼륨 스커트를 중심으로 한 신진 브라이덜 하우스.|An emerging bridal house centered on romantic A-lines and full skirts.|ロマンティックなAラインとボリュームスカートを中心とした新進ブライダルハウス。|以浪漫A字型与蓬裙为主的新锐婚纱品牌。
+모란문|Peony motif|牡丹文|牡丹纹
+한복 라인|Hanbok Line|韓服ライン|韩服系列
+저고리 구조를 현대적으로 재해석한 모던 한복 웨딩 라인. 색동 배색과 노리개 디테일을 옵션으로 운영합니다.|A modern hanbok wedding line reinterpreting the jeogori structure, with optional saekdong color blocking and norigae details.|チョゴリの構造を現代的に再解釈したモダン韓服ウェディングライン。セットンの配色とノリゲのディテールをオプションでご用意しています。|以现代方式重新诠释赤古里结构的现代韩服婚礼系列，可选色缎配色与诺里盖细节。
+색동|Saekdong stripes|セットン（色緞）|色缎条纹
+소희 오브제|Sohee Objet|ソヒ オブジェ|素熙 Objet
+진주|Pearl|パール|珍珠
+나비|Butterfly|蝶|蝴蝶
+나비 뷰티|Nabi Beauty|ナビ ビューティー|Nabi Beauty
+브라이덜 메이크업과 스킨 프렙에 특화된 K-뷰티 라인. 오방색에서 출발한 컬러 시스템을 사용합니다.|A K-beauty line specializing in bridal makeup and skin prep, with a color system inspired by the five traditional colors.|ブライダルメイクとスキンプレップに特化したKビューティーライン。五方色から生まれたカラーシステムを使っています。|专注婚礼妆容与妆前护肤的韩国美妆系列，采用源自五方色的色彩体系。
+오방 색채|Five traditional colors|五方色|五方色
+고운결|Goun Gyeol|コウンギョル|高雅纹
+매듭 한 벌로 완성되는 전통 장신구|Traditional ornaments completed with a single knot|ひとつの結びで完成する伝統装身具|一结而成的传统饰品
+{n}대째 이어온 북촌 매듭 공방. 노리개·비녀·떨잠·댕기 등 전통 장신구를 원형 그대로 만들되, 현대 예복과 함께 착용할 수 있도록 크기와 무게를 다시 설계합니다. 국가무형문화재 매듭장 이수자가 감수합니다.|A Bukchon knot studio in its {n}th generation. Traditional ornaments such as norigae, binyeo, tteoljam and daenggi are made true to the original, with size and weight redesigned to pair with modern formalwear. Supervised by a certified successor of the national intangible heritage knot master.|{n}代続く北村の組紐工房。ノリゲ・ピニョ・トルジャム・テンギなどの伝統装身具を原型どおりに作りながら、現代の礼服と合わせられるよう大きさと重さを再設計しています。国家無形文化財メドゥプ匠の伝授者が監修します。|传承{n}代的北村绳结工坊。诺里盖、簪子、颤簪、发带等传统饰品依原样制作，并重新设计尺寸与重量以搭配现代礼服。由国家非物质文化遗产绳结匠传承人监制。
+전통 매듭|Traditional knotting|伝統組紐|传统绳结
+은세공|Silverwork|銀細工|银饰工艺
+자개|Mother-of-pearl|螺鈿|螺钿
+단하|Danha|タンハ|丹霞
+매일 입는 한복|Hanbok for every day|毎日着る韓服|每天都能穿的韩服
+한복의 구조를 현대 의복의 패턴으로 옮기는 서촌 스튜디오. 고름·깃·배래의 곡선은 지키되 소재와 착장 방식은 오늘의 것으로 바꿉니다. 예식뿐 아니라 일상에서 입을 수 있는 모던 한복을 만듭니다.|A Seochon studio translating hanbok structure into modern garment patterns. The curves of the goreum ties, collar and sleeves stay, while fabrics and styling are updated for today. Modern hanbok for ceremonies and everyday life.|韓服の構造を現代服のパターンに移す西村のスタジオ。コルム・襟・袖の曲線は守りつつ、素材と着こなしは今のものに。式典だけでなく日常で着られるモダン韓服を作っています。|把韩服结构转化为现代服装版型的西村工作室。保留衣带、领口与袖线的曲线，面料与穿法则换成当下的方式，制作婚礼与日常皆可穿的现代韩服。
+생활한복|Everyday hanbok|生活韓服|生活韩服
+린넨|Linen|リネン|亚麻
+거래 로그인|Trade login|取引ログイン|交易登录
+승인된 파트너 계정으로 로그인하면 수량별 도매가가 공개됩니다.|Log in with an approved partner account to see tiered wholesale prices.|承認済みパートナーアカウントでログインすると、数量別の卸価格が表示されます。|使用已批准的合作伙伴账号登录后即可查看分量批发价。
+사업자 이메일|Business email|ビジネスメール|企业邮箱
+추천 코드|Referral code|紹介コード|推荐码
+로그인|Log in|ログイン|登录
+계정이 없으신가요?|Don't have an account?|アカウントをお持ちでないですか？|还没有账号？
+개인 고객|Customers|個人のお客様|个人顾客
+이수진|Sujin Lee|イ・スジン|李秀珍
+김서연|Seoyeon Kim|キム・ソヨン|金书妍
+내 주문 조회|My orders|注文履歴|我的订单
+관리자|Admin|管理者|管理员
+도매 포털|Wholesale portal|卸売ポータル|批发门户
+제조사|Factory|メーカー|工厂
+메인터넌스|Maintenance|メンテナンス|维护
+주문부터 수령까지 평균 {n}–{n}주. 모든 드레스는 주문을 받은 뒤 제작합니다.|On average {n}–{n} weeks from order to delivery. Every dress is made after you order.|ご注文からお受け取りまで平均{n}〜{n}週間。すべてのドレスはご注文後に制作します。|从下单到收货平均{n}–{n}周。所有礼服均在下单后制作。
+컬렉션에서 원하는 스타일과 컬러를 고르고 쇼핑백에 담습니다. 한 벌부터 주문할 수 있습니다.|Choose the style and color you love from the collection and add it to your bag. You can order a single piece.|コレクションからお好みのスタイルとカラーを選び、ショッピングバッグに入れます。1着からご注文いただけます。|从系列中选择喜欢的款式和颜色放入购物袋，一件即可下单。
+주문 후 담당자가 연락드립니다. 가슴·허리·힙·총장 네 값만 알려주시면 무료로 조정합니다. 실측 가이드 영상도 함께 보내드립니다.|After you order, our team will contact you. Tell us four measurements (bust, waist, hips, length) and we adjust for free. We also send a measuring guide video.|ご注文後、担当者からご連絡します。バスト・ウエスト・ヒップ・着丈の4つの数値で無料調整します。採寸ガイド動画もお送りします。|下单后专人会联系您。只需告知胸围、腰围、臀围、衣长四个数值即可免费调整，并附上测量指南视频。
+사이즈 확인이 끝나면 결제가 진행되고, 그 시점부터 제작에 들어갑니다.|Once your size is confirmed, payment is processed and production begins.|サイズ確認が終わるとお支払いが進み、その時点から制作に入ります。|确认尺寸后进行付款，并从此时开始制作。
+청담·성수 아틀리에에서 한 벌씩 제작합니다. 재고를 미리 만들어 두지 않습니다.|Each piece is made one at a time in our Cheongdam and Seongsu ateliers. We never pre-make stock.|清潭・聖水のアトリエで1着ずつ制作します。在庫を作り置きしません。|在清潭、圣水工作室一件一件制作，不预先生产库存。
+전량 검품 후 특송으로 발송합니다. 배송은 {n}–{n}일 소요됩니다.|Every piece is inspected and sent by express courier. Delivery takes {n}–{n} days.|全品検品後に特急便で発送します。配送には{n}〜{n}日かかります。|全部质检后以快递寄出，配送需{n}–{n}天。
+수선 지원|Alteration support|お直しサポート|修改支持
+수령 후 현지 수선이 필요하면 최대 US$ {n}까지 수선비를 지원합니다.|If you need local alterations after delivery, we cover up to US$ {n}.|受け取り後に現地でお直しが必要な場合、最大US$ {n}までお直し代を補助します。|收货后如需在当地修改，最高补贴US$ {n}修改费。
+교환|Exchanges|交換|换货
+반품|Returns|返品|退货
+제작 상품 특성상 단순 변심 교환·반품은 어렵습니다. 하자가 확인되면 전액 부담으로 처리합니다.|As every piece is made to order, exchanges or returns for change of mind are not possible. If a defect is confirmed, we cover the full cost.|受注制作のため、お客様都合による交換・返品はお受けできません。不良が確認された場合は全額当社負担で対応します。|由于是定制商品，因个人原因的换货、退货无法受理。如确认存在瑕疵，费用全部由我们承担。
+관세|Duties|関税|关税
+수령 국가 기준 관세와 부가세는 수령인 부담입니다.|Import duties and taxes of the destination country are paid by the recipient.|お受け取り国の関税と付加価値税は受取人のご負担です。|收货国的关税与增值税由收件人承担。
+문의|Inquiry|お問い合わせ|咨询
+쇼핑백|Shopping bag|ショッピングバッグ|购物袋
+{n}개 스타일|{n} styles|{n}スタイル|{n}款
+총 {n}점|{n} pcs total|計{n}点|共{n}件
+쇼핑백이 비어 있습니다|Your bag is empty|ショッピングバッグは空です|购物袋是空的
+마음에 드는 스타일을 담아보세요.|Add the styles you love.|お気に入りのスタイルを入れてみてください。|把喜欢的款式加入购物袋吧。
+주문하실 때 입력한 이메일로 조회하실 수 있습니다.|Look up your order with the email you used when ordering.|ご注文時に入力したメールアドレスで照会できます。|可使用下单时填写的邮箱查询。
+이메일|Email|メール|邮箱
+주문 조회하기|Find my order|注文を照会する|查询订单
+데모 계정|Demo account|デモアカウント|演示账号
+도매가·샘플 주문·지역 전담 세일즈를 지원합니다. {n}영업일 내 승인 결과를 안내드립니다.|Wholesale pricing, sample orders and a dedicated regional sales contact. We will reply with your approval within {n} business days.|卸価格・サンプル注文・地域専任の営業をサポートします。{n}営業日以内に審査結果をご案内します。|提供批发价、样品订购与区域专属销售支持，{n}个工作日内告知审核结果。
+매장명|Store name|店舗名|店铺名称
+국가|Country|国|国家
+도시|City|都市|城市
+추천 코드 (선택)|Referral code (optional)|紹介コード（任意）|推荐码（选填）
+신청하기|Apply|申請する|提交申请
+신청 내역은 관리자 콘솔|Applications are reviewed in the admin console|申請内容は管理コンソール|申请记录可在管理后台
+파트너 관리에서 확인할 수 있습니다.|under partner management.|パートナー管理で確認できます。|的合作伙伴管理中查看。
+청담 쇼룸|Cheongdam showroom|清潭ショールーム|清潭展厅
+한 벌의 드레스가 하루의 이야기가 되도록.|So that one dress becomes the story of a day.|一着のドレスが一日の物語になるように。|让一件礼服成为一天的故事。
+상담 예약|Book a consultation|相談を予約|预约咨询
+모티프 아르누보 곡선|Motif: Art Nouveau curves|モチーフ アールヌーボーの曲線|图案 新艺术曲线
+이명순 하우스|Lee Myung-soon house|イ・ミョンスン ハウス|李明顺品牌
+시즌마다 새로 시작하는 브라이덜.|Bridal that begins anew every season.|シーズンごとに新しく始まるブライダル。|每一季都重新开始的婚纱。
+모티프 시작의 선|Motif: the line of beginning|モチーフ 始まりの線|图案 起始之线
+로즈로사 쇼룸|Rose Rosa showroom|ローズロサ ショールーム|罗斯罗莎展厅
+모티프 장미|Motif: rose|モチーフ バラ|图案 玫瑰
+성수 아틀리에|Seongsu atelier|聖水アトリエ|圣水工作室
+구조는 최소로, 장식은 한 겹만.|Minimal structure, a single layer of ornament.|構造は最小限に、装飾は一層だけ。|结构极简，装饰只有一层。
+드레스는 하루를 위한 옷이지만, 그 하루의 기억은 평생 남습니다. 그래서 유행을 좇지 않고 실루엣의 기본을 지킵니다. 장식을 더할 때는 반드시 하나를 뺍니다.|A dress is made for one day, but the memory of that day lasts a lifetime. So we don't chase trends; we keep to the fundamentals of silhouette. Whenever we add an ornament, we take one away.|ドレスは一日のための服ですが、その日の記憶は一生残ります。だから流行を追わず、シルエットの基本を守ります。装飾を加えるときは必ずひとつ引きます。|礼服是为一天而穿的衣服，但那一天的记忆会留存一生。因此我们不追逐潮流，坚守廓形的基本。每增加一处装饰，就一定去掉一处。
+브랜드 연혁|Brand history|ブランドの歩み|品牌历程
+청담동 아틀리에 오픈|Opened Cheongdam atelier|清潭洞アトリエオープン|清潭洞工作室开业
+브라이덜 맞춤 제작 시작|Began bespoke bridal|ブライダルオーダーメイド開始|开始婚纱定制
+첫 컬렉션 「Aube」 발표|Debut collection "Aube"|初コレクション「Aube」発表|发布首个系列「Aube」
+실크 미카도 라인 정립|Established the silk mikado line|シルクミカドライン確立|确立真丝米卡多系列
+성수동으로 이전|Moved to Seongsu|聖水洞へ移転|迁至圣水洞
+자체 패턴실|In-house pattern room|自社パターン室|自有版房
+봉제 라인 구축|Built sewing line|縫製ライン構築|建立缝制产线
+프렌치 샹티이 레이스 직수입 계약 (Solstiss)|Direct import contract for French Chantilly lace (Solstiss)|フレンチシャンティイレース直輸入契約（Solstiss）|签订法国尚蒂伊蕾丝直接进口合同（Solstiss）
+도쿄 브라이덜 위크 초청|Invited to Tokyo Bridal Week|東京ブライダルウィーク招待|受邀东京婚纱周
+해외 첫 수주|First overseas order|海外初受注|首个海外订单
+K-DESIGNHUB 입점|Joined K-DESIGNHUB|K-DESIGNHUB出店|入驻K-DESIGNHUB
+글로벌 도매 라인 전개|Launched global wholesale line|グローバル卸売ライン展開|拓展全球批发系列
+대한민국 패션대상 신인디자이너상|Korea Fashion Awards, New Designer|大韓民国ファッション大賞 新人デザイナー賞|大韩民国时尚大奖 新人设计师奖
+서울 브라이덜 어워드 베스트 실루엣|Seoul Bridal Awards, Best Silhouette|ソウルブライダルアワード ベストシルエット|首尔婚纱大奖 最佳廓形
+대표 착용|Notable wearers|代表的な着用|代表性穿着
+{n}건|{n}|{n}件|{n}次
+배우 J|Actress J|女優J|演员J
+{n} 청룡영화상 레드카펫|{n} Blue Dragon Film Awards red carpet|{n} 青龍映画賞レッドカーペット|{n}青龙电影奖红毯
+CC-{n} Aurelia 변형|CC-{n} Aurelia variation|CC-{n} Aurelia アレンジ|CC-{n} Aurelia 改款
+트레인 {n}cm 특별 제작|Custom {n}cm train|トレーン{n}cm特別制作|特制{n}cm拖尾
+가수 M|Singer M|歌手M|歌手M
+{n} 뮤직뱅크 엔딩 무대|{n} Music Bank finale stage|{n} ミュージックバンク エンディングステージ|{n}音乐银行压轴舞台
+비즈 자수 밀도 {n}배 적용|{n}× bead embroidery density|ビーズ刺繍密度{n}倍|珠绣密度{n}倍
+모델 S|Model S|モデルS|模特S
+{n} 서울패션위크 오프닝|{n} Seoul Fashion Week opening|{n} ソウルファッションウィーク オープニング|{n}首尔时装周开场
+오간자 러플 {n}단|{n}-tier organza ruffles|オーガンジーラッフル{n}段|{n}层欧根纱荷叶边
+모티프 연화문|Motif: lotus|モチーフ 蓮華文|图案 莲花纹
+청담 아틀리에|Cheongdam atelier|清潭アトリエ|清潭工作室
+모티프 조각보|Motif: jogakbo|モチーフ チョガッポ|图案 拼布
+한남 스튜디오|Hannam studio|漢南スタジオ|汉南工作室
+모티프 문살|Motif: lattice|モチーフ 格子|图案 窗棂格
+모티프 나전 국화문|Motif: mother-of-pearl chrysanthemum|モチーフ 螺鈿菊花文|图案 螺钿菊花纹
+논현 아틀리에|Nonhyeon atelier|論峴アトリエ|论岘工作室
+모티프 모란문|Motif: peony|モチーフ 牡丹文|图案 牡丹纹
+북촌 공방|Bukchon workshop|北村工房|北村工坊
+모티프 색동|Motif: saekdong|モチーフ セットン|图案 色缎
+을지로 공방|Euljiro workshop|乙支路工房|乙支路工坊
+모티프 진주|Motif: pearl|モチーフ パール|图案 珍珠
+성수 랩|Seongsu lab|聖水ラボ|圣水实验室
+모티프 오방 색채|Motif: five traditional colors|モチーフ 五方色|图案 五方色
+전통은 축소하지 않는다. 다만 오늘의 옷에 맞춘다.|We never shrink tradition. We only fit it to today's clothes.|伝統は縮めない。ただ今日の服に合わせる。|传统不缩减，只让它适合今天的衣服。
+매듭은 끊기지 않아야 합니다. 실 한 올이 처음부터 끝까지 이어져 하나의 형태가 됩니다. 그래서 매듭에는 이음매가 없습니다. 저희가 지키는 건 그 원칙 하나입니다.|A knot must never break. A single thread runs from start to finish to become one form, so a knot has no seams. That one principle is what we keep.|結び目は途切れてはいけません。一本の糸が最初から最後までつながり、ひとつの形になります。だから結びには継ぎ目がありません。私たちが守るのはその原則ひとつです。|绳结不能断。一根线从头到尾相连，成为一个形态，所以绳结没有接缝。我们坚守的就是这一条原则。
+북촌 공방 {n}대 승계|{n}th generation of the Bukchon workshop|北村工房{n}代目継承|北村工坊第{n}代传承
+노리개 제작 시작|Began making norigae|ノリゲ制作開始|开始制作诺里盖
+국립민속박물관 전통 장신구 복원 프로젝트 참여|Joined the National Folk Museum's ornament restoration project|国立民俗博物館の伝統装身具復元プロジェクトに参加|参与国立民俗博物馆传统饰品复原项目
+첩지 현대화 라인 「결」 발표|Launched the modern cheopji line "Gyeol"|チョプチ現代化ライン「結」発表|发布帖子现代化系列「结」
+파리 한국문화원 전통 장신구 특별전 초청|Invited to the traditional ornament exhibition at the Korean Cultural Center in Paris|パリ韓国文化院 伝統装身具特別展に招待|受邀巴黎韩国文化院传统饰品特展
+전통 악세사리 라인 전개|Launched traditional accessory line|伝統アクセサリーライン展開|拓展传统配饰系列
+대한민국 전승공예대전 특선|Special Prize, Korea Traditional Crafts Exhibition|大韓民国伝承工芸大展 特選|大韩民国传承工艺大展 特选
+한국공예디자인문화진흥원 우수공예품 인증|Certified Excellent Craft by the Korea Craft & Design Foundation|韓国工芸デザイン文化振興院 優秀工芸品認証|韩国工艺设计文化振兴院 优秀工艺品认证
+모티프 매듭|Motif: knot|モチーフ 結び|图案 绳结
+서촌 스튜디오|Seochon studio|西村スタジオ|西村工作室
+저고리의 선만 남기고 나머지는 다시 만든다.|Keep only the line of the jeogori, and remake everything else.|チョゴリの線だけを残し、残りは作り直す。|只保留赤古里的线条，其余全部重新制作。
+한복이 특별한 날의 옷으로만 남으면 결국 사라집니다. 편하게 입히는 것이 전통을 지키는 방법이라고 생각합니다.|If hanbok remains only for special days, it will eventually disappear. We believe making it comfortable to wear is how tradition survives.|韓服が特別な日の服としてだけ残れば、いずれ消えてしまいます。気軽に着られるようにすることが伝統を守る方法だと考えています。|如果韩服只是特殊日子的衣服，终将消失。我们认为让人穿得舒服，才是守护传统的方式。
+서촌 스튜디오 개설|Opened Seochon studio|西村スタジオ開設|开设西村工作室
+생활한복 첫 컬렉션|First everyday hanbok collection|生活韓服 初コレクション|首个生活韩服系列
+조각보 패널 재킷 라인 발표|Launched jogakbo panel jacket line|チョガッポパネルジャケットライン発表|发布拼布拼接夹克系列
+서울패션위크 참가|Seoul Fashion Week|ソウルファッションウィーク参加|参加首尔时装周
+한복진흥센터 한복상점 우수브랜드 선정|Selected as an excellent brand by the Hanbok Advancement Center|韓服振興センター 韓服商店 優秀ブランド選定|入选韩服振兴中心韩服商店优秀品牌
+실크 미카도 {n}%|{n}% silk mikado|シルクミカド{n}%|{n}%真丝米卡多
+배송비 별도|Shipping not included|送料別|运费另计
+관세는 수령 국가 기준|Duties per destination country|関税はお受け取り国基準|关税按收货国计
+현재 생산 현황|Current production|現在の生産状況|当前生产情况
+진행 {n}건|{n} in progress|進行中{n}件|进行中{n}单
+누적 {n}건|{n} total orders|累計{n}件|累计{n}单
+가장 이른 납기|Earliest delivery|最短納期|最早交期
+{n}벌부터|From {n} pc|{n}着から|{n}件起
+사이즈 조정|Size adjustment|サイズ調整|尺寸调整
+무료|Free|無料|免费
+컬러웨이|Colorways|カラー|配色
+사이즈 (KR 표준)|Size (KR standard)|サイズ（韓国標準）|尺码（韩国标准）
+쇼핑백에 담기|Add to bag|ショッピングバッグに入れる|加入购物袋
+{n}:{n} 사이즈 상담|{n}:{n} size consultation|{n}:{n} サイズ相談|{n}对{n}尺码咨询
+주문 후 서울 아틀리에에서 제작합니다 ({n}–{n}주)|Made in our Seoul atelier after you order ({n}–{n} weeks)|ご注文後にソウルのアトリエで制作します（{n}〜{n}週間）|下单后在首尔工作室制作（{n}–{n}周）
+주문 후 서울 아틀리에에서 제작합니다 ({n}주)|Made in our Seoul atelier after you order ({n} weeks)|ご注文後にソウルのアトリエで制作します（{n}週間）|下单后在首尔工作室制作（{n}周）
+가슴·허리·힙·총장 네 값으로 사이즈를 무료 조정해 드립니다|Free size adjustment from four measurements: bust, waist, hips, length|バスト・ウエスト・ヒップ・着丈の4つの数値でサイズを無料調整します|根据胸围、腰围、臀围、衣长四个数值免费调整尺寸
+수령 후 현지 수선이 필요하면 최대 US$ {n}까지 지원합니다|Up to US$ {n} toward local alterations after delivery|受け取り後に現地でお直しが必要な場合、最大US$ {n}まで補助します|收货后如需当地修改，最高补贴US$ {n}
+원단|Fabric|生地|面料
+디테일|Details|ディテール|细节
+겉감|Shell|表地|面料
+안감|Lining|裏地|里料
+큐프라|Cupro|キュプラ|铜氨纤维
+파워메쉬 이너|Power-mesh inner|パワーメッシュインナー|弹力网纱内衬
+생산지|Made in|生産地|产地
+디자이너 모티프|Designer motif|デザイナーモチーフ|设计师图案
+사이즈 스펙|Size spec|サイズスペック|尺码规格
+가슴|Bust|バスト|胸围
+허리|Waist|ウエスト|腰围
+힙|Hips|ヒップ|臀围
+어깨|Shoulder|肩幅|肩宽
+총장|Length|着丈|衣长
+허용오차 ±{n}cm (총장 ±{n}cm)|Tolerance ±{n}cm (length ±{n}cm)|許容誤差±{n}cm（着丈±{n}cm）|允许误差±{n}cm（衣长±{n}cm）
+주문 시 실측값을 알려주시면 무료로 조정해 드립니다|Share your measurements when ordering and we adjust for free|ご注文時に実寸をお知らせいただければ無料で調整します|下单时告知实际尺寸即可免费调整
+디자이너 노트|Designer's note|デザイナーノート|设计师笔记
+실측 도판|Measured drawings|実寸図|实测图
+손 스케치는 준비 중입니다|Hand sketches coming soon|手描きスケッチは準備中です|手绘草图准备中
+스타일 정보|Style info|スタイル情報|款式信息
+카테고리|Category|カテゴリー|类别
+실루엣|Silhouette|シルエット|廓形
+소재|Material|素材|材质
+시즌|Season|シーズン|季节
+한국적 영감|Korean inspiration|韓国的インスピレーション|韩国灵感
+식물문|Botanical motif|植物文|植物纹
+청|Blue|青|青
+백 · 청|White · Blue|白・青|白 · 青
+의미|Meaning|意味|寓意
+진흙에서 피는 연꽃. 청정과 재생, 다산.|The lotus blooming from mud. Purity, rebirth and fertility.|泥から咲く蓮。清浄と再生、多産。|出淤泥而开的莲花，象征清净、重生与多子。
+조형|Form|造形|造型
+원 안 방사 대칭의 꽃잎. 층을 이루며 겹친다.|Radially symmetrical petals within a circle, layered over one another.|円の中で放射対称に広がる花びら。層をなして重なる。|圆内放射对称的花瓣，层层叠叠。
+이 옷에서|In this piece|この服では|在这件衣服中
+성수동 아틀리에 창을 통해 들어오는 오후 빛|Afternoon light through the windows of the Seongsu atelier|聖水洞アトリエの窓から差し込む午後の光|透过圣水洞工作室窗户洒进的午后阳光
+무드|Mood|ムード|氛围
+정적인 우아함|Quiet elegance|静かな優雅さ|静谧的优雅
+리드타임|Lead time|リードタイム|交货周期
+{n}년 청담 아틀리에의 첫 웨딩드레스를 다시 그린 스타일입니다. 그때는 레이스를 전면에 덮었지만, {n}년이 지나 한 겹만 남겼습니다. 단청 연화의 방사 구조를 등판 버튼 배열로 옮겼고, 앞면은 비워 두었습니다. 신부가 걸어 들어올 때는 아무 장식도 보이지 않다가, 돌아설 때 {n}개의 버튼이 이어지는 선이 드러납니다.|A redrawing of the first wedding dress from the Cheongdam atelier in {n}. Back then, lace covered the whole dress; {n} years later, only one layer remains. The radial structure of the dancheong lotus became the row of buttons down the back, and the front was left bare. As the bride walks in, no ornament is visible; when she turns, a line of {n} buttons appears.|{n}年の清潭アトリエ最初のウェディングドレスを描き直したスタイルです。当時はレースを全面に覆っていましたが、{n}年を経て一層だけを残しました。丹青の蓮華の放射構造を背中のボタン配列に移し、前面は何も飾っていません。花嫁が入場するときは装飾が見えず、振り返ると{n}個のボタンが連なる線が現れます。|这是重新描绘{n}年清潭工作室第一件婚纱的款式。当时蕾丝覆盖全身，{n}年后只留下一层。把丹青莲花的放射结构移到背部的纽扣排列上，正面保持留白。新娘走进来时看不到任何装饰，转身时才露出{n}颗纽扣连成的线条。
+트레인은 탈착식입니다. 예식에서는 붙이고 피로연에서는 떼어 쓰도록 설계했습니다. 레이스는 프렌치 샹티이를 씁니다. 국내 레이스로 대체하면 단가는 {n}% 내려가지만 무게와 드레이프가 달라져 실루엣이 무너집니다.|The train is detachable, designed to be worn for the ceremony and removed for the reception. The lace is French Chantilly. Domestic lace would cut the cost by {n}%, but the weight and drape would change and the silhouette would collapse.|トレーンは取り外し式です。挙式では付けて、披露宴では外せるよう設計しました。レースはフレンチシャンティイを使用。国産レースに替えると単価は{n}%下がりますが、重さとドレープが変わりシルエットが崩れます。|拖尾为可拆卸式，设计为婚礼时佩戴、宴会时取下。蕾丝采用法国尚蒂伊蕾丝。若换成国产蕾丝，单价可降{n}%，但重量与垂坠感改变，廓形会走样。
+실크 미카도|Silk mikado|シルクミカド|真丝米卡多
+비즈 자수|Bead embroidery|ビーズ刺繍|珠绣
+허리 라인을 낮춘 머메이드 실루엣에 손자수 비즈 디테일을 얹었습니다.|A mermaid silhouette with a dropped waist and hand-embroidered beading.|ウエストラインを下げたマーメイドシルエットに手刺繍のビーズディテールをのせました。|低腰鱼尾廓形，饰以手工珠绣细节。
+등판 자수 중심|Back embroidery|背中の刺繍を中心に|以背部刺绣为主
+베일 가장자리|Veil edging|ベールの縁|头纱边缘
+단추 커버|Button covers|くるみボタン|包扣
+실크 오간자|Silk organza|シルクオーガンジー|真丝欧根纱
+튤|Tulle|チュール|网纱
+오간자 러플을 층으로 쌓은 벨라인. 어깨는 오프숄더 드레이프.|A ball gown of layered organza ruffles with an off-shoulder drape.|オーガンジーのラッフルを重ねたベルライン。肩はオフショルダーのドレープ。|层叠欧根纱荷叶边的蓬蓬裙，肩部为一字肩垂褶。
+실크 새틴|Silk satin|シルクサテン|真丝缎
+샹티이|Chantilly|シャンティイ|尚蒂伊蕾丝
+바이어스 슬립 위에 레이스 케이프를 겹치는 {n}피스 구성.|A {n}-piece look: bias-cut slip with a lace cape.|バイアスのスリップにレースのケープを重ねる{n}ピース構成。|斜裁吊带裙外搭蕾丝披肩的{n}件式组合。
+튤 {n}겹|{n} layers of tulle|チュール{n}層|{n}层网纱
+실크 태피터|Silk taffeta|シルクタフタ|真丝塔夫绸
+풍성한 벨라인 스커트에 튤 {n}겹. 상의는 코르셋 보닝 구조.|A full ball-gown skirt with {n} layers of tulle and a boned corset bodice.|ボリュームのあるベルラインスカートにチュール{n}層。上身はコルセットボーニング構造。|蓬蓬裙摆叠{n}层网纱，上身为束腰鱼骨结构。
+직물|Textile|織物|织物
+복식문|Costume motif|服飾文|服饰纹
+자투리 천을 이어 만든 보자기. 검약과 정성.|A wrapping cloth pieced from leftover fabric. Thrift and devotion.|端切れをつないで作るポジャギ。倹約と真心。|用碎布拼成的包袱布，寓意节俭与用心。
+크기가 제각각인 면의 불규칙 분할.|Irregular division into pieces of different sizes.|大きさがばらばらな面の不規則な分割。|大小不一的不规则分割。
+스커트 패널 절개|Skirt panel seams|スカートのパネル切り替え|裙片拼接
+원단 이음|Fabric piecing|生地の継ぎ|面料拼接
+코튼 실크 미카도|Cotton silk mikado|コットンシルクミカド|棉真丝米卡多
+조각보 절개를 응용한 패널 A라인. 절개선마다 다른 광택의 원단을 배치했습니다.|A paneled A-line inspired by jogakbo seams, with fabrics of different sheen between each seam.|チョガッポの切り替えを応用したパネルAライン。切り替えごとに異なる光沢の生地を配しました。|借鉴拼布分割的拼片A字裙，每道分割线间采用不同光泽的面料。
+실크 크레이프|Silk crepe|シルククレープ|真丝绉纱
+레이스|Lace|レース|蕾丝
+저지 크레이프 머메이드에 백리스 라인. 트레인 {n}cm.|Jersey crepe mermaid with an open back. {n}cm train.|ジャージークレープのマーメイドにバックレスライン。トレーン{n}cm。|针织绉纱鱼尾裙，露背设计，拖尾{n}cm。
+코튼 실크|Cotton silk|コットンシルク|棉真丝
+{n}D 플라워|{n}D flowers|{n}Dフラワー|{n}D立体花
+{n}D 플라워 아플리케를 스커트 전면에 배치한 로맨틱 A라인.|A romantic A-line with {n}D flower appliqués across the skirt.|{n}Dフラワーアップリケをスカート全面に配したロマンティックなAライン。|裙身满布{n}D立体花贴饰的浪漫A字裙。
+부귀와 영화. 혼례복의 대표 문양.|Wealth and honor. The signature motif of wedding attire.|富貴と栄華。婚礼衣装を代表する文様。|富贵荣华，婚礼服饰的代表纹样。
+큰 꽃송이와 잎이 덩굴로 이어진다. 면적을 크게 차지한다.|Large blossoms and leaves joined by vines, covering a wide area.|大きな花と葉がつるでつながり、広い面積を占める。|大朵花与叶以藤蔓相连，占据大片面积。
+{n}D 플라워 아플리케|{n}D flower appliqué|{n}Dフラワーアップリケ|{n}D立体花贴饰
+스커트 전면 자수|All-over skirt embroidery|スカート全面の刺繍|裙身满绣
+자수|Embroidery|刺繍|刺绣
+모란 길상문을 자수로 옮긴 볼륨 스커트. 크리놀린 {n}단.|A full skirt embroidered with the auspicious peony motif. {n}-tier crinoline.|牡丹の吉祥文を刺繍で表したボリュームスカート。クリノリン{n}段。|以刺绣呈现牡丹吉祥纹的蓬裙，{n}层裙撑。
+장식을 최소화한 미니멀 A라인. 백 리본 탈착식.|A minimal A-line with little ornament. Detachable back bow.|装飾を最小限にしたミニマルなAライン。バックリボンは取り外し可能。|装饰极简的A字裙，背部蝴蝶结可拆卸。
+실크 새틴 {n}%|{n}% silk satin|シルクサテン{n}%|{n}%真丝缎
+바이어스 재단 슬립 브라이덜. 등판 아일릿 조절식.|A bias-cut bridal slip with adjustable eyelet lacing at the back.|バイアスカットのスリップブライダル。背中のアイレットで調整可能。|斜裁吊带婚纱，背部鸡眼孔可调节。
+공예|Craft|工芸|工艺
+기물문|Object motif|器物文|器物纹
+자개를 오려 붙인 국화. 나전칠기의 대표 문양.|Chrysanthemums cut from mother-of-pearl. The signature motif of Korean lacquerware.|螺鈿を切り貼りした菊。螺鈿漆器を代表する文様。|用螺钿剪贴而成的菊花，螺钿漆器的代表纹样。
+검은 옻 바탕 위 흰 자개의 대비. 각도에 따라 빛난다.|White mother-of-pearl against black lacquer, shimmering with the angle.|黒漆地に白い螺鈿の対比。角度によって輝く。|黑漆底上白色螺钿的对比，随角度闪耀。
+펄 원단|Pearl fabric|パール生地|珠光面料
+시퀸 배치|Sequin placement|スパンコール配置|亮片排布
+부자재|Trims|副資材|辅料
+스트레치 크레이프 머메이드에 탈착식 튤 오버스커트.|Stretch crepe mermaid with a detachable tulle overskirt.|ストレッチクレープのマーメイドに取り外し式チュールオーバースカート。|弹力绉纱鱼尾裙配可拆卸网纱外裙。
+문양|Motif|文様|纹样
+투피스로 분리 가능한 미니 드레스. 애프터파티 라인 베스트셀러.|A mini dress that separates into two pieces. Best-seller of the after-party line.|ツーピースに分けられるミニドレス。アフターパーティーラインのベストセラー。|可拆成两件式的短款礼服，派对系列畅销款。
+바이어스 재단 슬립. 스트랩 탈착식, 등판 라인 조절 가능.|A bias-cut slip with detachable straps and an adjustable back line.|バイアスカットのスリップ。ストラップは取り外し式、背中のラインは調整可能。|斜裁吊带裙，肩带可拆卸，背部线条可调。
+실크 하비타이|Silk habotai|シルクハボタイ|真丝电力纺
+선셋 그라데이션 염색 슬립 드레스. {n}점씩 염색 편차가 있습니다.|A slip dress dyed in a sunset gradient. Each piece varies slightly in dye.|サンセットグラデーションに染めたスリップドレス。{n}点ずつ染めに個体差があります。|日落渐变染色吊带裙，每{n}件染色略有差异。
+실크 트윌|Silk twill|シルクツイル|真丝斜纹
+바디스 러플 미니. 슬리브 탈착 옵션.|A mini with a ruffled bodice. Optional detachable sleeves.|ボディスにラッフルのミニ。スリーブ取り外しオプションあり。|上身荷叶边短款，可选可拆卸袖。
+미디 길이 오간자 A라인. 리셉션·애프터파티용.|A midi-length organza A-line for receptions and after-parties.|ミディ丈のオーガンジーAライン。レセプション・アフターパーティー向け。|中长款欧根纱A字裙，适合宴会与派对。
+실크 벨벳|Silk velvet|シルクベルベット|真丝丝绒
+벨벳 머메이드 이브닝. 겨울 시즌 라인.|A velvet mermaid evening gown from the winter line.|ベルベットのマーメイドイブニング。冬シーズンのライン。|丝绒鱼尾晚礼服，冬季系列。
+태피터|Taffeta|タフタ|塔夫绸
+칵테일 길이 벨라인. 스커트 볼륨 {n}단 조절.|A cocktail-length ball gown with {n}-step adjustable skirt volume.|カクテル丈のベルライン。スカートのボリュームを{n}段階で調整可能。|鸡尾酒长度蓬蓬裙，裙摆蓬度{n}档可调。
+미니멀 슬립 이브닝. 카울넥 프론트.|A minimal slip evening dress with a cowl-neck front.|ミニマルなスリップイブニング。フロントはカウルネック。|极简吊带晚礼服，前身垂荡领。
+비즈|Beads|ビーズ|珠饰
+전면 비즈 수작업 미니. {n}pc당 비즈 작업 {n}시간.|A mini fully beaded by hand. {n} pc takes {n} hours of beadwork.|全面ビーズを手作業で施したミニ。{n}点あたりビーズ作業{n}時間。|全身手工钉珠短裙，每{n}件需钉珠{n}小时。
+미디 A라인 이브닝. 리셉션 드레스로 운영.|A midi A-line evening dress, offered as a reception dress.|ミディ丈Aラインのイブニング。レセプションドレスとしてご用意。|中长款A字晚礼服，作为宴会礼服提供。
+노방|Nobang silk|ノバン（生絹）|生绢
+명주|Myeongju silk|紬（ミョンジュ）|明绸
+미색|Ivory|生成り|米色
+청자|Celadon|青磁|青瓷
+저고리 라인을 살린 모던 한복 드레스. 색동 배색과 노리개 디테일 옵션.|A modern hanbok dress that keeps the jeogori line. Optional saekdong color blocking and norigae details.|チョゴリのラインを生かしたモダン韓服ドレス。セットン配色とノリゲのディテールはオプション。|保留赤古里线条的现代韩服礼服，可选色缎配色与诺里盖细节。
+어린아이 저고리 소매의 오색 띠. 액막이와 복.|The five-colored stripes on children's jeogori sleeves. Protection and good fortune.|子どものチョゴリの袖に入る五色の帯。厄除けと福。|儿童赤古里袖上的五色条纹，寓意辟邪与福气。
+폭이 일정한 수직 띠의 반복. 색 순서가 정해져 있다.|Repeating vertical bands of equal width in a fixed color order.|幅が一定の縦帯の繰り返し。色の順番が決まっている。|宽度一致的竖条重复排列，颜色顺序固定。
+소매|Sleeves|袖|袖
+허리 배색|Waist color block|ウエストの配色|腰部配色
+절개선|Seam lines|切り替え線|分割线
+리본|Ribbon|リボン|蝴蝶结
+누비 명주|Quilted myeongju silk|刺し子の紬|绗缝明绸
+쪽빛|Indigo|藍色|靛蓝
+손누비 스티치를 살린 겨울 한복 드레스.|A winter hanbok dress showing hand-quilted stitching.|手刺しのステッチを生かした冬の韓服ドレス。|保留手工绗缝针脚的冬季韩服礼服。
+갑사|Gapsa silk|甲紗|甲纱
+다홍|Crimson|紅|大红
+비색|Celadon green|翡色|翡色
+노리개 매듭을 벨트로 옮긴 구성. 매듭 색 {n}종 선택.|Norigae knots reworked as a belt. Choose from {n} knot colors.|ノリゲの結びをベルトに移した構成。結びの色は{n}種から選択。|把诺里盖绳结转化为腰带，绳结颜色{n}种可选。
+금박|Gold leaf|金箔|金箔
+군청|Ultramarine|群青|群青
+단청 문양을 금박으로 올린 예복 라인.|A ceremonial line with dancheong patterns in gold leaf.|丹青文様を金箔であしらった礼服ライン。|以金箔呈现丹青纹样的礼服系列。
+노방 조각 이음|Pieced nobang silk|ノバンの継ぎ合わせ|生绢拼接
+조각보 이음을 스커트 전면에 적용. 조각 배색 랜덤.|Jogakbo piecing across the whole skirt. Patch colors vary.|チョガッポの継ぎをスカート全面に。配色はランダム。|裙身满布拼布拼接，拼块配色随机。
+청자 비색 단색 한복 드레스. 깃·동정 흰색 대비.|A solid celadon hanbok dress with a contrasting white collar.|青磁の翡色の単色韓服ドレス。襟・トンジョンは白でコントラスト。|青瓷翡色纯色韩服礼服，领口与护领白色对比。
+문살 격자를 퀼팅 스티치로 옮긴 구성.|A lattice pattern translated into quilting stitches.|格子をキルティングステッチで表現した構成。|以绗缝针法呈现窗棂格纹。
+저고리 단품 + 슬립 {n}피스. 웨딩 애프터 파티용.|Jeogori plus slip, {n} pieces. For the wedding after-party.|チョゴリ単品＋スリップの{n}ピース。ウェディングのアフターパーティー向け。|赤古里单品＋吊带裙{n}件式，适合婚礼派对。
+십장생 자수를 치마 밑단에 배치. 자수 {n}주 소요.|Ten-longevity-symbols embroidery on the hem. Embroidery takes {n} weeks.|十長生の刺繍を裾に配置。刺繍に{n}週間かかります。|裙摆饰以十长生刺绣，刺绣需{n}周。
+백색|White|白色|白色
+백자 달항아리에서 출발한 볼륨 치마 라인.|A full skirt line inspired by the white porcelain moon jar.|白磁の月壺から生まれたボリュームスカートライン。|以白瓷月亮罐为灵感的蓬裙系列。
+담수진주|Freshwater pearl|淡水パール|淡水珍珠
+실버 도금|Silver-plated|シルバーメッキ|镀银
+담수진주를 나비 프레임에 세팅한 티아라. 헤어핀 {n}개 동봉.|A tiara with freshwater pearls set in a butterfly frame. Includes {n} hairpins.|淡水パールを蝶のフレームにセットしたティアラ。ヘアピン{n}本付き。|蝴蝶框架镶嵌淡水珍珠的皇冠，附{n}枚发夹。
+큐빅|Cubic zirconia|キュービックジルコニア|锆石
+골드 도금|Gold-plated|ゴールドメッキ|镀金
+나비 문양 크라운. 백 리본과 함께 착용 가능.|A butterfly-motif crown. Can be worn with a back bow.|蝶文様のクラウン。バックリボンと合わせて着用可能。|蝴蝶纹王冠，可搭配背部蝴蝶结佩戴。
+명주 매듭|Silk knotting|紬の結び|明绸绳结
+전통 매듭을 축소한 헤어핀 {n}종 세트.|A set of {n} hairpins with miniature traditional knots.|伝統の結びを小さくしたヘアピン{n}種セット。|迷你传统绳结发夹{n}件套。
+금속 세공|Metalwork|金属細工|金属工艺
+십장생 문양 헤어콤. 손세공 {n}일 소요.|A hair comb with the ten longevity symbols. {n} days of handwork.|十長生文様のヘアコーム。手細工に{n}日かかります。|十长生纹发梳，手工需{n}天。
+실버|Silver|シルバー|银
+담수진주 드롭 이어링. 후크·클립 선택.|Freshwater pearl drop earrings. Hook or clip.|淡水パールのドロップイヤリング。フック・クリップから選択。|淡水珍珠垂坠耳环，耳钩或耳夹可选。
+골드|Gold|ゴールド|金
+나비 실루엣 이어링. 데일리 겸용.|Butterfly silhouette earrings, also for everyday wear.|蝶のシルエットのイヤリング。普段使いにも。|蝴蝶轮廓耳环，日常也可佩戴。
+청자 세라믹|Celadon ceramic|青磁セラミック|青瓷陶瓷
+청자 비색 세라믹 조각을 세팅한 이어링.|Earrings set with pieces of celadon ceramic.|青磁の翡色セラミックをセットしたイヤリング。|镶嵌青瓷翡色陶瓷片的耳环。
+노리개를 목걸이로 옮긴 구성. 길이 조절 가능.|A norigae reworked as a necklace. Adjustable length.|ノリゲをネックレスにした構成。長さ調整可能。|把诺里盖化为项链，长度可调。
+실크|Silk|シルク|真丝
+조각보 배색 실크 초커. 자개 버튼 마감.|A silk choker in jogakbo colors, finished with a mother-of-pearl button.|チョガッポ配色のシルクチョーカー。螺鈿ボタン仕上げ。|拼布配色真丝颈链，螺钿纽扣收尾。
+실크 튤|Silk tulle|シルクチュール|真丝网纱
+{n}단 캐서드럴 베일 {n}cm. 가장자리 손바느질 마감.|{n}-tier cathedral veil, {n}cm, with hand-stitched edges.|{n}段カテドラルベール{n}cm。縁は手縫い仕上げ。|{n}层教堂头纱{n}cm，边缘手工缝制。
+숏 버드케이지 베일. 헤어콤 부착형.|A short birdcage veil attached to a hair comb.|ショートのバードケージベール。ヘアコーム付き。|短款鸟笼头纱，附发梳。
+금속 프레임|Metal frame|メタルフレーム|金属框架
+사각 프레임 미니백. 체인 스트랩 탈착식.|A square-frame mini bag with a detachable chain strap.|スクエアフレームのミニバッグ。チェーンストラップは取り外し式。|方框迷你包，链条肩带可拆卸。
+부채 형태 클러치. 자개 상감 손잡이.|A fan-shaped clutch with a mother-of-pearl inlaid handle.|扇子の形のクラッチ。螺鈿象嵌の持ち手。|扇形手拿包，螺钿镶嵌手柄。
+전량 납품 완료|All delivered|全量納品完了|已全部交付
+{n}cm 새틴 힐. 브라이덜 전용 라스트.|{n}cm satin heels on a bridal last.|{n}cmのサテンヒール。ブライダル専用ラスト。|{n}cm缎面高跟鞋，婚礼专用鞋楦。
+브라이덜 립 컬러|Bridal lip color|ブライダルリップカラー|婚礼唇色
+청 계열 언더톤|Blue undertone|青系アンダートーン|青色调底色
+오방색 청에서 출발한 쿨톤 로즈. 세미 매트.|A cool-toned rose inspired by the traditional blue. Semi-matte.|五方色の青から生まれたクールトーンのローズ。セミマット。|源自五方色青的冷调玫瑰色，半哑光。
+적|Red|赤|赤
+단청 주홍 계열 클래식 레드.|A classic red from the vermilion of dancheong.|丹青の朱色系クラシックレッド。|丹青朱红系经典红色。
+황|Yellow|黄|黄
+금황 언더톤 코랄 누드.|A coral nude with a golden undertone.|金黄アンダートーンのコーラルヌード。|金黄底调珊瑚裸色。
+쿠션 파운데이션|Cushion foundation|クッションファンデーション|气垫粉底
+{n} 미색|{n} Ivory|{n} アイボリー|{n} 米色
+한지 결처럼 얇게 밀착되는 세미 매트 쿠션.|A semi-matte cushion that sits thin and close like hanji paper.|韓紙の風合いのように薄く密着するセミマットクッション。|如韩纸纹理般轻薄服帖的半哑光气垫。
+{n} 자연|{n} Natural|{n} ナチュラル|{n} 自然色
+{n}호 내추럴 베이지.|No. {n} natural beige.|{n}号 ナチュラルベージュ。|{n}号自然米色。
+하이라이터|Highlighter|ハイライター|高光
+자개 펄|Mother-of-pearl shimmer|螺鈿パール|螺钿珠光
+자개 펄에서 착안한 미세 글로우 하이라이터.|A fine-glow highlighter inspired by mother-of-pearl.|螺鈿のパールから着想した繊細なグロウハイライター。|灵感源自螺钿珠光的细腻高光。
+아이섀도 {n}색 팔레트|{n}-color eyeshadow palette|アイシャドウ{n}色パレット|{n}色眼影盘
+색동 {n}색 + 뉴트럴 {n}색 구성.|{n} saekdong shades plus {n} neutrals.|セットン{n}色＋ニュートラル{n}色の構成。|色缎{n}色＋中性色{n}色。
+브로우 펜슬|Brow pencil|アイブロウペンシル|眉笔
+문살 결처럼 한 올씩 그리는 {n}mm 슬림 펜슬.|A {n}mm slim pencil that draws hair by hair, like lattice lines.|格子の線のように一本ずつ描ける{n}mmのスリムペンシル。|像窗棂纹理般一根根描画的{n}mm细眉笔。
+토너 패드 {n}매|Toner pads, {n} sheets|トナーパッド{n}枚|爽肤棉片{n}片
+청자 비색 병에 담은 진정 토너 패드. 웨딩 {n}주 전부터 사용 권장.|Soothing toner pads in a celadon jar. Start {n} weeks before the wedding.|青磁の翡色のボトルに入った鎮静トナーパッド。ウェディング{n}週間前からの使用がおすすめ。|装在青瓷翡色瓶中的舒缓爽肤棉片，建议婚礼前{n}周开始使用。
+프렙 {n}종 세트|{n}-step prep set|プレップ{n}種セット|妆前{n}件套
+토너 패드|Toner pads|トナーパッド|爽肤棉片
+앰플|Ampoule|アンプル|安瓶精华
+크림|Cream|クリーム|面霜
+마스크 {n}종. 웨딩 {n}주 프로그램.|{n} masks. A {n}-week wedding program.|マスク{n}種。ウェディング{n}週間プログラム。|面膜{n}款，婚礼{n}周护理方案。
+말총|Horsehair|馬の尾毛|马鬃
+대나무|Bamboo|竹|竹
+흑립|Black heungnip hat|黒笠|黑笠
+자립|Purple jarip hat|紫笠|紫笠
+조선 사대부의 흑립을 원형 그대로 제작합니다. 대나무 죽사로 양태를 짜고 말총으로 모자를 얽은 뒤 옻칠로 마감합니다. 예식 혼주·신랑 예복용으로 크기를 조정할 수 있습니다.|We make the black heungnip of Joseon scholars exactly as the original. The brim is woven from fine bamboo threads, the crown is laced with horsehair, and it is finished with lacquer. Size can be adjusted for parents of the couple or the groom.|朝鮮の士大夫の黒笠を原型どおりに制作します。竹ひごでつばを編み、馬の尾毛で帽体を組んでから漆で仕上げます。婚礼の両家の親や新郎の礼装用にサイズを調整できます。|按原样制作朝鲜士大夫的黑笠。以竹丝编织帽檐，用马鬃编结帽身，再以漆收尾。可为婚礼双方父母或新郎礼服调整尺寸。
+“양태는 줄이지 않는다”|"We never shrink the brim"|「つばは小さくしない」|“帽檐不缩小”
+고요한 절제|Quiet restraint|静かな節制|静谧的克制
+갓은 대나무를 머리카락 굵기로 쪼갠 죽사로 양태를 짜는 데서 시작합니다. 이 공정만 열흘이 걸립니다. 요즘은 틀로 찍어내는 갓이 많지만, 그렇게 만들면 빛이 통과할 때 결이 보이지 않습니다. 저희는 죽사를 손으로 얽고, 말총으로 모자를 뜨고, 옻을 일곱 번 올립니다. 예식장 조명 아래에서 양태 그림자가 바닥에 격자로 떨어지는 것 — 그게 갓입니다.|A gat begins with weaving the brim from bamboo split as fine as hair. This step alone takes ten days. Many hats today are pressed in molds, but then the grain disappears when light passes through. We lace the bamboo by hand, knit the crown with horsehair and apply lacquer seven times. The brim's shadow falling as a lattice on the floor under the ceremony lights: that is a gat.|カッは竹を髪の毛ほどの細さに割った竹ひごでつばを編むことから始まります。この工程だけで十日かかります。最近は型で抜くカッも多いですが、そうすると光が通るときに目が見えません。私たちは竹ひごを手で組み、馬の尾毛で帽体を編み、漆を七回重ねます。式場の照明の下で、つばの影が床に格子となって落ちる――それがカッです。|笠帽始于把竹子劈成发丝般细的竹丝编织帽檐，仅这道工序就需十天。如今很多笠帽是用模具压制的，但那样光线透过时就看不到纹理。我们手工编结竹丝，用马鬃织帽身，上漆七次。在婚礼灯光下，帽檐的影子以格纹落在地面——这才是笠帽。
+양태 지름은 기본 {n}cm입니다. 실내 예식이나 촬영용으로는 {n}cm로 줄일 수 있으나 그 이하로는 비례가 무너집니다. 옻칠은 습도에 민감해 장마철 제작은 {n}주가 더 걸립니다.|The standard brim diameter is {n}cm. For indoor ceremonies or shoots it can be reduced to {n}cm, but any smaller and the proportions break. Lacquer is sensitive to humidity, so production during the rainy season takes {n} weeks longer.|つばの直径は基本{n}cmです。室内の式や撮影用には{n}cmまで小さくできますが、それ以下では比率が崩れます。漆は湿度に敏感なため、梅雨時期の制作は{n}週間長くかかります。|帽檐直径标准为{n}cm。室内婚礼或拍摄可缩小至{n}cm，再小比例就会失衡。漆对湿度敏感，雨季制作需多{n}周。
+합성 말총|Synthetic horsehair|合成馬毛|合成马鬃
+리넨|Linen|リネン|亚麻
+양태 폭을 줄이고 무게를 {n}% 덜어낸 현대형 갓. 예식장 실내 착용과 촬영을 고려해 설계했습니다.|A modern gat with a narrower brim and {n}% less weight, designed for indoor ceremonies and photo shoots.|つば幅を狭め、重さを{n}%軽くした現代型のカッ。式場での室内着用と撮影を考えて設計しました。|缩窄帽檐、减重{n}%的现代笠帽，为室内婚礼与拍摄而设计。
+“가벼워야 오래 쓴다”|"Light enough to wear all day"|「軽くてこそ長くかぶれる」|“轻才能戴得久”
+현대적 재해석|Modern reinterpretation|現代的再解釈|现代诠释
+전통 갓은 무겁습니다. 한 시간만 써도 목이 배깁니다. 예식과 촬영 내내 써야 하는 오늘의 착용자를 생각하면 그대로 둘 수 없었습니다. 양태 폭을 줄이고 죽사 대신 합성 말총을 섞어 {n}% 가볍게 만들었습니다. 형태는 그대로 두되 무게만 덜어낸 것입니다.|A traditional gat is heavy; an hour of wear strains the neck. For today's wearers who keep it on through the ceremony and the shoot, we couldn't leave it as it was. We narrowed the brim and blended synthetic horsehair in place of bamboo, making it {n}% lighter. The form stays; only the weight is gone.|伝統のカッは重く、一時間かぶるだけで首が凝ります。式と撮影の間ずっとかぶる今の着用者を思うと、そのままにはできませんでした。つば幅を狭め、竹ひごの代わりに合成馬毛を混ぜて{n}%軽くしました。形はそのままに、重さだけを減らしたのです。|传统笠帽很重，戴一个小时脖子就酸。想到今天要在婚礼和拍摄中一直佩戴的人，我们不能原样保留。缩窄帽檐，以合成马鬃代替竹丝，使其轻了{n}%。形态不变，只减去了重量。
+합성 소재를 섞었기 때문에 옻칠 대신 무광 코팅으로 마감합니다. 원형 그대로를 원하시면 흑립을 권합니다.|Because it contains synthetic material, it is finished with a matte coating instead of lacquer. For the original form, we recommend the heungnip.|合成素材を混ぜているため、漆の代わりにマットコーティングで仕上げます。原型どおりをご希望の場合は黒笠をおすすめします。|因混入合成材料，以哑光涂层代替漆收尾。如需原样，推荐黑笠。
+흑색|Black|黒|黑色
+갓 안에 받쳐 쓰는 탕건. 단독 착용도 가능하도록 뒤통수 곡선을 다시 잡았습니다.|A tanggeon worn under the gat, reshaped at the back so it can also be worn alone.|カッの下にかぶるタンゴン。単独でもかぶれるよう後頭部の曲線を作り直しました。|戴在笠帽内的宕巾，重新调整后脑曲线，可单独佩戴。
+실을 엮어 만드는 장식 매듭과 노리개.|Decorative knots and norigae woven from thread.|糸を組んで作る飾り結びとノリゲ。|用丝线编成的装饰绳结与诺里盖。
+입체적인 결절과 늘어지는 술. 움직임이 있다.|Sculptural knots and flowing tassels, full of movement.|立体的な結び目と垂れる房。動きがある。|立体的结与垂落的流苏，富有动感。
+벨트|Belt|ベルト|腰带
+백 리본|Back bow|バックリボン|背部蝴蝶结
+비단|Silk|絹|丝绸
+칠보|Cloisonné|七宝|景泰蓝
+자주|Plum|紫|紫红
+혼례용 족두리. 칠보 장식과 담수진주를 올리고 안쪽에 벨벳을 대어 미끄러지지 않게 했습니다.|A bridal jokduri crown with cloisonné and freshwater pearls, lined with velvet so it doesn't slip.|婚礼用のチョクトゥリ。七宝飾りと淡水パールをのせ、内側にベルベットを当てて滑らないようにしました。|婚礼用簇头里，饰以景泰蓝与淡水珍珠，内衬丝绒防滑。
+옥|Jade|翡翠|玉
+남색|Navy|藍|藏青
+혼례 화관. 금박 종이꽃과 옥구슬을 층으로 올려 손으로 얽습니다. 제작 {n}주 소요.|A bridal flower crown of gold-leaf paper flowers and jade beads, layered and bound by hand. Takes {n} weeks.|婚礼の花冠。金箔の紙花と翡翠の玉を重ね、手で組み上げます。制作に{n}週間かかります。|婚礼花冠，以金箔纸花与玉珠层层手工编结，制作需{n}周。
+“무게를 견디는 구조”|"A structure that carries the weight"|「重さに耐える構造」|“承重的结构”
+보상화문|Bosanghwa motif|宝相華文|宝相花纹
+불교의 이상화된 상상 속 꽃. 극락정토.|An idealized flower of Buddhist imagination. Paradise.|仏教の理想化された想像上の花。極楽浄土。|佛教中理想化的想象之花，象征极乐净土。
+연화보다 꽃잎이 크고 층이 많다. 화려하고 밀도가 높다.|Bigger petals and more layers than the lotus. Lavish and dense.|蓮華より花びらが大きく層が多い。華やかで密度が高い。|花瓣比莲花大、层次多，华丽而饱满。
+혼례상 앞에서 흔들리던 종이꽃|Paper flowers swaying before the wedding table|婚礼の膳の前で揺れていた紙の花|在婚礼桌前摇曳的纸花
+전통의 밀도|The density of tradition|伝統の密度|传统的厚度
+화관은 금박 종이꽃과 옥구슬을 층으로 올려 얽습니다. 무거워질 수밖에 없는 물건인데, 머리에 얹는 것이라 무게 배분이 핵심입니다. 앞이 무거우면 고개가 숙여지고 뒤가 무거우면 벗겨집니다. 안쪽 골조를 대나무에서 알루미늄으로 바꿔 {n}g을 덜었습니다.|A flower crown is built from layers of gold-leaf paper flowers and jade beads. It inevitably gets heavy, and since it sits on the head, weight balance is everything: too heavy in front and the head tips forward, too heavy behind and it slips off. We swapped the inner frame from bamboo to aluminum, saving {n}g.|花冠は金箔の紙花と翡翠の玉を重ねて組みます。重くならざるを得ないものですが、頭にのせるので重さの配分が要です。前が重いとうつむき、後ろが重いと外れてしまいます。内側の骨組みを竹からアルミに替え、{n}g軽くしました。|花冠由金箔纸花与玉珠层层编结而成，难免沉重，又是戴在头上，重量分配是关键：前重会低头，后重会滑落。我们把内部骨架从竹改为铝，减轻了{n}g。
+제작 {n}주. 머리 둘레를 알려주시면 안쪽 밴드를 맞춥니다. 족두리와 함께 쓰지 않습니다.|{n} weeks to make. Tell us your head size and we fit the inner band. Not worn together with a jokduri.|制作{n}週間。頭囲をお知らせいただければ内側のバンドを合わせます。チョクトゥリとは併用しません。|制作{n}周。告知头围即可调整内圈。不与簇头里同戴。
+누비|Quilted|刺し子|绗缝
+여성용 방한 모자 조바위. 양볼을 감싸는 곡선과 술 장식을 그대로 살렸습니다.|A jobawi, a women's winter cap, keeping the curves that frame the cheeks and the tassel trim.|女性用の防寒帽チョバウィ。両頬を包む曲線と房飾りをそのまま生かしました。|女式御寒帽照巴威，保留包住双颊的曲线与流苏装饰。
+은|Silver|銀|银
+산호|Coral|珊瑚|珊瑚
+금도금|Gold-plated|金メッキ|镀金
+봉황 머리를 조각한 은비녀. 혼례 예복의 쪽머리에 꽂습니다. 길이 {n}cm.|A silver binyeo carved with a phoenix head, worn in the bridal chignon. {n}cm long.|鳳凰の頭を彫った銀のピニョ。婚礼衣装のまとめ髪に挿します。長さ{n}cm。|雕凤头银簪，插于婚礼发髻。长{n}cm。
+용머리 비녀. 왕실 혼례 양식을 축소해 재현했습니다.|A dragon-head binyeo, a scaled-down recreation of royal wedding style.|竜頭のピニョ。王室婚礼の様式を縮小して再現しました。|龙头簪，按比例缩小再现王室婚礼样式。
+나비 스프링|Butterfly spring|蝶のばね|蝴蝶弹簧
+떨리는 나비가 달린 떨잠. 걸을 때마다 흔들리도록 스프링 강도를 조정합니다. 큰 것 {n} · 작은 것 {n} 세트.|A tteoljam with trembling butterflies, its spring tension tuned to sway with each step. Set of {n} large and {n} small.|揺れる蝶が付いたトルジャム。歩くたびに揺れるようにばねの強さを調整します。大{n}・小{n}のセット。|饰有颤动蝴蝶的颤簪，调整弹簧力度让它随步伐摇曳。大{n}小{n}套装。
+“걸을 때 비로소 완성된다”|"Complete only when you walk"|「歩いて初めて完成する」|“走动时才完整”
+나비문|Butterfly motif|蝶文|蝴蝶纹
+동물문|Animal motif|動物文|动物纹
+뇌록|Celadon green pigment|緑青|石绿
+나비. 기쁨과 부부의 화합.|The butterfly: joy and harmony between spouses.|蝶。喜びと夫婦の和合。|蝴蝶，象征喜悦与夫妻和睦。
+좌우 대칭의 날개. 크기를 자유롭게 조절할 수 있다.|Symmetrical wings whose size can be freely adjusted.|左右対称の羽。大きさを自由に調整できる。|左右对称的翅膀，大小可自由调整。
+가마 위에서 흔들리던 나비|Butterflies swaying above the bridal palanquin|輿の上で揺れていた蝶|在花轿上摇曳的蝴蝶
+떨잠은 정지해 있을 때는 절반만 보입니다. 나비가 스프링 위에 얹혀 있어, 걸음마다 떨립니다. 그 떨림의 폭과 속도가 이 장신구의 전부입니다. 스프링이 세면 경박해지고 약하면 죽어 있습니다. 저희는 착용자의 걸음 속도를 물어보고 강도를 조정합니다.|A tteoljam shows only half of itself when still. The butterflies sit on springs and tremble with every step; the range and speed of that tremble are everything. Too stiff and it looks frivolous, too soft and it looks lifeless. We ask about the wearer's pace and tune the tension.|トルジャムは静止しているときは半分しか見えません。蝶がばねの上にのっていて、一歩ごとに揺れます。その揺れの幅と速さがこの装身具のすべてです。ばねが強いと軽々しく、弱いと死んでしまいます。私たちは着用者の歩く速さを伺って強さを調整します。|颤簪静止时只展现一半。蝴蝶装在弹簧上，每走一步就颤动，颤动的幅度与速度就是这件饰品的全部。弹簧太硬显得轻浮，太软则毫无生气。我们会询问佩戴者的步速来调整力度。
+큰 것 {n} · 작은 것 {n} 세트. 쪽머리 기준으로 배치도를 함께 보냅니다. 항공 운송 시 스프링 보호 케이스에 별도 포장합니다.|Set of {n} large and {n} small. A placement guide for a chignon is included. For air shipping, springs are packed in a protective case.|大{n}・小{n}のセット。まとめ髪を基準にした配置図もお送りします。航空輸送時はばね保護ケースに別梱包します。|大{n}小{n}套装，附发髻佩戴示意图。空运时弹簧另装保护盒。
+쪽머리 뒤에 꽂는 장식. 매화·연화 {n}종.|An ornament worn behind the chignon. {n} designs: plum blossom and lotus.|まとめ髪の後ろに挿す飾り。梅・蓮の{n}種。|插在发髻后的饰品，梅花与莲花{n}款。
+가르마 위에 얹는 첩지. 개구리 형태의 전통 양식.|A cheopji placed on the hair parting, in the traditional frog shape.|分け目の上にのせるチョプチ。カエルの形の伝統様式。|置于发缝上的帖子，传统青蛙造型。
+세 개를 한 벌로 차는 삼작 노리개. 매듭장 이수자가 얽고 술은 명주실을 꼬아 만듭니다. 제작 {n}주.|A samjak norigae, three pieces worn as one set, knotted by a certified knot-master successor with tassels of twisted silk thread. {n} weeks.|三つを一組で下げるサムジャクノリゲ。メドゥプ匠の伝授者が組み、房は絹糸を撚って作ります。制作{n}週間。|三件一套佩戴的三作诺里盖，由绳结匠传承人编结，流苏以明绸丝线捻制。制作{n}周。
+“실 한 올이 끊기지 않는다”|"A single thread never breaks"|「一本の糸が途切れない」|“一根线不断”
+끊어지지 않는 실 한 올|A single unbroken thread|途切れない一本の糸|一根不断的线
+매듭에는 이음매가 없습니다. 실 한 올이 처음부터 끝까지 이어져 하나의 형태가 됩니다. 삼작 노리개는 그렇게 만든 매듭 셋을 한 벌로 찹니다. 옥·산호·은 — 세 재료가 각각 다른 뜻을 지니고, 세 개를 함께 차는 것은 그 뜻을 모두 지니겠다는 말입니다. 술은 명주실을 꼬아 만드는데, 걸을 때 흔들리는 속도까지 계산해 굵기를 정합니다.|A knot has no seams. A single thread runs from beginning to end to become one form. A samjak norigae is three such knots worn together. Jade, coral and silver each carry their own meaning, and wearing all three means holding every one of them. The tassels are twisted silk, their thickness set by how fast they should sway as you walk.|結びには継ぎ目がありません。一本の糸が最初から最後までつながり、ひとつの形になります。サムジャクノリゲはそうして作った結びを三つ一組で下げます。翡翠・珊瑚・銀――三つの素材はそれぞれ異なる意味を持ち、三つを共に下げるのはそのすべての意味を身につけるということです。房は絹糸を撚って作り、歩くときに揺れる速さまで計算して太さを決めます。|绳结没有接缝，一根线从头到尾相连成为一个形态。三作诺里盖就是把这样的三个绳结一起佩戴。玉、珊瑚、银各有寓意，三者同佩意味着拥有全部的寓意。流苏以明绸丝线捻成，连走路时摆动的速度都计算在内来决定粗细。
+매듭장 이수자가 얽고 감수합니다. 제작 {n}주. 술 길이는 착용자 키에 맞춰 조정하며, 한복이 아닌 드레스에 찰 경우 {n}cm 짧게 하는 것을 권합니다.|Knotted and supervised by a certified knot-master successor. {n} weeks. Tassel length is fitted to the wearer's height; when worn with a dress rather than hanbok, we recommend {n}cm shorter.|メドゥプ匠の伝授者が組み、監修します。制作{n}週間。房の長さは着用者の身長に合わせて調整し、韓服ではなくドレスに下げる場合は{n}cm短くすることをおすすめします。|由绳结匠传承人编结并监制，制作{n}周。流苏长度按佩戴者身高调整，若搭配礼服而非韩服，建议缩短{n}cm。
+단독으로 차는 노리개. 옥나비·박쥐·향낭 {n}종 중 선택.|A single norigae. Choose from {n} designs: jade butterfly, bat or scent pouch.|単独で下げるノリゲ。翡翠の蝶・コウモリ・香袋の{n}種から選択。|单件佩戴的诺里盖，玉蝴蝶、蝙蝠、香囊{n}款可选。
+향|Scent|香|香
+향을 넣는 주머니 노리개. 국화 자수를 손으로 놓습니다.|A pouch norigae for fragrance, hand-embroidered with chrysanthemums.|香を入れる巾着のノリゲ。菊の刺繍を手で施します。|可装香料的荷包诺里盖，手工菊花刺绣。
+먹색|Ink black|墨色|墨色
+도래매듭·생쪽매듭을 축소한 브로치. 현대 재킷에 어울리도록 크기를 줄였습니다.|A brooch of miniature dorae and saengjjok knots, sized down to suit modern jackets.|トレ結び・センチョク結びを小さくしたブローチ。現代のジャケットに合うようサイズを小さくしました。|缩小版团锦结与生雀结胸针，尺寸适合现代夹克。
+혼례용 도투락 댕기. 뒤로 길게 늘어뜨리는 형식. 금박 문양 손압.|A bridal doturak daenggi that hangs long down the back, hand-stamped with gold-leaf patterns.|婚礼用のトトゥラクテンギ。後ろに長く垂らす形式。金箔文様を手押し。|婚礼用道头落发带，长垂于背后，手工压印金箔纹样。
+어린이·신부 앞머리에 다는 배씨 댕기. 산호 구슬 장식.|A baessi daenggi worn at the front of a child's or bride's hair, with coral beads.|子ども・花嫁の前髪に付けるペッシテンギ。珊瑚玉飾り。|佩于儿童或新娘前额的梨籽发带，饰珊瑚珠。
+처녀 머리에 드리는 제비부리 댕기. 끝을 뾰족하게 접어 마감.|A swallow-beak daenggi for unmarried women's braids, folded to a point at the end.|未婚女性の髪に垂らすツバメのくちばしテンギ。先を尖らせて折り仕上げ。|未婚少女发辫用的燕嘴发带，末端折成尖角。
+입구를 오므리는 둥근 주머니. 오방색 매듭 끈으로 여밉니다. 축의금·예단 소품으로 쓰입니다.|A round drawstring pouch closed with a five-color knotted cord. Used for wedding gifts.|口をすぼめる丸い巾着。五方色の結び紐で閉じます。ご祝儀・結納の小物に使われます。|束口圆形荷包，以五方色绳结系合，用作礼金或聘礼小物。
+“오므리면 닫히고 펼치면 담긴다”|"Draw it in to close, open it to hold"|「すぼめれば閉じ、広げれば入る」|“收拢即合，展开即容”
+한지 미색|Hanji ivory|韓紙の生成り|韩纸米色
+주머니 없는 한복이 물건을 담던 방식|How pocketless hanbok carried things|ポケットのない韓服が物を入れた方法|没有口袋的韩服收纳物品的方式
+서늘한 미니멀|Cool minimalism|涼やかなミニマル|清冷极简
+두루주머니는 입구를 끈으로 오므리는 단순한 구조입니다. 그 단순함이 오래 살아남은 이유입니다. 오방색 끈을 쓰되 채도를 낮춰, 오늘의 옷 위에 얹어도 겉돌지 않게 했습니다. 축의금 봉투가 접히지 않는 크기로 잡았습니다.|A durumeoni is a simple pouch drawn shut with a cord, and that simplicity is why it has lasted. We use five-color cords in softer tones so it sits naturally with today's clothes, sized so a gift envelope fits without folding.|トゥルジュモニは口を紐ですぼめるシンプルな構造です。その単純さこそ長く生き残った理由です。五方色の紐を使いながら彩度を下げ、今の服に合わせても浮かないようにしました。ご祝儀袋が折れない大きさにしています。|圆囊是以绳收口的简单结构，正是这份简单让它流传至今。采用五方色绳但降低饱和度，搭配今天的衣服也不突兀。尺寸可容纳礼金信封而不必折叠。
+가로 {n} × 세로 {n}cm. 자수는 국화·매화 {n}종. 예단 포장용으로 대량 주문 시 색 지정 가능합니다.|{n} × {n}cm. {n} embroidery designs: chrysanthemum and plum blossom. Colors can be specified for bulk orders for wedding gifts.|横{n}×縦{n}cm。刺繍は菊・梅の{n}種。結納の包装用に大量注文の際は色指定が可能です。|宽{n}×高{n}cm，刺绣有菊花、梅花{n}款。作为聘礼包装大量订购时可指定颜色。
+양옆에 각이 진 귀주머니. 금박으로 수복 문자를 올렸습니다.|A gwijumeoni pouch with angled sides, stamped with the characters for longevity and fortune in gold leaf.|両脇に角のあるクィジュモニ。金箔で寿福の文字をあしらいました。|两侧有棱角的耳囊，以金箔饰寿福字样。
+조각보 기법으로 이은 보자기. 예단 포장과 선물 포장에 씁니다. 조각 배색은 매번 다릅니다.|A bojagi pieced in the jogakbo technique, for wrapping wedding and other gifts. The patch colors differ every time.|チョガッポの技法で継いだポジャギ。結納や贈り物の包装に。配色は毎回異なります。|以拼布技法拼成的包袱布，用于聘礼与礼品包装，每块配色都不同。
+가죽|Leather|革|皮革
+코와 뒤축에 꽃을 수놓은 전통 꽃신. 목형에 비단을 씌워 손으로 만듭니다. 사이즈 {n}–{n}|Traditional flower shoes embroidered at the toe and heel, made by hand by stretching silk over a wooden last. Sizes {n}–{n}|つま先とかかとに花を刺繍した伝統の花靴。木型に絹をかぶせて手作りします。サイズ{n}〜{n}|鞋头与鞋跟绣花的传统花鞋，在木楦上蒙丝绸手工制作。尺码{n}–{n}
+“코가 살아야 신이다”|"A shoe lives in its toe"|「つま先が生きてこそ靴」|“鞋头立起才是鞋”
+혼례 마당을 밟던 붉은 코|Red toes that crossed the wedding courtyard|婚礼の庭を歩いた赤いつま先|踏过婚礼庭院的红鞋尖
+화사한 축제|A bright celebration|華やかな祝祭|绚丽的庆典
+꽃신은 목형에 비단을 씌워 만듭니다. 앞코를 얼마나 올리느냐가 전부입니다. 낮으면 실내화가 되고 높으면 무대의상이 됩니다. 저희는 바닥에서 {n}cm를 기준으로 잡았습니다. 코와 뒤축의 모란은 손으로 놓는데, 한 켤레에 이틀이 걸립니다.|Flower shoes are made by stretching silk over a wooden last. How high the toe rises is everything: too low and it's a slipper, too high and it's a costume. Our standard is {n}cm off the floor. The peonies on the toe and heel are embroidered by hand, two days per pair.|花靴は木型に絹をかぶせて作ります。つま先をどれだけ上げるかがすべてです。低ければ室内履きに、高ければ舞台衣装になります。私たちは床から{n}cmを基準にしました。つま先とかかとの牡丹は手で刺繍し、一足に二日かかります。|花鞋是在木楦上蒙丝绸制成的，鞋头翘多高就是一切：太低成了拖鞋，太高成了戏服。我们以离地{n}cm为标准。鞋头与鞋跟的牡丹为手工刺绣，一双需两天。
+사이즈 {n}–{n} {n}mm 단위. 발볼이 넓으신 분은 한 사이즈 크게 권합니다. 실외 착용 시 바닥 고무창을 덧대 드립니다.|Sizes {n}–{n} in {n}mm steps. For wide feet, we recommend one size up. For outdoor wear, we add a rubber sole.|サイズ{n}〜{n}、{n}mm単位。足幅が広い方はワンサイズ大きめをおすすめします。屋外で履く場合はゴム底を付けます。|尺码{n}–{n}，以{n}mm为单位。脚宽者建议大一码。户外穿着可加贴橡胶鞋底。
+구름무늬를 올린 운혜. 여성 예복용 신발.|Unhye shoes with cloud patterns, for women's formalwear.|雲文様をあしらったウネ。女性の礼服用の靴。|饰云纹的云鞋，女性礼服用鞋。
+광목|Cotton broadcloth|木綿|粗棉布
+전통 버선 {n}켤레 세트. 볼과 코의 곡선을 유지하되 신축 밴드를 넣었습니다.|Set of {n} pairs of traditional beoseon socks, keeping the curved toe with an added stretch band.|伝統のポソン{n}足セット。甲とつま先の曲線を保ちつつ伸縮バンドを入れました。|传统布袜{n}双套装，保留脚面与鞋尖曲线，加入弹力带。
+한지|Hanji paper|韓紙|韩纸
+옻칠|Lacquer|漆塗り|漆
+대나무를 겹쳐 만든 합죽선. 한지에 난초를 그려 넣습니다. 선추 별도.|A hapjukseon folding fan of layered bamboo, with orchids painted on hanji. Tassel sold separately.|竹を重ねて作った合竹扇。韓紙に蘭を描きます。扇子飾りは別売り。|以竹片叠合的合竹扇，韩纸上绘兰花。扇坠另售。
+부채 끝에 다는 장식 매듭. 옥 또는 호박 구슬.|A decorative knot for the end of a fan, with a jade or amber bead.|扇子の先に付ける飾り結び。翡翠または琥珀の玉。|系在扇尾的装饰绳结，配玉或琥珀珠。
+두 짝이 한 벌인 가락지. 혼인한 여성의 상징. 안쪽에 각인 가능.|Garakji rings, always a pair: the symbol of a married woman. Can be engraved inside.|二つで一組のカラクチ。既婚女性の象徴。内側に刻印可能。|两枚一对的对戒，已婚女性的象征，内侧可刻字。
+“두 짝이라야 한 벌”|"Only a pair makes a set"|「二つでこそ一組」|“两枚才成一对”
+태극문|Taegeuk motif|太極文|太极纹
+천체|Celestial|天体|天体
+자연문|Nature motif|自然文|自然纹
+흑|Black|黒|黑
+음과 양의 순환. 조화와 균형.|The cycle of yin and yang. Harmony and balance.|陰と陽の循環。調和と均衡。|阴阳循环，和谐与平衡。
+두 곡선의 분할. 단순하고 강한 상징.|A division by two curves. A simple, strong symbol.|二つの曲線による分割。シンプルで力強い象徴。|两条曲线的分割，简洁有力的象征。
+두 짝이 부딪히던 소리|The sound of two rings touching|二つが触れ合う音|两枚相碰的声音
+가락지는 반드시 두 짝입니다. 한 짝은 반지라 부르고 두 짝이라야 가락지입니다. 혼인한 여성만 낄 수 있었던 이유가 거기 있습니다. 안쪽 면은 평평하게, 바깥은 미세하게 둥글려 두 짝이 겹칠 때 소리가 나지 않게 했습니다.|Garakji always come in pairs. One alone is just a ring; only two make a garakji, which is why only married women wore them. The inside is flat and the outside gently rounded, so the two don't click when stacked.|カラクチは必ず二つです。一つなら指輪と呼び、二つでこそカラクチです。既婚女性だけがはめられた理由がそこにあります。内側は平らに、外側はわずかに丸め、二つを重ねても音がしないようにしました。|对戒一定是两枚。一枚只叫戒指，两枚才是对戒，这也是只有已婚女性才能佩戴的原因。内侧平整，外侧微圆，两枚相叠时不会发出声响。
+호수 {n}–{n} 안쪽 각인 가능(한글·한자·영문 최대 {n}자). 은은 변색되므로 세척포를 동봉합니다.|Sizes {n}–{n}. Inside engraving available (Korean, Chinese characters or English, up to {n} characters). Silver tarnishes, so a polishing cloth is included.|号数{n}〜{n}。内側刻印可能（ハングル・漢字・英字最大{n}文字）。銀は変色するため、クリーニングクロスを同封します。|戒圈{n}–{n}号，内侧可刻字（韩文、汉字、英文最多{n}字）。银会变色，附赠擦银布。
+자개를 상감한 반지. 각도에 따라 색이 변합니다.|A ring inlaid with mother-of-pearl that changes color with the angle.|螺鈿を象嵌した指輪。角度によって色が変わります。|镶嵌螺钿的戒指，颜色随角度变化。
+노방 이음|Pieced nobang|ノバン継ぎ|生绢拼接
+조각보 이음을 앞판 전체에 적용한 재킷. 저고리 배래선을 살렸습니다. 일상 착용 가능.|A jacket with jogakbo piecing across the front, keeping the curved jeogori sleeve line. For everyday wear.|チョガッポの継ぎを前身頃全体に施したジャケット。チョゴリの袖下のラインを生かしました。普段使い可能。|前片满布拼布拼接的夹克，保留赤古里的袖线，日常可穿。
+코튼 린넨|Cotton linen|コットンリネン|棉麻
+철릭의 허리 주름을 그대로 옮긴 원피스. 고름 대신 벨트로 여밉니다.|A dress that carries over the waist pleats of the cheollik robe, fastened with a belt instead of goreum ties.|チョルリクの腰のひだをそのまま移したワンピース。コルムの代わりにベルトで留めます。|沿用帖里腰部褶裥的连衣裙，以腰带代替衣带系合。
+울|Wool|ウール|羊毛
+명주 안감|Myeongju silk lining|紬の裏地|明绸里料
+관복 단령의 둥근 깃을 살린 코트. 겨울 예식 겉옷.|A coat with the round collar of the dallyeong official robe. Outerwear for winter ceremonies.|官服の団領の丸い襟を生かしたコート。冬の式典用の上着。|保留官服团领圆领的外套，冬季婚礼外衣。
+소매 없는 배자. 드레스나 셔츠 위에 겹쳐 입습니다.|A sleeveless baeja vest, layered over a dress or shirt.|袖のないペジャ。ドレスやシャツの上に重ねて着ます。|无袖褙子，可叠穿在礼服或衬衫外。
+실크 노방|Silk nobang|シルクノバン|真丝生绢
+고름 매듭만 남긴 블라우스. 저고리 깃 구조를 유지했습니다.|A blouse that keeps only the goreum knot, with the jeogori collar structure.|コルムの結びだけを残したブラウス。チョゴリの襟の構造を保ちました。|只保留衣带结的衬衫，延续赤古里领口结构。
+가슴 말기를 허리로 내린 치마. 주름 방향은 전통 그대로.|A skirt with the chest band lowered to the waist; the pleats keep their traditional direction.|胸の帯を腰まで下ろしたチマ。ひだの向きは伝統どおり。|把胸带降至腰部的裙子，褶裥方向保持传统。
+비즈 튤|Beaded tulle|ビーズチュール|钉珠网纱
+오프화이트|Off-white|オフホワイト|米白
+오간자|Organza|オーガンジー|欧根纱
+퓨어 화이트|Pure white|ピュアホワイト|纯白
+알랑송|Alençon lace|アランソンレース|阿朗松蕾丝
+아이보리|Ivory|アイボリー|象牙白
+크레이프|Crepe|クレープ|绉纱
+샹티이 레이스|Chantilly lace|シャンティイレース|尚蒂伊蕾丝
+라이트 샴페인|Light champagne|ライトシャンパン|浅香槟
+{n}초|{n} sec|{n}秒|{n}秒
+상담 안내|Ask at consultation|ご相談時にご案内|咨询时说明
+웨딩드레스 셀렉트|Wedding dress select|ウェディングドレスセレクト|婚纱精选
+제안용 데모|Proposal demo|提案用デモ|提案演示
+품번|Style no.|品番|款号
+청|Blue|青|青
+Obang Lip {n} 청|Obang Lip {n} Blue|Obang Lip {n} 青|Obang Lip {n} 青
+Obang Lip {n} 적|Obang Lip {n} Red|Obang Lip {n} 赤|Obang Lip {n} 赤
+Obang Lip {n} 황|Obang Lip {n} Yellow|Obang Lip {n} 黄|Obang Lip {n} 黄
+실크 미카도 위에 프렌치 샹티이 레이스를 겹친 A라인.|An A-line of French Chantilly lace layered over silk mikado.|シルクミカドにフレンチシャンティイレースを重ねたAライン。|真丝米卡多上叠法国尚蒂伊蕾丝的A字裙。
+등 라인은 {n}개 코버드 버튼으로 마감하고 트레인은 탈착식입니다.|The back closes with {n} covered buttons, and the train is detachable.|背中は{n}個のくるみボタンで仕上げ、トレーンは取り外し式です。|背部以{n}颗包扣收尾，拖尾可拆卸。
+“구조는 최소로, 장식은 한 겹만”|"Minimal structure, a single layer of ornament"|「構造は最小に、装飾は一層だけ」|“结构极简，装饰只留一层”
+마스크 {n}종.|{n} masks.|マスク{n}種。|面膜{n}款。
+웨딩 {n}주 프로그램.|A {n}-week wedding program.|ウェディング{n}週間プログラム。|婚礼{n}周护理方案。
+인스타그램 @czacc_official 릴스로 보는 룩이에요.|A look you can watch on Instagram reels at @czacc_official.|Instagram @czacc_official のリールで見られるルックです。|可在Instagram @czacc_official 的短视频中观看的造型。
+인스타그램 @roserosa.wedding 릴스로 보는 룩이에요.|A look you can watch on Instagram reels at @roserosa.wedding.|Instagram @roserosa.wedding のリールで見られるルックです。|可在Instagram @roserosa.wedding 的短视频中观看的造型。
+소재 · 실루엣 · 사이즈는 피팅 상담에서 안내해 드려요.|We'll walk you through fabric, silhouette and sizing at your fitting consultation.|素材・シルエット・サイズはフィッティング相談でご案内します。|面料、廓形与尺码将在试穿咨询时为您说明。
+사이즈는 피팅 상담에서 안내해 드려요.|Sizing is explained at your fitting consultation.|サイズはフィッティング相談でご案内します。|尺码将在试穿咨询时说明。
+새 컬렉션.|The new collection.|新コレクション。|全新系列。
+가벼운 오간자 레이어와 시스루 네크라인으로 요즘 신부들이 찾는 산뜻한 실루엣을 담았습니다.|Light organza layers and a sheer neckline give the fresh silhouette today's brides look for.|軽やかなオーガンジーのレイヤーとシースルーのネックラインで、今の花嫁が求める爽やかなシルエットに仕上げました。|轻盈的欧根纱层次与透视领口，呈现当下新娘喜爱的清新廓形。
+장식을 모두 덜어 낸 미니멀 클래식.|A minimal classic with every ornament removed.|装飾をすべて削ぎ落としたミニマルクラシック。|去除一切装饰的极简经典。
+실크 새틴의 광택과 정확한 재단만으로 완성했습니다.|Finished with nothing but the sheen of silk satin and precise tailoring.|シルクサテンの光沢と正確な裁断だけで完成させました。|仅凭真丝缎的光泽与精准剪裁完成。
+우아한 순백.|Graceful pure white.|優雅な純白。|优雅纯白。
+튤을 겹겹이 쌓아 볼륨을 만들고 바디스는 단정하게 정리했습니다.|Layer upon layer of tulle builds the volume, while the bodice stays clean and neat.|チュールを幾重にも重ねてボリュームを出し、ボディスはすっきりとまとめました。|层层网纱堆出蓬度，上身则简洁利落。
+꿈결 같은 빛.|A dreamlike glow.|夢のような光。|梦幻般的光芒。
+스커트 전체에 흩어진 비즈가 움직일 때마다 반짝입니다.|Beads scattered across the skirt sparkle with every movement.|スカート全体に散りばめたビーズが動くたびにきらめきます。|散落裙身的珠饰随每个动作闪烁。
+빛을 머금은 드레스.|A dress that holds the light.|光をまとうドレス。|蕴含光芒的礼服。
+촘촘한 비즈 튤이 조명을 받아 온몸으로 빛납니다.|Densely beaded tulle catches the lights and makes the whole dress shine.|密なビーズチュールが照明を受けて全身で輝きます。|细密的珠绣网纱在灯光下通身闪耀。
+은혜의 이슬.|Dew of grace.|恵みの露。|恩典之露。
+오간자 위에 맺힌 이슬처럼 작은 비즈를 놓은 A라인입니다.|An A-line with tiny beads set like dewdrops on organza.|オーガンジーに結んだ露のように小さなビーズを置いたAラインです。|在欧根纱上点缀如露珠般细小珠饰的A字裙。
+A라인 실루엣에 비즈 튤.|An A-line silhouette in beaded tulle.|Aラインシルエットにビーズチュール。|A字廓形搭配珠绣网纱。
+바디스 전체를 덮는 핸드 비즈가 조명 아래에서 은은하게 반짝입니다.|Hand beading across the whole bodice glimmers softly under the lights.|ボディス全体を覆うハンドビーズが照明の下でほのかにきらめきます。|覆盖整个上身的手工珠饰在灯光下柔和闪烁。
+하우스 웨딩에 특히 잘 어울립니다.|Especially lovely for house weddings.|ハウスウェディングに特によく似合います。|尤其适合小型宅邸婚礼。
+튤을 여러 겹 쌓아 구름처럼 부푼 벨라인입니다.|A ball gown of many tulle layers, billowing like a cloud.|チュールを何層も重ね、雲のようにふくらんだベルラインです。|多层网纱堆叠、如云朵般蓬起的蓬蓬裙。
+코르셋 바디스로 허리선을 또렷하게 잡았습니다.|A corset bodice defines the waistline.|コルセットボディスでウエストラインをくっきりと見せました。|束腰上身勾勒出清晰腰线。
+은은한 샴페인 톤의 실크 새틴 머메이드입니다.|A silk satin mermaid in a soft champagne tone.|ほのかなシャンパントーンのシルクサテンのマーメイドです。|柔和香槟色调的真丝缎鱼尾裙。
+장식을 덜어 내고 재단으로 몸선을 살렸습니다.|Ornament is pared back so the tailoring shapes the figure.|装飾を省き、裁断でボディラインを生かしました。|减去装饰，以剪裁勾勒身形。
+몸선을 따라 떨어지는 머메이드 라인에 잔잔한 비즈 튤을 겹쳤습니다.|A mermaid line that follows the body, layered with delicate beaded tulle.|体のラインに沿って落ちるマーメイドラインに、繊細なビーズチュールを重ねました。|沿身形垂落的鱼尾线条，叠以细腻珠绣网纱。
+무릎 아래에서 풍성하게 퍼지는 트레인이 입장 동선을 길게 만들어 줍니다.|The train flares fully below the knee, lengthening your walk down the aisle.|膝下から豊かに広がるトレーンが入場の動線を長く見せます。|膝下丰盈展开的拖尾，让入场的身影更加修长。
+샹티이 레이스를 바디스에 얹은 A라인입니다.|An A-line with Chantilly lace over the bodice.|シャンティイレースをボディスにのせたAラインです。|上身覆尚蒂伊蕾丝的A字裙。
+어깨 라인을 부드럽게 감싸 하우스 웨딩과 채플 웨딩에 모두 어울립니다.|It softly wraps the shoulders, suiting both house and chapel weddings.|肩のラインをやわらかく包み、ハウスウェディングにもチャペルウェディングにも似合います。|柔和包覆肩线，宅邸婚礼与教堂婚礼皆宜。
+탄탄한 실크 미카도로 볼륨을 세운 벨라인입니다.|A ball gown whose volume stands on firm silk mikado.|張りのあるシルクミカドでボリュームを立たせたベルラインです。|以挺括真丝米卡多撑起蓬度的蓬蓬裙。
+장식 없이 원단의 광택과 구조로 완성한 드레스입니다.|A dress completed by the fabric's sheen and structure alone, without ornament.|装飾なしで、生地の光沢と構造だけで完成させたドレスです。|不加装饰，仅以面料光泽与结构完成的礼服。
+겹겹이 쌓은 오간자가 가볍게 흔들리는 A라인입니다.|An A-line of layered organza that sways lightly.|重ねたオーガンジーが軽やかに揺れるAラインです。|层叠欧根纱轻盈摇曳的A字裙。
+야외 촬영에서 바람을 받을 때 가장 아름답습니다.|Most beautiful in the wind at an outdoor shoot.|屋外撮影で風を受けたときが最も美しいドレスです。|户外拍摄迎风时最为动人。
+알랑송 레이스를 전면에 배치한 머메이드입니다.|A mermaid covered in Alençon lace.|アランソンレースを全面に配したマーメイドです。|满布阿朗松蕾丝的鱼尾裙。
+등판 버튼 라인과 레이스 트레인이 뒷모습을 완성합니다.|A row of back buttons and a lace train complete the back view.|背中のボタンラインとレーストレーンが後ろ姿を完成させます。|背部纽扣线与蕾丝拖尾成就背影之美。
+블랙 라벨의 시작.|The opening piece of the Black Label.|ブラックレーベルの始まり。|黑标系列的开篇。
+전면 핸드 비즈와 대성당 길이의 트레인이 대형 홀의 조명을 받도록 설계했습니다.|All-over hand beading and a cathedral-length train, designed for the lights of a grand hall.|全面のハンドビーズとカテドラル丈のトレーンが、大きなホールの照明に映えるよう設計しました。|满身手工珠饰与教堂长度拖尾，为大型宴会厅的灯光而设计。
+알랑송 레이스와 비즈를 손으로 이어 붙인 A라인입니다.|An A-line with Alençon lace and beads joined by hand.|アランソンレースとビーズを手で縫い付けたAラインです。|手工拼缀阿朗松蕾丝与珠饰的A字裙。
+가까이서 볼수록 디테일이 드러납니다.|The closer you look, the more detail appears.|近くで見るほどディテールが見えてきます。|越近看，细节越显。
+몸에 꼭 맞는 머메이드에 스팽글과 비즈를 촘촘히 놓았습니다.|A close-fitting mermaid densely set with sequins and beads.|体にぴったり沿うマーメイドに、スパンコールとビーズを密に施しました。|贴身鱼尾裙上密布亮片与珠饰。
+본식 입장에서 가장 많이 선택되는 라인입니다.|Our most-chosen line for the ceremony entrance.|挙式の入場で最も多く選ばれるラインです。|婚礼入场时最常被选择的系列。
+실크 미카도의 단단한 볼륨과 오프숄더 네크라인.|The firm volume of silk mikado with an off-shoulder neckline.|シルクミカドのしっかりしたボリュームとオフショルダーのネックライン。|真丝米卡多的挺括蓬度配一字肩领口。
+클래식한 호텔 웨딩을 위한 드레스입니다.|A dress for a classic hotel wedding.|クラシックなホテルウェディングのためのドレスです。|为经典酒店婚礼而作的礼服。
+샹티이 레이스 슬리브가 팔을 감싸는 A라인입니다.|An A-line with Chantilly lace sleeves wrapping the arms.|シャンティイレースのスリーブが腕を包むAラインです。|尚蒂伊蕾丝长袖包覆手臂的A字裙。
+롱 슬리브로 겨울 예식에도 잘 맞습니다.|Long sleeves make it right for winter ceremonies too.|ロングスリーブで冬の挙式にもよく合います。|长袖设计，也适合冬季婚礼。
+풍성한 튤 스커트 위에 플라워 아플리케를 흩뿌렸습니다.|Flower appliqués scattered over a full tulle skirt.|ボリュームのあるチュールスカートにフラワーアップリケを散りばめました。|蓬松网纱裙上点缀花朵贴饰。
+로맨틱한 무드를 원하는 신부를 위한 드레스입니다.|A dress for the bride who wants a romantic mood.|ロマンティックな雰囲気を望む花嫁のためのドレスです。|为向往浪漫氛围的新娘而作。
+매끈한 크레이프 원단의 미니멀 머메이드입니다.|A minimal mermaid in smooth crepe.|なめらかなクレープ生地のミニマルなマーメイドです。|顺滑绉纱面料的极简鱼尾裙。
+백리스 라인으로 뒷모습에 포인트를 주었습니다.|A backless line puts the accent on the back.|バックレスラインで後ろ姿にポイントを置きました。|露背线条为背影增添亮点。
+샴페인 톤 안감 위에 비즈 튤을 겹쳐 빛에 따라 색이 달라 보입니다.|Beaded tulle over a champagne lining shifts color with the light.|シャンパントーンの裏地にビーズチュールを重ね、光によって色が変わって見えます。|香槟色内衬上叠珠绣网纱，颜色随光线变化。
+저녁 예식에 잘 어울립니다.|Lovely for evening ceremonies.|夜の挙式によく似合います。|适合傍晚婚礼。
+블랙 라벨의 마지막.|The closing piece of the Black Label.|ブラックレーベルの締めくくり。|黑标系列的终章。
+알랑송 레이스 바디스와 긴 트레인으로 가장 격식 있는 예식을 위해 만들었습니다.|An Alençon lace bodice and long train, made for the most formal ceremonies.|アランソンレースのボディスと長いトレーンで、最も格式ある挙式のために作りました。|阿朗松蕾丝上身配长拖尾，为最隆重的婚礼而作。

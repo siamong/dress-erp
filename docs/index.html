@@ -11509,8 +11509,11 @@ function mfrAdd(id, files){ var r = mfReq(id); if(!r) return; mfrUp(files, funct
       images:img ? [{src:img, role:'front'}] : [], videos:d.reel ? [{plat:'Instagram', dur:30, url:'https://www.instagram.com/reel/'+d.reel+'/'}] : [], spec:[], erp:b, erpId:d.id}; }
   /* 사진이 없으면 ERP 드레스 그림(SVG)을 대신 보냄 */
   function svgOf(d){ try{ var v = typeof dressSVG==='function' ? String(dressSVG(d)||'') : ''; if(!/^<svg/.test(v.trim())) return ''; if(!/xmlns=/.test(v)) v = v.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'); return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(v); }catch(e){ return ''; } }
-  function imgOf(d){ if(d.img && /^https?:/.test(d.img)) return Promise.resolve(d.img); var c = typeof coverOf==='function' ? coverOf(d) : null; if(!c || typeof PH==='undefined') return Promise.resolve(svgOf(d));
-    return PH.get(c.id).then(function(r){ return r ? (r.t||r.f||svgOf(d)) : svgOf(d); }, function(){ return svgOf(d); }); }
+  /* 사진이 없고 인스타 릴스가 있으면 릴스 표지 사진 */
+  function IG(c){ return 'https://www.instagram.com/p/'+c+'/media/?size=l'; }
+  function imgOf(d){ if(d.img && /^https?:/.test(d.img)) return Promise.resolve(d.img); var c = typeof coverOf==='function' ? coverOf(d) : null; if(!c || typeof PH==='undefined') return Promise.resolve(d.reel ? IG(d.reel) : svgOf(d));
+    var fb = function(){ return d.reel ? IG(d.reel) : svgOf(d); };
+    return PH.get(c.id).then(function(r){ return r ? (r.t||r.f||fb()) : fb(); }, fb); }
   function pubList(){ var z = ipDB(); return (DB.dresses||[]).filter(function(d){ return live(d) && z.items[d.id] && z.items[d.id].pub; }); }
   function readJ(k){ try{ return JSON.parse(localStorage.getItem(k)||'{}') || {}; }catch(e){ return {}; } }
   /* 이뽀 관리자 쪽: 수수료율 · 반영 상태 (ippo-core.js 의 ver() 와 같은 계산) */

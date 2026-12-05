@@ -18,14 +18,21 @@ window.IPPOC = (function(){
     if(!a.rate){ /* 처음: 기본 상품(제안용 데모)은 반영된 상태로 시작 */
       a = {rate:{}, house:{}, ok:{}, rej:{}, log:[]}; BR.forEach(function(b){ a.rate[b] = RATE; a.house[b] = 'active';
         ((fb[b] || {}).products || []).forEach(function(p){ a.ok[p.id] = {v:ver(p), at:'기본', snap:p}; }); });
-      writeJ(ADMIN, a); }
+      a.fb = fbVer(fb); writeJ(ADMIN, a); }
     a.rate = a.rate || {}; a.house = a.house || {}; a.ok = a.ok || {}; a.rej = a.rej || {}; a.log = a.log || [];
+    /* 기본 상품이 바뀌면(새 컬렉션 등) 이 브라우저에도 다시 맞춤: 관리자가 직접 처리한 상품 · 반려한 상품은 그대로 */
+    var fv = fbVer(fb); if(a.fb !== fv){ var keep = {};
+      BR.forEach(function(b){ ((fb[b] || {}).products || []).forEach(function(p){ keep[p.id] = 1; var o = a.ok[p.id];
+        if(!a.rej[p.id] && (!o || o.at === '기본')) a.ok[p.id] = {v:ver(p), at:'기본', snap:p}; }); });
+      Object.keys(a.ok).forEach(function(id){ if(a.ok[id].at === '기본' && !keep[id]) delete a.ok[id]; });
+      a.fb = fv; writeJ(ADMIN, a); }
     BR.forEach(function(b){ if(a.rate[b] == null || a.rate[b] < MIN || a.rate[b] > MAX) a.rate[b] = RATE; if(!a.house[b]) a.house[b] = 'active'; }); return a; }
+  function fbVer(fb){ var h = 5381, x = JSON.stringify(fb || {}); for(var i = 0; i < x.length; i++) h = ((h << 5) + h + x.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
   function feed(){ var f = readJ(FEED), fb = window.IPPO_FALLBACK || {}; BR.forEach(function(b){ if(!f[b] && fb[b]) f[b] = fb[b]; }); return f; }
   /* 상품 하나의 상태: ok(반영됨) · new(신규 검토) · chg(변경 검토) · rej(반려) · off(ERP에서 내림) */
   function state(a, p){ var v = ver(p), o = a.ok[p.id], r = a.rej[p.id];
     if(r && r.v === v) return 'rej'; if(o && o.v === v) return 'ok'; return o ? 'chg' : 'new'; }
   function pending(a, f){ var L = []; BR.forEach(function(b){ ((f[b] || {}).products || []).forEach(function(p){ var s = state(a, p); if(s === 'new' || s === 'chg') L.push({b:b, p:p, s:s}); }); }); return L; }
   function now(){ var d = new Date(), z = function(n){ return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
-  return {MIN:MIN, MAX:MAX, RATE:RATE, FEED:FEED, ADMIN:ADMIN, INBOX:INBOX, BR:BR, NAME:NAME, readJ:readJ, writeJ:writeJ, ver:ver, admin:admin, feed:feed, state:state, pending:pending, now:now};
+  return {fbVer:fbVer, MIN:MIN, MAX:MAX, RATE:RATE, FEED:FEED, ADMIN:ADMIN, INBOX:INBOX, BR:BR, NAME:NAME, readJ:readJ, writeJ:writeJ, ver:ver, admin:admin, feed:feed, state:state, pending:pending, now:now};
 })();

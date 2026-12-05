@@ -128,7 +128,7 @@ Object.keys(BRAND).forEach(k => { const B = BRAND[k];
 (function(){ let h = read('prod/ippo.html'); const fb = fs.existsSync(path.join(ROOT, 'prod/ippo-fallback.json')) ? read('prod/ippo-fallback.json') : '{}';
   const cs = h.indexOf('>', h.indexOf('<meta charset')) + 1; must(cs > 0, 'ippo charset'); h = h.slice(0, cs) + '\n<meta name="robots" content="noindex,nofollow,noarchive">\n' + h.slice(cs);
   const b = h.lastIndexOf('</body>'); must(b > 0, 'ippo body');
-  h = h.slice(0, b) + script('window.IPPO_FALLBACK = ' + fb.trim() + ';\n' + read('prod/ippo-core.js') + '\n' + read('prod/ippo-bridge.js')) + h.slice(b);
+  h = h.slice(0, b) + script('window.IPPO_FALLBACK = ' + fb.trim() + ';\n' + read('prod/ippo-core.js') + '\n' + read('prod/ippo-bridge.js') + '\nwindow.IPPO_I18N = ' + JSON.stringify(read('prod/ippo-i18n.txt')) + ';\n' + read('prod/ippo-i18n.js')) + h.slice(b);
   h = h.slice(0, h.lastIndexOf('</body>')) + script(BAR + "\nD7BAR('ippo', '../', 'static');") + h.slice(h.lastIndexOf('</body>'));
   must(!/ARIRANG|아리랑/i.test(h), 'ippo arirang'); DEVF['ippo/index.html'] = h;
   /* 이뽀 관리자: 하우스 상품 반영 · 수수료율 · 주문 정산 */

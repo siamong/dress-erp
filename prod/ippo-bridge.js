@@ -21,7 +21,8 @@
     var sig = JSON.stringify([C.BR.map(function(b){ return (f[b] || {}).at; }), a.rate, a.house, Object.keys(a.ok).map(function(k){ return k + a.ok[k].v; })]);
     var had = DB.designers.some(function(d){ return /^erp-/.test(d.id) && d._m === SIG; }), add = [];
     C.BR.forEach(function(b){ var x = f[b]; if(!x || !x.designer) return; var did = 'erp-' + b, live = {}, keep = {};
-      (x.products || []).forEach(function(p){ live[p.id] = 1; });
+      /* ERP가 올린 상품 + 기본(하우스 공개 컬렉션) 상품 */
+      (x.products || []).concat(((window.IPPO_FALLBACK || {})[b] || {}).products || []).forEach(function(p){ live[p.id] = 1; });
       DB.designers = DB.designers.filter(function(d){ return d.id !== did; });
       var dd = dDef(cp(x.designer)); dd._m = sig; dd.rate = a.rate[b]; if(a.house[b] === 'hidden') dd.status = 'hidden'; add.push(dd);
       Object.keys(a.ok).forEach(function(id){ var o = a.ok[id]; if(!o.snap || o.snap.did !== did) return; keep[id] = 1;
