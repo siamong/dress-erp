@@ -36,7 +36,7 @@ function build(kind, env){
   // 3) 모든 스크립트 뒤 덮어쓰기
   const b = h.lastIndexOf('</body>'); must(b > 0, 'body end');
   h = h.slice(0, b) + script('window.D7POST && window.D7POST();') + (env === 'dev' ? script(BAR + (kind === 'public' ? "\nD7BAR('be-home', './', 'fixed');" : "\nD7BAR('be-erp', '../', 'adbar');"))
-    : kind === 'public' ? script(BAR + "\nD7BAR('be-home', './', 'fixed', " + JSON.stringify({be:['./', './#/reserve', 'https://' + cfg.sites.admin + '/', 'https://' + cfg.sites.admin + '/?as=mk'], sj:['https://' + cfg.sites.dev + '/sijak/', 'https://' + cfg.sites.dev + '/sijak/#/reserve', 'https://' + cfg.sites.dev + '/sijak/admin/', 'https://' + cfg.sites.dev + '/sijak/admin/#/maker/login'], rr:['https://' + cfg.sites.dev + '/roserosa/', 'https://' + cfg.sites.dev + '/roserosa/#/reserve', 'https://' + cfg.sites.dev + '/roserosa/admin/', 'https://' + cfg.sites.dev + '/roserosa/admin/#/maker/login']}) + ");") : '') + h.slice(b);
+    : kind === 'public' ? script(BAR + "\nD7BAR('be-home', './', 'fixed', " + JSON.stringify({ippo:'https://' + cfg.sites.dev + '/ippo/', be:['./', './#/reserve', 'https://' + cfg.sites.admin + '/', 'https://' + cfg.sites.admin + '/?as=mk'], sj:['https://' + cfg.sites.dev + '/sijak/', 'https://' + cfg.sites.dev + '/sijak/#/reserve', 'https://' + cfg.sites.dev + '/sijak/admin/', 'https://' + cfg.sites.dev + '/sijak/admin/#/maker/login'], rr:['https://' + cfg.sites.dev + '/roserosa/', 'https://' + cfg.sites.dev + '/roserosa/#/reserve', 'https://' + cfg.sites.dev + '/roserosa/admin/', 'https://' + cfg.sites.dev + '/roserosa/admin/#/maker/login']}) + ");") : '') + h.slice(b);
 
   // 4) 보안 메타
   const host = new URL(cfg.url).host;
@@ -101,7 +101,7 @@ const BRAND = {
   sj:{dir:'sijak', t:s => s, key:'SIJAK_DEMO_V1', bc:'sijak-demo', wish:'sijak_wish', name:'시작바이이명순', home:'prod/sijak.html', media:'prod/sijak-media'},
   rr:{dir:'roserosa', t:rrT, key:'ROSEROSA_DEMO_V1', bc:'roserosa-demo', wish:'roserosa_wish', name:'로즈로사', home:'prod/roserosa.html', media:'prod/roserosa-media'}};
 function demoErp(k){ const B = BRAND[k]; let h = build('admin', 'dev'); const i = h.indexOf('<script'); must(i > 0, 'first script');
-  h = h.slice(0, i) + script(B.t(SJC + '\n' + SJERP)) + h.slice(i);
+  h = h.slice(0, i) + script("window.IPPO_BRAND = '" + k + "';") + script(B.t(SJC + '\n' + SJERP)) + h.slice(i);
   must(h.split('"sitePath":"/"').length === 2, k + ' sitePath'); h = h.replace('"sitePath":"/"', '"sitePath":"../"');   // ERP 의 홈페이지 · 웹 예약 버튼 → 그 브랜드 홈페이지 데모
   must(h.split("D7BAR('be-erp', '../', 'adbar')").length === 2, k + ' bar'); h = h.replace("D7BAR('be-erp', '../', 'adbar')", "D7BAR('" + k + "-erp', '../../', 'adbar')");
   return h.replace(/<title>[^<]*<\/title>/, '<title>[제안용 데모] ' + B.name + ' ERP</title>'); }
@@ -123,4 +123,12 @@ Object.keys(BRAND).forEach(k => { const B = BRAND[k];
   // 데모 영상: prod/<브랜드>-media/ 에 넣은 파일(예: hero.mp4)을 <브랜드>/media/ 로 복사
   const M = path.join(ROOT, B.media);
   if(fs.existsSync(M)) fs.readdirSync(M).filter(f => /\.(mp4|webm|jpg|png)$/i.test(f)).forEach(f => { DEVF[B.dir + '/media/' + f] = fs.readFileSync(path.join(M, f)); }); });
+/* IPPO 글로벌 사이트(K-DESIGNHUB): ERP 세 곳이 디자이너 하우스로 들어감(같은 주소 저장 칸 IPPO_FEED_V1 · IPPO_INBOX_V1)
+   * 아직 연동 안 된 브랜드는 prod/ippo-fallback.json 기본값으로 */
+(function(){ let h = read('prod/ippo.html'); const fb = fs.existsSync(path.join(ROOT, 'prod/ippo-fallback.json')) ? read('prod/ippo-fallback.json') : '{}';
+  const cs = h.indexOf('>', h.indexOf('<meta charset')) + 1; must(cs > 0, 'ippo charset'); h = h.slice(0, cs) + '\n<meta name="robots" content="noindex,nofollow,noarchive">\n' + h.slice(cs);
+  const b = h.lastIndexOf('</body>'); must(b > 0, 'ippo body');
+  h = h.slice(0, b) + script('window.IPPO_FALLBACK = ' + fb.trim() + ';\n' + read('prod/ippo-bridge.js')) + h.slice(b);
+  h = h.slice(0, h.lastIndexOf('</body>')) + script(BAR + "\nD7BAR('ippo', '../', 'static');") + h.slice(h.lastIndexOf('</body>'));
+  must(!/ARIRANG|아리랑/i.test(h), 'ippo arirang'); DEVF['ippo/index.html'] = h; })();
 site(path.join(ROOT, 'dist/dev'), S.dev, DEVF, 'User-agent: *\nDisallow: /\n');
