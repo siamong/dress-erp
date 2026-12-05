@@ -11161,11 +11161,13 @@ function mfrAdd(id, files){ var r = mfReq(id); if(!r) return; mfrUp(files, funct
    * 브랜드: 벨에포크(be) · 시작바이이명순(sj) · 로즈로사(rr) — 데모 ERP 는 window.IPPO_BRAND, 없으면 샵 이름으로 판단
    * 연동: 이 브라우저의 같은 주소(dress-dev) 저장 칸
        IPPO_FEED_V1  ERP → 글로벌 : {be:{at, designer, products}, sj:…, rr:…}
-       IPPO_INBOX_V1 글로벌 → ERP : {be:[주문 · 문의], …}
+       IPPO_INBOX_V1 글로벌 → ERP : {be:[주문 · 문의 · 판매가 · 수수료 · 정산액], …}
+       IPPO_ADMIN_V1 이뽀 관리자   : 하우스별 수수료율 · 반영된 상품 · 반려 사유 (ERP는 읽기만)
+   * 글로벌은 판매가에서 수수료를 받는 방식. 디자이너(ERP)가 올린 상품은 이뽀 관리자가 반영해야 글로벌 사이트에 보임
    * 데이터는 DB.ippo = {prof:{…}, items:{드레스ID:{pub, usd, krw, cat, badge, colors, detail}}, last} */
 (function(){
   if(typeof MENU==='undefined') return;
-  var FEED = 'IPPO_FEED_V1', INBOX = 'IPPO_INBOX_V1';
+  var FEED = 'IPPO_FEED_V1', INBOX = 'IPPO_INBOX_V1', ADMIN = 'IPPO_ADMIN_V1', RATE = 20;
   var DEF = {
     be:{code:'BE', name:'Belle Époque', ko:'벨에포크 웨딩', atelier:'청담 쇼룸', since:2014, color:'#3a2f2a', motif:'아르누보 곡선',
       tagline:'청담의 웨딩드레스 셀렉트 하우스', concept:'한 벌의 드레스가 하루의 이야기가 되도록.',
@@ -11200,7 +11202,7 @@ function mfrAdd(id, files){ var r = mfReq(id); if(!r) return; mfrUp(files, funct
   function toProduct(d, it, img){ var p = ipDB().prof, b = brand(), t1 = usdOf(it), dl = d.story && !/사양 입력 전/.test(d.story) ? d.story : '';
     var fab = [d.fabric, d.lace].filter(function(x){ return x && x!=='없음'; }).join(' · ');
     return {id:'erp-'+b+'-'+d.id, code:p.code+'-'+String(d.id).replace(/^[A-Z]+-/, ''), name:d.name, did:'erp-'+b, cat:it.cat||'bridal', sil:d.sil||'A라인', sub:'', badge:it.badge||(d.feat?'SIGNATURE':''),
-      krw:krwOf(it), t1:t1, t2:Math.round(t1*.92), t3:Math.round(t1*.83), sample:Math.round(t1*1.2), moq:+p.moq||3, lead:p.lead||'6–8주', shortform:d.reel?1:0,
+      krw:krwOf(it), t1:t1, t2:t1, t3:t1, sample:t1, moq:+p.moq||3, lead:p.lead||'6–8주', shortform:d.reel?1:0,
       status:'active', reviews:0, fabric:fab||'문의', detail:it.detail||dl||(d.name+' — '+(p.name||'')+' 컬렉션. 소재 · 사이즈는 상담에서 안내해 드려요.'),
       colorways:String(it.colors||d.tone||'Ivory').split(/\s*,\s*/).filter(Boolean),
       images:img ? [{src:img, role:'front'}] : [], videos:d.reel ? [{plat:'Instagram', dur:30, url:'https://www.instagram.com/reel/'+d.reel+'/'}] : [], spec:[], erp:b, erpId:d.id}; }
@@ -11210,6 +11212,16 @@ function mfrAdd(id, files){ var r = mfReq(id); if(!r) return; mfrUp(files, funct
     return PH.get(c.id).then(function(r){ return r ? (r.t||r.f||svgOf(d)) : svgOf(d); }, function(){ return svgOf(d); }); }
   function pubList(){ var z = ipDB(); return (DB.dresses||[]).filter(function(d){ return live(d) && z.items[d.id] && z.items[d.id].pub; }); }
   function readJ(k){ try{ return JSON.parse(localStorage.getItem(k)||'{}') || {}; }catch(e){ return {}; } }
+  /* 이뽀 관리자 쪽: 수수료율 · 반영 상태 (ippo-core.js 의 ver() 와 같은 계산) */
+  function ver(p){ var im = ((p.images || [])[0] || {}).src || '', s = JSON.stringify([p.name, p.cat, p.sil, p.badge, p.krw, p.t1, p.detail, p.fabric, p.colorways, im.length, im.slice(0, 80), im.slice(-80), (p.videos || []).map(function(v){ return v.url || ''; })]);
+    var h = 5381; for(var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function adm(){ var a = readJ(ADMIN); a.rate = a.rate || {}; a.ok = a.ok || {}; a.rej = a.rej || {}; a.house = a.house || {}; return a; }
+  function rate(){ var r = adm().rate[brand()]; return r == null ? RATE : +r; }
+  /* 상품 하나의 이뽀 반영 상태: 마지막으로 올린 모습(FEED) 기준 */
+  function stOf(id){ var a = adm(), pid = 'erp-'+brand()+'-'+id, fp = ((readJ(FEED)[brand()]||{}).products||[]).filter(function(p){ return p.id===pid; })[0];
+    if(!fp) return a.ok[pid] ? ['off','글로벌에서 내려감 대기'] : null;
+    var v = ver(fp), o = a.ok[pid], r = a.rej[pid];
+    if(r && r.v===v) return ['rej','반려 · '+(r.why||'')]; if(o && o.v===v) return ['ok','반영됨']; return o ? ['chg','변경 검토 중'] : ['new','검토 대기']; }
   var pushing = null;
   window.ipPush = function(quiet){ if(!S.user || (typeof isP==='function' && isP()) || (typeof isCust==='function' && isCust()) || (typeof mfIsMaker==='function' && mfIsMaker())) return Promise.resolve(false);
     var L = pubList(), b = brand();
@@ -11239,6 +11251,7 @@ function mfrAdd(id, files){ var r = mfReq(id); if(!r) return; mfrUp(files, funct
       '<div class="box mb"><h3>거래 조건</h3><div class="bd"><div class="frm">'+f('MOQ (최소 주문 벌수)', 'ip_moq', p.moq, {type:'number'})+f('제작 기간', 'ip_lead', p.lead, {ph:'6–8주'})+
         '<div class="f"><label>글로벌 노출</label><select class="inp" id="ip_status"><option value="active"'+(p.status!=='hidden'?' selected':'')+'>노출</option><option value="hidden"'+(p.status==='hidden'?' selected':'')+'>숨김</option></select></div>'+
         '<div class="f"><label>분류</label><div>'+CATS.map(function(c){ return '<label style="margin-right:12px"><input type="checkbox" class="ipcat" value="'+c[0]+'"'+((p.cats||[]).indexOf(c[0])>=0?' checked':'')+'> '+c[1]+'</label>'; }).join('')+'</div></div></div>'+
+        '<div class="f"><label>이뽀 수수료율</label><div style="padding-top:8px"><b>'+rate()+'%</b> <span class="mut">판매가 기준 · 이뽀 관리자가 정함</span></div></div>'+
         '<p class="hint6">글로벌 디자이너 포털 로그인: atelier.'+esc(String(p.code||'').toLowerCase())+' / designer2026 (데모)</p></div></div>'+
       '<div style="text-align:right"><button class="btn" onclick="ipSaveProf()">저장하고 반영</button></div>'; }
   window.ipSaveProf = function(){ var p = ipDB().prof, v = function(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; };
@@ -11249,30 +11262,36 @@ function mfrAdd(id, files){ var r = mfReq(id); if(!r) return; mfrUp(files, funct
     if(!p.cats.length) p.cats = ['bridal'];
     dlog('IPPO 디자이너 프로필 저장'); Store.save('ippo'); ipPush(); render(); };
   function vItems(){ var z = ipDB(), L = (DB.dresses||[]).filter(live), on = L.filter(function(d){ return (z.items[d.id]||{}).pub; }).length;
-    var rows = L.map(function(d){ var it = z.items[d.id] || {}, pub = !!it.pub;
+    var R = rate(), cnt = {ok:0, wait:0, rej:0};
+    var rows = L.map(function(d){ var it = z.items[d.id] || {}, pub = !!it.pub, st = pub ? stOf(d.id) : null;
+      if(st){ if(st[0]==='ok') cnt.ok++; else if(st[0]==='rej') cnt.rej++; else if(st[0]!=='off') cnt.wait++; }
       return '<tr class="'+(pub?'':'mut')+'"><td style="width:54px"><span class="ipth">'+(typeof dressSVG==='function' ? dressSVG(d) : '')+'</span></td>'+
         '<td><b>'+esc(d.name)+'</b><br><small class="mut">'+esc(d.id)+' · '+esc(d.sil||'')+(d.reel?' · 릴스':'')+'</small></td>'+
         '<td><label class="ipsw"><input type="checkbox"'+(pub?' checked':'')+' onchange="ipSet(\''+d.id+'\',\'pub\',this.checked)"> '+(pub?'공개':'비공개')+'</label></td>'+
         '<td><select class="inp sm" onchange="ipSet(\''+d.id+'\',\'cat\',this.value)">'+CATS.map(function(c){ return '<option value="'+c[0]+'"'+((it.cat||'bridal')===c[0]?' selected':'')+'>'+c[1]+'</option>'; }).join('')+'</select></td>'+
-        '<td><input class="inp sm num" style="width:96px" value="'+money(usdOf(it))+'" onchange="ipSet(\''+d.id+'\',\'usd\',this.value)" oninput="mfNumIn&&mfNumIn(this)"></td>'+
         '<td><input class="inp sm num" style="width:118px" value="'+money(krwOf(it))+'" onchange="ipSet(\''+d.id+'\',\'krw\',this.value)" oninput="mfNumIn&&mfNumIn(this)"></td>'+
+        '<td><input class="inp sm num" style="width:86px" value="'+money(usdOf(it))+'" onchange="ipSet(\''+d.id+'\',\'usd\',this.value)" oninput="mfNumIn&&mfNumIn(this)"></td>'+
+        '<td class="r"><small class="mut">'+R+'%</small><br>'+money(Math.round(krwOf(it)*R/100))+'</td><td class="r"><b>'+money(Math.round(krwOf(it)*(100-R)/100))+'</b></td>'+
+        '<td>'+(pub && st ? '<span class="b ip'+st[0]+'">'+esc(st[1])+'</span>' : '<span class="mut">—</span>')+'</td>'+
         '<td><input class="inp sm" style="width:120px" value="'+esc(it.colors||d.tone||'Ivory')+'" onchange="ipSet(\''+d.id+'\',\'colors\',this.value)"></td>'+
         '<td><select class="inp sm" onchange="ipSet(\''+d.id+'\',\'badge\',this.value)">'+['','NEW','SIGNATURE','BEST'].map(function(x){ return '<option'+((it.badge||'')===x?' selected':'')+'>'+x+'</option>'; }).join('')+'</select></td></tr>'; }).join('');
-    return head('글로벌 상품', '드레스 목록에서 글로벌 사이트에 올릴 드레스를 고르고 도매가(USD) · 개인 판매가(원)를 정해요. 바꾸면 바로 반영돼요. 사진은 드레스의 대표 사진이 올라가요.', acts())+
-      '<div class="box mb"><div class="bd" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>공개 '+on+' / '+L.length+'벌</b><span style="flex:1"></span>'+
+    return head('글로벌 상품', '글로벌 사이트에 올릴 드레스를 고르고 판매가를 정해요. 공개한 상품은 이뽀 관리자가 검토해 반영하면 글로벌 사이트에 보여요. 판매되면 판매가에서 이뽀 수수료('+R+'%)를 뺀 금액이 정산돼요.', acts())+
+      '<div class="box mb"><div class="bd" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>공개 '+on+' / '+L.length+'벌</b><span class="b ipok">반영됨 '+cnt.ok+'</span><span class="b ipnew">검토 대기 '+cnt.wait+'</span>'+(cnt.rej?'<span class="b iprej">반려 '+cnt.rej+'</span>':'')+'<span class="mut" style="font-size:12.5px">이뽀 수수료 '+R+'% (이뽀 관리자가 정함)</span><span style="flex:1"></span>'+
         '<button class="btn g sm" onclick="ipBulk(\'web\')">웹 노출 드레스 모두 공개</button><button class="btn g sm" onclick="ipBulk(\'none\')">모두 비공개</button></div></div>'+
-      '<div class="box"><div class="bd0" style="overflow:auto"><table class="t"><thead><tr><th></th><th>드레스</th><th>글로벌</th><th>분류</th><th>도매가 USD</th><th>개인 판매가 원</th><th>색상</th><th>배지</th></tr></thead><tbody>'+(rows||'<tr><td colspan="8" class="mut">드레스가 없어요</td></tr>')+'</tbody></table></div></div>'; }
+      '<div class="box"><div class="bd0" style="overflow:auto"><table class="t"><thead><tr><th></th><th>드레스</th><th>글로벌</th><th>분류</th><th>판매가 원</th><th>해외 판매가 USD</th><th class="r">수수료</th><th class="r">정산 예정 원</th><th>이뽀 반영</th><th>색상</th><th>배지</th></tr></thead><tbody>'+(rows||'<tr><td colspan="11" class="mut">드레스가 없어요</td></tr>')+'</tbody></table></div></div>'; }
   window.ipSet = function(id, k, v){ var it = itemOf(id); if(k==='usd' || k==='krw') v = n0(v); it[k] = v; Store.save('ippo'); later(); if(k==='pub') render(); };
   window.ipBulk = function(m){ var z = ipDB(); (DB.dresses||[]).filter(live).forEach(function(d){ var it = itemOf(d.id); it.pub = m==='web' ? !!(d.show || d.feat || d.webPick || d.reel) : false; }); Store.save('ippo'); ipPush(); render(); };
   var KIND = {b2b:'B2B 도매', b2c:'개인 주문', rfq:'단가 요청'};
-  function vOrders(){ var L = inbox();
-    return head('글로벌 주문 · 문의', 'IPPO 글로벌 사이트에서 이 하우스 상품으로 들어온 도매 주문 · 개인 주문 · 단가 요청이에요. 글로벌 사이트를 열 때마다 새로 받아 와요.', acts())+
-      '<div class="box"><div class="bd0" style="overflow:auto"><table class="t"><thead><tr><th>번호</th><th>종류</th><th>상품</th><th>거래처 · 고객</th><th>국가</th><th class="r">수량</th><th>상태</th><th>날짜</th></tr></thead><tbody>'+
-      (L.length ? L.map(function(o){ return '<tr><td>'+esc(o.no||'')+'</td><td>'+esc(KIND[o.kind]||o.kind||'')+'</td><td>'+esc(o.pname||'')+'</td><td>'+esc(o.shop||'')+'</td><td>'+esc(o.country||'')+'</td><td class="r">'+money(o.qty)+'</td><td><span class="b">'+esc(o.status||'')+'</span></td><td>'+esc(o.date||'')+'</td></tr>'; }).join('')
-        : '<tr><td colspan="8" class="mut" style="padding:28px;text-align:center">아직 들어온 주문 · 문의가 없어요. 글로벌 사이트에서 이 하우스 상품을 주문하거나 단가 요청을 보내면 여기에 보여요.</td></tr>')+'</tbody></table></div></div>'; }
+  function vOrders(){ var L = inbox(), T = {krw:0, fee:0, pay:0};
+    L.forEach(function(o){ if(o.status==='cancelled') return; T.krw += o.krw||0; T.fee += o.fee||0; T.pay += o.pay||0; });
+    return head('글로벌 주문 · 문의', 'IPPO 글로벌 사이트에서 이 하우스 상품으로 들어온 주문 · 문의예요. 판매가에서 이뽀 수수료를 뺀 금액이 정산돼요. 글로벌 사이트를 열 때마다 새로 받아 와요.', acts())+
+      '<div class="box mb"><div class="bd kv6"><b>판매 금액</b> '+money(T.krw)+'원 · <b>이뽀 수수료</b> '+money(T.fee)+'원 · <b>정산 예정</b> '+money(T.pay)+'원 <span class="mut">(취소 제외)</span></div></div>'+
+      '<div class="box"><div class="bd0" style="overflow:auto"><table class="t"><thead><tr><th>번호</th><th>종류</th><th>상품</th><th>거래처 · 고객</th><th>국가</th><th class="r">수량</th><th class="r">판매 금액</th><th class="r">수수료</th><th class="r">정산</th><th>상태</th><th>날짜</th></tr></thead><tbody>'+
+      (L.length ? L.map(function(o){ return '<tr><td>'+esc(o.no||'')+'</td><td>'+esc(KIND[o.kind]||o.kind||'')+'</td><td>'+esc(o.pname||'')+'</td><td>'+esc(o.shop||'')+'</td><td>'+esc(o.country||'')+'</td><td class="r">'+money(o.qty)+'</td><td class="r">'+money(o.krw)+'</td><td class="r">'+money(o.fee)+' <small class="mut">'+(o.rate==null?'':o.rate+'%')+'</small></td><td class="r"><b>'+money(o.pay)+'</b></td><td><span class="b">'+esc(o.stLabel||o.status||'')+'</span></td><td>'+esc(o.date||'')+'</td></tr>'; }).join('')
+        : '<tr><td colspan="11" class="mut" style="padding:28px;text-align:center">아직 들어온 주문 · 문의가 없어요. 글로벌 사이트에서 이 하우스 상품을 주문하거나 단가 요청을 보내면 여기에 보여요.</td></tr>')+'</tbody></table></div></div>'; }
   function vSync(){ var z = ipDB(), f = readJ(FEED), b = brand();
     var brands = ['be','sj','rr'].map(function(k){ var x = f[k]; return '<tr><td><b>'+esc(DEF[k].ko)+'</b>'+(k===b?' <span class="b ok">이 ERP</span>':'')+'</td><td>'+(x ? esc(x.designer.name) : '—')+'</td><td class="r">'+(x ? x.products.length : 0)+'</td><td>'+(x ? esc(x.at) : '<span class="mut">아직 연동 안 됨</span>')+'</td></tr>'; }).join('');
-    return head('연동 · 미리보기', '이 ERP는 IPPO 글로벌 사이트의 디자이너 하우스예요. 프로필과 공개 상품을 바꾸면 1~2초 안에 글로벌 사이트에 반영되고, 글로벌에서 들어온 주문 · 문의는 "글로벌 주문 · 문의"에 보여요.', acts())+
+    return head('연동 · 미리보기', '이 ERP는 IPPO 글로벌 사이트의 디자이너 하우스예요. 프로필은 1~2초 안에 글로벌 사이트에 반영되고, 공개한 상품은 이뽀 관리자가 검토해 반영해요. 글로벌에서 들어온 주문 · 문의는 "글로벌 주문 · 문의"에 보여요.', acts())+
       '<div class="box mb"><h3>이 하우스</h3><div class="bd" id="ipst">'+ipStatus()+'</div></div>'+
       '<div class="box"><h3>IPPO 입점 하우스 (ERP 연동)</h3><div class="bd0"><table class="t ipno"><thead><tr><th>ERP</th><th>글로벌 이름</th><th class="r">공개 상품</th><th>마지막 반영</th></tr></thead><tbody>'+brands+'</tbody></table></div></div>'+
       '<p class="hint6" style="margin-top:12px">연동은 같은 주소(dress-dev.greenroot.im)의 이 브라우저 안에서 이뤄져요. 서버로 보내지 않아요.</p>'; }
@@ -11287,7 +11306,7 @@ function mfrAdd(id, files){ var r = mfReq(id); if(!r) return; mfrUp(files, funct
   /* ── 자동 반영: 저장할 때마다(드레스 이름 · 사진 · 사양이 바뀌어도) 잠시 뒤 한 번 ── */
   if(typeof Store!=='undefined' && Store.save){ var _sv = Store.save; Store.save = function(){ var r = _sv.apply(this, arguments); try{ if(S.user && DB.ippo) later(); }catch(e){} return r; }; }
   /* 글로벌 사이트에서 주문이 들어오면(다른 탭) 열려 있는 화면을 새로 */
-  window.addEventListener('storage', function(e){ if(e.key===INBOX && S.route==='ippo'){ try{ render(); }catch(x){} } });
+  window.addEventListener('storage', function(e){ if((e.key===INBOX || e.key===ADMIN) && S.route==='ippo'){ try{ render(); }catch(x){} } });
   /* 처음 열 때 한 번 반영(로그인 · 데이터 불러온 뒤) */
   /* 그리고 5초마다 공개 상품 · 프로필이 바뀌었는지 가볍게 확인(다른 화면에서 드레스 이름 · 사진을 바꾼 경우) */
   var SIG = '';
@@ -11296,7 +11315,8 @@ function mfrAdd(id, files){ var r = mfReq(id); if(!r) return; mfrUp(files, funct
     ipDB(); var g = sig(); if(g!==SIG){ SIG = g; ipPush(true); } }catch(e){} }, 5000);
 
   var css = '#erp-root .ipth{display:block;width:44px;height:56px;overflow:hidden;border-radius:4px;background:#f3eee7}#erp-root .ipth svg,#erp-root .ipth img,#erp-root .ipth .phw{width:100%;height:100%;object-fit:cover;display:block}'+
-    '#erp-root .ipsw{white-space:nowrap;cursor:pointer}#erp-root tr.mut td{opacity:.55}#erp-root .kv6{font-size:13.5px;line-height:1.9}#erp-root .inp.num{text-align:right}';
+    '#erp-root .ipsw{white-space:nowrap;cursor:pointer}#erp-root tr.mut td{opacity:.55}#erp-root .kv6{font-size:13.5px;line-height:1.9}#erp-root .inp.num{text-align:right}'+
+    '#erp-root .b.ipok{background:#e2f3ea;color:#1f7a52}#erp-root .b.ipnew,#erp-root .b.ipchg{background:#fdf1dc;color:#9a6a12}#erp-root .b.iprej{background:#fbe5df;color:#a63c22}#erp-root .b.ipoff{background:#eee;color:#888}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 })();
 </script>

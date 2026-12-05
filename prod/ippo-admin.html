@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이뽀 관리자 · IPPO ADMIN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1b24;--bg:#f6f2ea;--card:#fff;--line:#e4ddd0;--mut:#8a8378;--gold:#b88a2e;--blue:#3D7FE0;--green:#2f9e6f;--red:#d2553a;--pink:#e0628c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Noto Sans KR",system-ui,sans-serif}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.top{background:#1d1b24;color:#efe9df;display:flex;align-items:center;gap:18px;padding:12px 22px;position:sticky;top:0;z-index:5}
+.top .lg{display:flex;align-items:center;gap:10px;text-decoration:none}.top .lg svg{height:30px;width:auto}.top .lg small{font-size:10.5px;letter-spacing:.28em;color:#b9b0a2}
+.top nav{display:flex;gap:4px;flex:1}.top nav a{padding:8px 14px;border-radius:8px;text-decoration:none;color:#d9d0c3;font-size:13.5px}.top nav a.on{background:#efe6d8;color:#1d1b24;font-weight:500}
+.top nav a i{font-style:normal;background:var(--red);color:#fff;border-radius:9px;padding:0 6px;font-size:11px;margin-left:5px}
+.top .me{font-size:12.5px;color:#b9b0a2}.top .me button{margin-left:8px;background:none;border:1px solid #47424f;color:#d9d0c3;border-radius:6px;padding:4px 10px}
+main{max-width:1180px;margin:0 auto;padding:26px 22px 80px}
+h1{font:500 26px/1.3 "Noto Serif KR",serif;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 20px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.kpi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi small{display:block;color:var(--mut);font-size:11.5px;letter-spacing:.06em}.kpi b{font:500 22px/1.4 "Noto Serif KR",serif}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:18px;overflow:hidden}
+.box h3{margin:0;padding:13px 18px;border-bottom:1px solid var(--line);font-size:14.5px;display:flex;align-items:center;gap:10px}.box h3 span{flex:1}
+table{width:100%;border-collapse:collapse}th{font-size:11.5px;color:var(--mut);font-weight:400;text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #f0ebe2;vertical-align:middle;white-space:nowrap}tr:last-child td{border-bottom:0}.r{text-align:right}td.r{font-variant-numeric:tabular-nums;white-space:nowrap}
+.th{width:48px;height:62px;border-radius:6px;overflow:hidden;background:#f3eee7;display:block}.th img{width:100%;height:100%;object-fit:cover;display:block}
+.b{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;background:#f0ebe2;white-space:nowrap}.b.new{background:#e3edfb;color:#2a5fb0}.b.chg{background:#fdf1dc;color:#9a6a12}
+.b.ok{background:#e2f3ea;color:#1f7a52}.b.rej{background:#fbe5df;color:#a63c22}.b.off{background:#eee;color:#888}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;padding:6px 13px;font-size:13px}.btn.g{background:#fff;color:var(--ink);border-color:var(--line)}.btn.red{background:#fff;color:var(--red);border-color:#efc8bd}
+.btn.sm{padding:4px 10px;font-size:12.5px}.mut{color:var(--mut)}.diff{font-size:12px;color:#9a6a12}.diff s{color:var(--mut)}
+.inp{border:1px solid var(--line);border-radius:7px;padding:6px 9px;font:inherit;width:74px;text-align:right}
+.empty{padding:34px;text-align:center;color:var(--mut)}
+.hd{display:flex;align-items:center;gap:10px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.login form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:34px 30px;width:360px;text-align:center}
+.login svg{height:46px;width:auto}.login h2{font:500 18px "Noto Serif KR",serif;margin:12px 0 4px}.login p{color:var(--mut);font-size:12.5px;margin:0 0 18px}
+.login input{display:block;width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;font:inherit}.login .btn{width:100%;padding:10px}
+.login .demo{margin-top:12px;background:#fff;color:var(--ink);border-color:var(--line)}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px}
+@media(max-width:800px){.kpi{grid-template-columns:repeat(2,1fr)}.top{flex-wrap:wrap}.top nav{order:3;flex-basis:100%;overflow:auto}.box{overflow:auto}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* 이뽀 관리자: 디자이너 하우스(드레스샵 ERP)가 올린 상품을 검토해 글로벌 사이트에 반영 · 하우스별 수수료율 · 주문 정산
+   * 데이터는 ippo-core.js(IPPOC) 저장 칸을 그대로 씀 · 서버 전송 없음(제안용 데모) */
+(function(){
+  'use strict';
+  var C = window.IPPOC, LOGO = '<svg viewBox="0 0 390 270" aria-label="IPPO"><g transform="translate(10,4)"><g fill="none" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M40 119v68" stroke="#3D7FE0"/><path d="M90 119v122" stroke="#43C08C"/><circle cx="126" cy="153" r="34" stroke="#43C08C"/><path d="M190 119v122" stroke="#F5C63A"/><circle cx="226" cy="153" r="34" stroke="#F5C63A"/><circle cx="322" cy="153" r="34" stroke="#F26B45"/></g><circle cx="40" cy="88" r="10" fill="#3D7FE0"/></g></svg>';
+  var SK = 'ippo_admin_user', T = {review:'상품 반영', houses:'디자이너 하우스 · 수수료', orders:'주문 · 정산', log:'처리 기록'};
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]; }); }
+  function won(n){ return '₩' + Math.round(n || 0).toLocaleString('ko-KR'); }
+  function usd(n){ return '$' + Math.round(n || 0).toLocaleString('en-US'); }
+  function user(){ try{ return sessionStorage.getItem(SK) || ''; }catch(e){ return ''; } }
+  function tab(){ var t = (location.hash || '').replace('#', ''); return T[t] ? t : 'review'; }
+  function img(p){ var s = ((p.images || [])[0] || {}).src || ''; return '<span class="th">' + (s ? '<img src="' + esc(s) + '" alt="">' : '') + '</span>'; }
+  function house(b, f){ var d = (f[b] || {}).designer || {}; return '<span class="hd"><span class="dot" style="background:' + esc(d.color || '#999') + '"></span><span><b>' + esc(d.name || b) + '</b><br><small class="mut">' + esc(C.NAME[b]) + '</small></span></span>'; }
+  function log(a, t){ a.log.unshift({at:C.now(), who:user(), t:t}); a.log = a.log.slice(0, 300); }
+  var LB = {name:'이름', cat:'분류', sil:'실루엣', badge:'배지', krw:'판매가(원)', t1:'판매가(USD)', detail:'설명', fabric:'소재', colorways:'색상'};
+  function diff(o, p){ if(!o) return ''; var out = [];
+    Object.keys(LB).forEach(function(k){ var x = JSON.stringify(o[k]), y = JSON.stringify(p[k]); if(x !== y) out.push(LB[k] + ' <s>' + esc(k === 'krw' ? won(o[k]) : k === 't1' ? usd(o[k]) : String(o[k] || '').slice(0, 24)) + '</s> → ' + esc(k === 'krw' ? won(p[k]) : k === 't1' ? usd(p[k]) : String(p[k] || '').slice(0, 24))); });
+    if((((o.images || [])[0] || {}).src || '') !== (((p.images || [])[0] || {}).src || '')) out.push('사진');
+    return out.length ? '<div class="diff">' + out.join(' · ') + '</div>' : ''; }
+
+  function vReview(a, f){ var P = C.pending(a, f), rej = [], ok = [];
+    C.BR.forEach(function(b){ ((f[b] || {}).products || []).forEach(function(p){ var s = C.state(a, p); if(s === 'rej') rej.push({b:b, p:p}); }); });
+    Object.keys(a.ok).forEach(function(id){ var o = a.ok[id], b = String((o.snap || {}).did || '').slice(4); if(o.snap) ok.push({b:b, p:o.snap, o:o}); });
+    var row = function(x, btn){ var r = a.rate[x.b], p = x.p;
+      return '<tr><td style="width:60px">' + img(p) + '</td><td>' + house(x.b, f) + '</td><td><b>' + esc(p.name) + '</b> <small class="mut">' + esc(p.code) + '</small>' +
+        (x.s ? ' <span class="b ' + x.s + '">' + (x.s === 'new' ? '신규' : '변경') + '</span>' + (x.s === 'chg' ? diff((a.ok[p.id] || {}).snap, p) : '') : '') + '</td>' +
+        '<td class="r">' + won(p.krw) + '<br><small class="mut">' + usd(p.t1) + '</small></td><td class="r">' + r + '%<br><small class="mut">' + won(p.krw * r / 100) + '</small></td><td class="r">' + won(p.krw * (100 - r) / 100) + '</td><td class="r" style="white-space:nowrap">' + btn + '</td></tr>'; };
+    var th = '<thead><tr><th></th><th>하우스</th><th>상품</th><th class="r">판매가</th><th class="r">수수료</th><th class="r">디자이너 정산</th><th></th></tr></thead>';
+    return '<h1>상품 반영</h1><p class="sub">디자이너 하우스(드레스샵 ERP)가 올린 상품이에요. 이뽀 관리자가 반영해야 글로벌 사이트에 보여요. 반영한 뒤 ERP에서 바꾸면 다시 "변경"으로 올라와요.</p>' +
+      '<div class="kpi"><div><small>검토 대기</small><b>' + P.length + '</b></div><div><small>반영된 상품</small><b>' + ok.length + '</b></div><div><small>반려</small><b>' + rej.length + '</b></div><div><small>입점 하우스</small><b>' + C.BR.filter(function(b){ return f[b]; }).length + '</b></div></div>' +
+      '<div class="box"><h3><span>검토 대기 ' + P.length + '</span>' + (P.length ? '<button class="btn sm" onclick="IA.okAll()">모두 반영</button>' : '') + '</h3><table>' + th + '<tbody>' +
+      (P.length ? P.map(function(x){ return row(x, '<button class="btn sm" onclick="IA.ok(\'' + x.b + '\',\'' + x.p.id + '\')">반영</button> <button class="btn red sm" onclick="IA.rej(\'' + x.b + '\',\'' + x.p.id + '\')">반려</button>'); }).join('') : '<tr><td colspan="7" class="empty">검토할 상품이 없어요. ERP의 IPPO 글로벌 › 글로벌 상품에서 공개한 상품이 여기로 올라와요.</td></tr>') + '</tbody></table></div>' +
+      (rej.length ? '<div class="box"><h3><span>반려 ' + rej.length + '</span></h3><table>' + th + '<tbody>' + rej.map(function(x){ return row(x, '<small class="mut">' + esc((a.rej[x.p.id] || {}).why || '') + '</small> <button class="btn g sm" onclick="IA.ok(\'' + x.b + '\',\'' + x.p.id + '\')">반영</button>'); }).join('') + '</tbody></table></div>' : '') +
+      '<div class="box"><h3><span>반영된 상품 ' + ok.length + '</span></h3><table>' + th + '<tbody>' +
+      (ok.length ? ok.map(function(x){ var live = ((f[x.b] || {}).products || []).some(function(p){ return p.id === x.p.id; });
+        return row(x, (live ? '' : '<span class="b off">ERP 비공개</span> ') + '<small class="mut">' + esc(x.o.at) + '</small> <button class="btn g sm" onclick="IA.off(\'' + x.p.id + '\')">내리기</button>'); }).join('') : '<tr><td colspan="7" class="empty">아직 반영된 상품이 없어요</td></tr>') + '</tbody></table></div>'; }
+
+  function vHouses(a, f){ var I = C.readJ(C.INBOX);
+    return '<h1>디자이너 하우스 · 수수료</h1><p class="sub">글로벌 사이트는 판매가에서 수수료를 받는 방식이에요. 하우스별 수수료율을 정하면 ERP와 주문 정산에 바로 반영돼요.</p>' +
+      '<div class="box"><table><thead><tr><th>하우스</th><th>ERP</th><th class="r">올린 상품</th><th class="r">반영</th><th class="r">대기</th><th class="r">주문</th><th class="r">수수료율</th><th>글로벌 노출</th><th></th></tr></thead><tbody>' +
+      C.BR.map(function(b){ var x = f[b] || {}, L = x.products || [], okN = Object.keys(a.ok).filter(function(id){ return ((a.ok[id].snap || {}).did) === 'erp-' + b; }).length,
+          pend = L.filter(function(p){ var s = C.state(a, p); return s === 'new' || s === 'chg'; }).length;
+        return '<tr><td>' + house(b, f) + '</td><td><small class="mut">' + (x.at ? '마지막 연동 ' + esc(x.at) : '기본값') + '</small></td><td class="r">' + L.length + '</td><td class="r">' + okN + '</td><td class="r">' + (pend ? '<b style="color:var(--red)">' + pend + '</b>' : 0) + '</td><td class="r">' + ((I[b] || []).length) + '</td>' +
+          '<td class="r"><input class="inp" value="' + a.rate[b] + '" onchange="IA.rate(\'' + b + '\',this.value)"> %</td>' +
+          '<td><select class="inp" style="width:auto;text-align:left" onchange="IA.house(\'' + b + '\',this.value)"><option value="active"' + (a.house[b] !== 'hidden' ? ' selected' : '') + '>노출</option><option value="hidden"' + (a.house[b] === 'hidden' ? ' selected' : '') + '>숨김</option></select></td>' +
+          '<td><a class="btn g sm" href="../#designer=erp-' + b + '" target="_blank" rel="noopener">글로벌 ↗</a></td></tr>'; }).join('') + '</tbody></table></div>' +
+      '<p class="note">수수료 = 판매가 × 수수료율 · 디자이너 정산 = 판매가 − 수수료. 하우스 프로필(소개 · 로고 색 등)은 ERP에서 바로 반영되고, 상품은 이 화면의 "상품 반영"을 거쳐요.</p>'; }
+
+  function vOrders(a, f){ var I = C.readJ(C.INBOX), L = [], tot = {krw:0, fee:0, pay:0};
+    C.BR.forEach(function(b){ (I[b] || []).forEach(function(o){ if(o.status === 'cancelled') return; L.push({b:b, o:o}); tot.krw += o.krw || 0; tot.fee += o.fee || 0; tot.pay += o.pay || 0; }); });
+    L.sort(function(x, y){ return String(y.o.date).localeCompare(String(x.o.date)); });
+    var K = {b2b:'B2B', b2c:'개인', rfq:'단가 요청'};
+    return '<h1>주문 · 정산</h1><p class="sub">글로벌 사이트에서 디자이너 하우스 상품으로 들어온 주문이에요(취소 제외). 판매가 기준으로 수수료와 디자이너 정산액을 계산해요.</p>' +
+      '<div class="kpi"><div><small>주문</small><b>' + L.length + '</b></div><div><small>판매 금액</small><b>' + won(tot.krw) + '</b></div><div><small>이뽀 수수료</small><b>' + won(tot.fee) + '</b></div><div><small>디자이너 정산</small><b>' + won(tot.pay) + '</b></div></div>' +
+      '<div class="box"><table><thead><tr><th>번호</th><th>하우스</th><th>상품</th><th>종류</th><th>거래처 · 고객</th><th class="r">수량</th><th class="r">판매 금액</th><th class="r">수수료</th><th class="r">정산</th><th>상태</th><th>날짜</th></tr></thead><tbody>' +
+      (L.length ? L.map(function(x){ var o = x.o; return '<tr><td>' + esc(o.no) + '</td><td>' + esc(((f[x.b] || {}).designer || {}).name || x.b) + '</td><td>' + esc(o.pname) + '</td><td>' + esc(K[o.kind] || o.kind) + '</td><td>' + esc(o.shop) + (o.country ? ' <small class="mut">' + esc(o.country) + '</small>' : '') + '</td><td class="r">' + (o.qty || 0).toLocaleString('ko-KR') + '</td><td class="r">' + won(o.krw) + '</td><td class="r">' + won(o.fee) + ' <small class="mut">' + o.rate + '%</small></td><td class="r"><b>' + won(o.pay) + '</b></td><td><span class="b">' + esc(o.stLabel || o.status) + '</span></td><td>' + esc(o.date) + '</td></tr>'; }).join('')
+        : '<tr><td colspan="11" class="empty">아직 들어온 주문이 없어요. 글로벌 사이트를 한 번 열면 주문이 이곳으로 모여요.</td></tr>') + '</tbody></table></div>'; }
+
+  function vLog(a){ return '<h1>처리 기록</h1><p class="sub">상품 반영 · 반려 · 수수료 변경 기록이에요.</p><div class="box"><table><thead><tr><th>시각</th><th>관리자</th><th>내용</th></tr></thead><tbody>' +
+      (a.log.length ? a.log.map(function(l){ return '<tr><td style="white-space:nowrap">' + esc(l.at) + '</td><td>' + esc(l.who) + '</td><td>' + esc(l.t) + '</td></tr>'; }).join('') : '<tr><td colspan="3" class="empty">기록이 없어요</td></tr>') + '</tbody></table></div>'; }
+
+  function vLogin(){ return '<div class="login"><form onsubmit="return IA.login(event)">' + LOGO + '<h2>이뽀 관리자</h2><p>디자이너 하우스 상품 반영 · 수수료 · 정산</p>' +
+      '<input id="lid" placeholder="관리자 아이디" autocomplete="username"><input id="lpw" type="password" placeholder="비밀번호" autocomplete="current-password"><button class="btn">로그인</button>' +
+      '<button type="button" class="btn demo" onclick="IA.demo()">데모 관리자로 바로 들어가기</button><p class="note">제안용 데모라 어떤 아이디 · 비밀번호로도 들어가요.</p></form></div>'; }
+
+  function paint(){ var el = document.getElementById('app'); if(!user()){ el.innerHTML = vLogin(); return; }
+    var a = C.admin(), f = C.feed(), t = tab(), n = C.pending(a, f).length, y = window.scrollY;
+    el.innerHTML = '<div class="top"><a class="lg" href="../" title="글로벌 사이트">' + LOGO + '<small>ADMIN</small></a><nav>' +
+      Object.keys(T).map(function(k){ return '<a href="#' + k + '"' + (k === t ? ' class="on"' : '') + '>' + T[k] + (k === 'review' && n ? '<i>' + n + '</i>' : '') + '</a>'; }).join('') +
+      '</nav><span class="me">' + esc(user()) + '<button onclick="IA.out()">로그아웃</button></span></div><main>' +
+      (t === 'houses' ? vHouses(a, f) : t === 'orders' ? vOrders(a, f) : t === 'log' ? vLog(a) : vReview(a, f)) + '</main>';
+    window.scrollTo(0, y); }
+  function find(b, id){ return ((C.feed()[b] || {}).products || []).filter(function(p){ return p.id === id; })[0]; }
+  window.IA = {
+    login:function(e){ e.preventDefault(); var id = document.getElementById('lid').value.trim() || 'admin@ippo'; try{ sessionStorage.setItem(SK, id); }catch(x){} paint(); return false; },
+    demo:function(){ try{ sessionStorage.setItem(SK, 'admin@ippo (데모)'); }catch(x){} paint(); },
+    out:function(){ try{ sessionStorage.removeItem(SK); }catch(x){} paint(); },
+    ok:function(b, id){ var a = C.admin(), p = find(b, id); if(!p) return; a.ok[id] = {v:C.ver(p), at:C.now(), snap:p}; delete a.rej[id]; log(a, '반영 · ' + p.name + ' (' + p.code + ')'); C.writeJ(C.ADMIN, a) || alert('저장 칸이 부족해요'); paint(); },
+    okAll:function(){ var a = C.admin(), P = C.pending(a, C.feed()); if(!P.length || !confirm('검토 대기 ' + P.length + '개를 모두 글로벌 사이트에 반영할까요?')) return;
+      P.forEach(function(x){ a.ok[x.p.id] = {v:C.ver(x.p), at:C.now(), snap:x.p}; delete a.rej[x.p.id]; }); log(a, '모두 반영 · ' + P.length + '개'); C.writeJ(C.ADMIN, a) || alert('저장 칸이 부족해요'); paint(); },
+    rej:function(b, id){ var p = find(b, id); if(!p) return; var why = prompt('반려 사유 (디자이너 ERP에 보여요)', '사진 · 설명 보완 필요'); if(why == null) return;
+      var a = C.admin(); a.rej[id] = {v:C.ver(p), why:why, at:C.now()}; log(a, '반려 · ' + p.name + ' (' + p.code + ') · ' + why); C.writeJ(C.ADMIN, a); paint(); },
+    off:function(id){ var a = C.admin(), o = a.ok[id]; if(!o || !confirm((o.snap || {}).name + ' 상품을 글로벌 사이트에서 내릴까요?')) return; delete a.ok[id]; log(a, '내림 · ' + (o.snap || {}).name); C.writeJ(C.ADMIN, a); paint(); },
+    rate:function(b, v){ var a = C.admin(), n = Math.max(0, Math.min(90, Number(String(v).replace(/[^\d.]/g, '')) || 0)); a.rate[b] = n; log(a, '수수료율 · ' + C.NAME[b] + ' ' + n + '%'); C.writeJ(C.ADMIN, a); paint(); },
+    house:function(b, v){ var a = C.admin(); a.house[b] = v; log(a, '노출 · ' + C.NAME[b] + ' ' + (v === 'hidden' ? '숨김' : '노출')); C.writeJ(C.ADMIN, a); paint(); }
+  };
+  window.addEventListener('hashchange', paint);
+  window.addEventListener('storage', function(e){ if(e.key === C.FEED || e.key === C.ADMIN || e.key === C.INBOX) paint(); });
+  paint();
+})();
+</script>
+</body>
+</html>

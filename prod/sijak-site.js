@@ -21,7 +21,7 @@
   window.addEventListener('load', function(){
     try{ mode('site'); }catch(e){}
     if(window.SITE && !OK.test(SITE.h || '')){ SITE.h = OK.test(location.hash) ? location.hash : '#/reserve'; try{ sRender(false); }catch(e){} }
-    SJ.watch(); document.title = '[제안용 데모] 시작바이이명순 피팅 예약';
+    SJ.watch('#d7bar, #ippofab'); document.title = '[제안용 데모] 시작바이이명순 피팅 예약';
     try{ new MutationObserver(function(){ up(); guard(); }).observe(document.body, {childList:true, subtree:true}); }catch(e){}
     window.addEventListener('resize', up); setInterval(up, 800); up();
   });
