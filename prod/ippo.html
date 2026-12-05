@@ -2231,14 +2231,14 @@ function pageMy(){
     <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
       <div><div class="eyebrow">MY ORDERS</div>
         <h1 class="hs" style="font-size:30px;margin:8px 0 4px">${esc(c.name)}님의 주문</h1>
-        <div style="font-size:12.5px;color:var(--muted)">${esc(c.email)} · 예식 ${esc(c.wedding)} (D-${diffD(TODAY,c.wedding)})</div></div>
+        <div style="font-size:12.5px;color:var(--muted)">${esc(c.email)} · 예식 ${esc(c.wedding)} (D-${diffD((c.since||'')>TODAY?NOW_D:TODAY,c.wedding)})</div></div>
       <div class="grid g3" style="margin-left:auto;min-width:280px;gap:8px">
         ${[['전체 주문',os.length],['진행 중',live.length],['배송 완료',os.length-live.length]].map(([k,v])=>
           `<div class="card" style="padding:11px 13px;text-align:center"><div style="font-size:9.5px;letter-spacing:.1em;color:var(--muted)">${k}</div>
             <div class="hs" style="font-size:20px;margin-top:2px">${v}</div></div>`).join('')}</div>
       <button class="btn btn-sm btn-ghost" data-act="logout-my">로그아웃</button></div>
     <div class="card" style="padding:14px 16px;margin-top:18px;display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px">
-      <span><b>실측</b> 가슴 ${c.size.가슴} · 허리 ${c.size.허리} · 힙 ${c.size.힙} · 총장 ${c.size.총장}cm</span>
+      <span><b>실측</b> ${c.size?`가슴 ${c.size.가슴} · 허리 ${c.size.허리} · 힙 ${c.size.힙} · 총장 ${c.size.총장}cm`:'담당자 실측 확인 전'}</span>
       <span style="color:var(--muted)">${esc(c.memo)}</span>
       <span style="margin-left:auto;color:var(--muted)">배송지 ${esc(c.addr)}</span></div>
   </div></section>

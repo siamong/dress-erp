@@ -687,3 +687,147 @@ A라인 실루엣에 비즈 튤.|An A-line silhouette in beaded tulle.|Aライ�
 저녁 예식에 잘 어울립니다.|Lovely for evening ceremonies.|夜の挙式によく似合います。|适合傍晚婚礼。
 블랙 라벨의 마지막.|The closing piece of the Black Label.|ブラックレーベルの締めくくり。|黑标系列的终章。
 알랑송 레이스 바디스와 긴 트레인으로 가장 격식 있는 예식을 위해 만들었습니다.|An Alençon lace bodice and long train, made for the most formal ceremonies.|アランソンレースのボディスと長いトレーンで、最も格式ある挙式のために作りました。|阿朗松蕾丝上身配长拖尾，为最隆重的婚礼而作。
+{s}을 쇼핑백에 담았습니다|Added {s} to your bag|{s}をショッピングバッグに入れました|已将{s}加入购物袋
+{s}를 쇼핑백에 담았습니다|Added {s} to your bag|{s}をショッピングバッグに入れました|已将{s}加入购物袋
+{s} 수량을 {n}점으로 변경했습니다|Changed {s} quantity to {n}|{s}の数量を{n}点に変更しました|已将{s}数量改为{n}件
+이미 단가 요청서에 담긴 스타일입니다|This style is already in your quote request|このスタイルはすでに見積依頼に入っています|该款式已在报价申请中
+{s} · {n}pcs 단가 요청서에 담았습니다|Added {s} · {n} pcs to your quote request|{s}・{n}pcsを見積依頼に追加しました|已将{s} · {n}件加入报价申请
+1:1 사이즈 상담 요청이 접수되었습니다 · 담당자가 연락드립니다|Your 1:1 size consultation request has been received. We'll be in touch.|1:1サイズ相談のご依頼を受け付けました。担当者よりご連絡します|已收到您的一对一尺码咨询申请，专员会与您联系
+주문 취소를 요청할까요? 담당자 확인 후 처리됩니다.|Request to cancel this order? It will be processed after our team reviews it.|注文のキャンセルを依頼しますか？担当者の確認後に処理されます。|要申请取消订单吗？专员确认后处理。
+취소 요청이 접수되었습니다 · 결제 취소는 3–5영업일 소요됩니다|Cancellation request received. Refunds take 3–5 business days.|キャンセル依頼を受け付けました。決済の取消には3〜5営業日かかります|已收到取消申请，退款需3–5个工作日
+주문 내용 확인에 동의해 주세요|Please agree to the order terms|注文内容の確認に同意してください|请同意订单内容确认
+받는 분 · 연락처 · 이메일 · 주소를 입력해 주세요|Please enter recipient, phone, email and address|お受取人・連絡先・メール・住所を入力してください|请填写收件人、联系电话、邮箱和地址
+받는 분 · 연락처 · 주소를 입력해 주세요|Please enter recipient, phone and address|お受取人・連絡先・住所を入力してください|请填写收件人、联系电话和地址
+결제가 완료되었습니다 · 총 {n}점 · {s}|Payment complete · {n} pcs total · {s}|お支払いが完了しました・計{n}点・{s}|付款完成 · 共{n}件 · {s}
+주문 제작 상품 교환·반품 조건에 동의해 주세요|Please agree to the exchange and return terms for made-to-order items|受注制作商品の交換・返品条件に同意してください|请同意定制商品的退换货条款
+쇼핑백이 비어 있습니다|Your bag is empty|ショッピングバッグは空です|购物袋是空的
+주문 접수 완료 · 입금 확인 후 제작이 시작됩니다 ({s})|Order received · Production starts once payment is confirmed ({s})|ご注文を受け付けました・ご入金確認後に制作を開始します（{s}）|订单已受理 · 确认收款后开始制作（{s}）
+결제 완료 · {s} · 주문 {n}건이 접수되었습니다|Payment complete · {s} · {n} order(s) received|お支払い完了・{s}・ご注文{n}件を受け付けました|付款完成 · {s} · 已受理{n}笔订单
+주문이 접수되었습니다 · 총 {n}점 · 사이즈 확인 후 제작에 들어갑니다|Order received · {n} pcs total · Production starts after size confirmation|ご注文を受け付けました・計{n}点・サイズ確認後に制作に入ります|订单已受理 · 共{n}件 · 确认尺码后开始制作
+단가 요청 {n}건을 보냈습니다 · {n}시간 내 확정 단가를 회신드립니다|Sent {n} quote request(s). We'll reply with confirmed prices within {n} hours|見積依頼{n}件を送信しました・{n}時間以内に確定単価をご返信します|已发送{n}份报价申请，{n}小时内回复确定单价
+샘플 주문 요청이 접수되었습니다 · 전담 세일즈가 회신드립니다|Sample order request received. Your sales contact will reply|サンプル注文のご依頼を受け付けました・担当営業よりご返信します|已收到样品订购申请，专属销售会回复您
+라인시트 PDF를 이메일로 보내드립니다|We'll email you the line sheet PDF|ラインシートPDFをメールでお送りします|我们会通过邮件发送产品目录PDF
+아틀리에 방문 예약 요청이 접수되었습니다|Atelier visit request received|アトリエ訪問のご予約を受け付けました|已收到工作室参观预约申请
+크리에이터 지원이 접수되었습니다 · 채널 심사 {n}–{n}일|Creator application received · Channel review takes {n}–{n} days|クリエイター応募を受け付けました・チャンネル審査{n}〜{n}日|已收到创作者申请 · 频道审核需{n}–{n}天
+매장을 선택해 주세요|Please select a store|店舗を選択してください|请选择门店
+비밀번호가 올바르지 않습니다|Incorrect password|パスワードが正しくありません|密码不正确
+{s} 파트너 포털에 로그인했습니다|Signed in to the {s} partner portal|{s}パートナーポータルにログインしました|已登录{s}合作伙伴门户
+로그아웃되었습니다|You've been signed out|ログアウトしました|已退出登录
+스타일을 선택해 주세요|Please select a style|スタイルを選択してください|请选择款式
+{s} 샘플 {n}점을 요청했습니다 · 담당자가 확인 후 회신드립니다|Requested {n} sample(s) of {s}. We'll reply after review|{s}のサンプル{n}点を依頼しました・担当者が確認後ご返信します|已申请{s}样品{n}件，专员确认后回复
+{s}님 환영합니다|Welcome, {s}|{s}様、ようこそ|欢迎您，{s}
+사업자 이메일을 입력해 주세요|Please enter your business email|事業者メールを入力してください|请输入企业邮箱
+도매 파트너 모드로 전환되었습니다 · 수량별 단가가 공개됩니다|Switched to wholesale partner mode · Volume pricing is now visible|卸売パートナーモードに切り替えました・数量別単価が表示されます|已切换为批发合作伙伴模式 · 显示阶梯单价
+해당 이메일로 접수된 주문이 없습니다|No orders found for that email|このメールアドレスでのご注文はありません|该邮箱没有订单记录
+{s}님, 주문 {n}건을 조회했습니다|{s}, we found {n} order(s)|{s}様、ご注文{n}件が見つかりました|{s}，查询到{n}笔订单
+후기 작성 폼은 준비 중입니다|The review form is coming soon|レビュー投稿フォームは準備中です|评价表单即将上线
+문의가 접수되었습니다 · 담당자가 연락드립니다|Inquiry received. We'll be in touch|お問い合わせを受け付けました・担当者よりご連絡します|已收到咨询，专员会与您联系
+일반 쇼핑 모드로 돌아왔습니다|Back to regular shopping mode|通常のショッピングモードに戻りました|已返回普通购物模式
+매장명과 사업자 이메일은 필수입니다|Store name and business email are required|店舗名と事業者メールは必須です|门店名称和企业邮箱为必填项
+신청이 접수되었습니다 · {n}영업일 내 승인 결과를 안내드립니다|Application received · We'll let you know the result within {n} business day(s)|お申し込みを受け付けました・{n}営業日以内に承認結果をご案内します|申请已受理，{n}个工作日内通知审核结果
+{s}님의 주문|{s}'s orders|{s}様のご注文|{s}的订单
+{s} · 예식 {s}|{s} · Wedding {s}|{s}・挙式 {s}|{s} · 婚礼 {s}
+{s} · 예식 {s} (D-{n})|{s} · Wedding {s} (D-{n})|{s}・挙式 {s}（D-{n}）|{s} · 婚礼 {s}（D-{n}）
+영수증 · {s}|Receipt · {s}|領収書・{s}|收据 · {s}
+도착 예정 {s}|Arriving {s}|到着予定 {s}|预计送达 {s}
+스타일|Style|スタイル|款式
+사이즈|Size|サイズ|尺码
+컬러|Color|カラー|颜色
+수량|Qty|数量|数量
+금액|Amount|金額|金额
+삭제|Remove|削除|删除
+{n}–{n}주 (주문 후 제작)|{n}–{n} weeks (made to order)|{n}〜{n}週間（受注後に制作）|{n}–{n}周（下单后制作）
+주문 후 실측값 확인 · 무료 조정|Measurements confirmed after ordering · Free adjustment|ご注文後に実寸を確認・無料調整|下单后确认实际尺寸 · 免费调整
+특송 {n}–{n}일 · {n}개국|Express {n}–{n} days · {n} countries|特急便{n}〜{n}日・{n}か国|特快{n}–{n}天 · {n}个国家
+최대 US$ {n}|Up to US$ {n}|最大US$ {n}|最高US$ {n}
+상품 금액|Subtotal|商品金額|商品金额
+배송비|Shipping|送料|运费
+결제 예정 금액|Estimated total|お支払い予定金額|预计支付金额
+쇼핑 계속하기|Continue shopping|ショッピングを続ける|继续购物
+주문하기|Place order|注文する|下单
+주문 접수 후 담당자가 사이즈 확인을 위해 연락드립니다.|After you order, we'll contact you to confirm your size.|ご注文受付後、担当者がサイズ確認のためご連絡します。|下单后专员会联系您确认尺码。
+주문서|Checkout|注文書|订单
+주문서 · 결제|Checkout · Payment|注文書・お支払い|订单 · 付款
+주문 상품|Items|ご注文商品|订购商品
+{n}점|{n} pc|{n}点|{n}件
+주문자 · 배송지|Buyer · Shipping address|ご注文者・お届け先|订购人 · 收货地址
+받는 분 *|Recipient *|お受取人 *|收件人 *
+받는 분|Recipient|お受取人|收件人
+연락처 *|Phone *|連絡先 *|联系电话 *
+이메일 *|Email *|メール *|邮箱 *
+우편번호|Postal code|郵便番号|邮编
+주소 *|Address *|住所 *|地址 *
+배송 메모|Delivery note|配送メモ|配送备注
+예식 예정일|Wedding date|挙式予定日|婚礼日期
+결제 수단|Payment method|お支払い方法|支付方式
+신용카드|Credit card|クレジットカード|信用卡
+해외 결제 · 구매자 보호|International payment · Buyer protection|海外決済・購入者保護|境外支付 · 买家保障
+무통장 입금|Bank transfer|銀行振込|银行转账
+기업은행 {n}-{n}-{n} · 이뽀|IBK Bank {n}-{n}-{n} · IPPO|IBK企業銀行 {n}-{n}-{n}・イッポ|IBK企业银行 {n}-{n}-{n} · 伊宝
+중국 결제|Payments for China|中国向け決済|中国支付
+카카오페이|KakaoPay|カカオペイ|KakaoPay
+국내 간편결제|Korean mobile pay|韓国国内の簡単決済|韩国国内快捷支付
+카드번호|Card number|カード番号|卡号
+유효기간|Expiry|有効期限|有效期
+카드 소유자|Cardholder|カード名義人|持卡人
+할부|Installments|分割払い|分期
+일시불|Pay in full|一括払い|一次付清
+{n}개월|{n} months|{n}か月|{n}个月
+결제 금액|Payment amount|お支払い金額|支付金额
+배송비 (특송)|Shipping (express)|送料（特急便）|运费（特快）
+관세 · 부가세|Duties · VAT|関税・付加価値税|关税 · 增值税
+수령 국가 기준 별도|Charged separately by destination country|お受け取り国の基準で別途|按收货国家另计
+총 결제금액|Total|お支払い総額|支付总额
+결제 후 담당자가 실측 확인을 위해 연락드립니다|After payment, we'll contact you to confirm measurements|お支払い後、担当者が実寸確認のためご連絡します|付款后专员会联系您确认尺寸
+사이즈 확인이 끝나면 제작에 들어갑니다 ({n}–{n}주)|Production starts once your size is confirmed ({n}–{n} weeks)|サイズ確認が終わると制作に入ります（{n}〜{n}週間）|确认尺码后开始制作（{n}–{n}周）
+제작 착수 후에는 단순 변심 취소가 어렵습니다|Once production begins, orders can't be canceled for a change of mind|制作開始後はお客様都合によるキャンセルはできません|开始制作后不接受因个人原因取消
+주문 내용을 확인했으며|I have reviewed my order and agree that|注文内容を確認し、|我已确认订单内容，并同意
+제작 상품 특성상 사이즈 확인 이후 취소가 제한|cancellation is limited after size confirmation for made-to-order items|受注制作商品のため、サイズ確認後のキャンセルが制限される|因定制商品特性，尺码确认后限制取消
+됨에 동의합니다.|.|ことに同意します。|。
+₩ {n} 결제하기|Pay ₩ {n}|₩ {n} を支払う|支付 ₩ {n}
+쇼핑백으로|Back to bag|ショッピングバッグへ|返回购物袋
+상세 주소까지 입력해 주세요|Please include the full street address|番地・建物名までご入力ください|请填写详细地址
+부재 시 경비실 · 예식일 전 도착 희망 등|e.g. leave with the front desk if absent · arrive before the wedding date|不在時は管理人室へ・挙式日前の到着希望など|如不在请交给门卫 · 希望婚礼前送达等
+내 주문|My orders|マイ注文|我的订单
+로그아웃|Sign out|ログアウト|退出登录
+주문 조회 ●|Track order ●|注文照会 ●|订单查询 ●
+주문이 접수되었습니다|Your order has been received|ご注文を受け付けました|订单已受理
+담당자가 {n}영업일 이내에 실측 확인을 위해 연락드립니다.|We'll contact you within {n} business day(s) to confirm your measurements.|担当者が{n}営業日以内に実寸確認のためご連絡します。|专员会在{n}个工作日内联系您确认尺寸。
+주문번호|Order no.|注文番号|订单号
+상품|Item|商品|商品
+결제 상태|Payment status|お支払い状況|支付状态
+결제 완료|Paid|お支払い完了|已付款
+배송지|Shipping address|お届け先|收货地址
+배송지 {s}|Ship to {s}|お届け先 {s}|收货地址 {s}
+예상 납기|Estimated delivery|お届け予定|预计交付
+신용카드 완료|Credit card · Paid|クレジットカード・完了|信用卡 · 已完成
+상품 보기|View item|商品を見る|查看商品
+영수증|Receipt|領収書|收据
+주문 취소 요청|Request cancellation|注文キャンセルを依頼|申请取消订单
+주문 접수|Order received|注文受付|订单受理
+제작 준비|Preparing|制作準備|准备制作
+제작 중|In production|制作中|制作中
+출고|Dispatched|出荷|出库
+배송 중|Shipping|配送中|配送中
+수령 완료|Delivered|受け取り完了|已签收
+전체 주문|All orders|すべての注文|全部订单
+진행 중|In progress|進行中|进行中
+배송 완료|Delivered|配送完了|配送完成
+실측|Measurements|実寸|实际尺寸
+담당자 실측 확인 전|Awaiting measurement check|担当者の実寸確認前|待专员确认尺寸
+영수증 번호|Receipt no.|領収書番号|收据号
+결제일|Payment date|お支払い日|付款日期
+본 영수증은 결제 확인용이며 세금계산서는 별도 요청해 주세요.|This receipt confirms payment only. Please request a tax invoice separately.|本領収書はお支払い確認用です。税金計算書は別途ご依頼ください。|本收据仅用于确认付款，如需税务发票请另行申请。
+인쇄|Print|印刷|打印
+닫기|Close|閉じる|关闭
+입금 대기|Awaiting payment|ご入金待ち|待付款
+결제 대기|Awaiting payment|お支払い待ち|待付款
+무통장 입금 대기|Bank transfer · Awaiting payment|銀行振込・ご入金待ち|银行转账 · 待付款
+무통장 입금 완료|Bank transfer · Paid|銀行振込・完了|银行转账 · 已完成
+카카오페이 완료|KakaoPay · Paid|カカオペイ・完了|KakaoPay · 已完成
+카카오페이 대기|KakaoPay · Pending|カカオペイ・待ち|KakaoPay · 待付款
+PayPal 완료|PayPal · Paid|PayPal・完了|PayPal · 已完成
+PayPal 대기|PayPal · Pending|PayPal・待ち|PayPal · 待付款
+Alipay / WeChat Pay 완료|Alipay / WeChat Pay · Paid|Alipay / WeChat Pay・完了|支付宝 / 微信支付 · 已完成
+Alipay / WeChat Pay 대기|Alipay / WeChat Pay · Pending|Alipay / WeChat Pay・待ち|支付宝 / 微信支付 · 待付款
+신용카드 대기|Credit card · Pending|クレジットカード・待ち|信用卡 · 待付款

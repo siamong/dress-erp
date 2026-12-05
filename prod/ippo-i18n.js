@@ -8,15 +8,20 @@
   var COL = {EN:1, '日本語':2, '中文':3}, HTML = {KR:'ko', EN:'en', '日本語':'ja', '中文':'zh'};
   var D = {}, H = /[가-힣]/, SKIP = '#d7bar,#ippofab,script,style,textarea,[contenteditable],.no-i18n';
   var PORTAL = {admin:1, factory:1, atelier:1, wportal:1, maint:1};
-  String(window.IPPO_I18N || '').split('\n').forEach(function(l){ var c = l.split('|'); if(c.length >= 4 && c[0].trim()) D[c[0].trim()] = c; });
+  /* {s} 가 든 줄은 틀: {s} 자리에 이름 · 주문번호 등 아무 글이나 (번역하지 않고 그대로 옮김) */
+  var PAT = [];
+  String(window.IPPO_I18N || '').split('\n').forEach(function(l){ var c = l.split('|'); if(!(c.length >= 4 && c[0].trim())) return; var k = c[0].trim(); D[k] = c;
+    if(k.indexOf('{s}') >= 0) PAT.push({re:new RegExp('^' + k.split('{s}').map(function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\{n\\\}/g, '\\{n\\}'); }).join('(.+?)') + '$'), c:c}); });
+  function pat(k, c){ for(var i = 0; i < PAT.length; i++){ var m = PAT[i].re.exec(k); if(m && PAT[i].c[c]){ var j = 1; return PAT[i].c[c].replace(/\{s\}/g, function(){ return m[j++] || ''; }); } } return null; }
   function lang(){ try{ return (DB && DB.settings && DB.settings.lang) || 'KR'; }catch(e){ return 'KR'; } }
   function on(){ var l = lang(); if(!COL[l]) return 0; try{ if(PORTAL[S.route]) return 0; }catch(e){} return COL[l]; }
   /* 사전 찾기: k 는 숫자를 {n} 으로 바꾼 글. 못 찾으면 null */
-  function tr(k, c, deep){ if(!H.test(k)) return k; var r = D[k]; if(r && r[c]) return r[c];
+  function tr(k, c, deep){ if(!H.test(k)) return k; var r = D[k]; if(r && r[c]) return r[c]; var pt = pat(k, c); if(pt != null) return pt;
     var m;
     if((m = /^([◆▶·•\s]+)(.+)$/.exec(k))){ var a = tr(m[2], c, deep); return a == null ? null : m[1] + a; }
     if((m = /^(.+?)(\s*[→›]|\s+SILHOUETTE)$/.exec(k))){ var b = tr(m[1], c, deep); return b == null ? null : b + m[2]; }
     if((m = /^([“"「(])(.+)([”"」)])$/.exec(k))){ var q = tr(m[2], c, deep); return q == null ? null : m[1] + q + m[3]; }
+    if((m = /^(\{n\}) (.+)$/.exec(k))){ var u = tr(m[2], c, deep); if(u != null) return m[1] + ' ' + u; }
     if((m = /^품번 (\S+) · (.+)$/.exec(k))){ var g = tr(m[2], c, deep); return (D['품번'][c]) + ' ' + m[1] + ' · ' + (g == null ? m[2] : g); }
     if(deep > 3) return null;
     /* 문장 단위 */
@@ -46,6 +51,8 @@
   try{ new MutationObserver(function(){ if(!busy) later(); }).observe(document.body, {childList:true, subtree:true, characterData:true}); }catch(e){}
   window.addEventListener('load', function(){ later(); });
   window.IPPO_APPLY = function(){ apply(document.body); };
+  /* 확인 · 알림 창 글도 고른 언어로 */
+  ['alert', 'confirm', 'prompt'].forEach(function(f){ var o = window[f]; if(typeof o !== 'function') return; window[f] = function(m){ var a = [].slice.call(arguments); if(typeof m === 'string' && on()) a[0] = conv(m, on()) || m; return o.apply(window, a); }; });
   window.IPPO_TR = function(s){ var c = on(); return c ? (conv(s, c) || s) : s; };
   later();
 })();
