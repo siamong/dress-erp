@@ -496,6 +496,8 @@ const Store = (() => {
 })();
 const KEY='yeppeo:v2';
 const TODAY='2026-08-22';
+/* 손님이 새로 넣는 주문 · 예약 날짜는 실제 오늘(한국 시간). TODAY 는 미리 넣어 둔 데모 데이터 기준일 */
+const NOW_D=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
 const DEPOSIT=0.5; /* 선금 50% */
 
 const LOGO_FULL="<svg viewBox=\"0 0 670 270\" role=\"img\" aria-label=\"IPPO 이뽀\"><g transform=\"translate(10,4)\"><g fill=\"none\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M40 119v68\" stroke=\"#3D7FE0\"/><path d=\"M90 119v122\" stroke=\"#43C08C\"/><circle cx=\"126\" cy=\"153\" r=\"34\" stroke=\"#43C08C\"/><path d=\"M190 119v122\" stroke=\"#F5C63A\"/><circle cx=\"226\" cy=\"153\" r=\"34\" stroke=\"#F5C63A\"/><circle cx=\"322\" cy=\"153\" r=\"34\" stroke=\"#F26B45\"/></g><circle cx=\"40\" cy=\"88\" r=\"10\" fill=\"#3D7FE0\"/><text x=\"400\" y=\"190\" font-family=\"Noto Serif KR,serif\" font-size=\"118\" font-weight=\"500\" fill=\"#9163CE\" class=\"no-i18n\">이뽀</text></g></svg>";
@@ -2067,7 +2069,7 @@ function pageCheckout(){
       <span class="note">${rows.length}개 스타일 · 총 ${cartQty()}점</span></div>
     <div class="flow" style="margin-bottom:20px"><div class="wrap">
       <span><b>01</b> 쇼핑백</span><span class="arw">›</span>
-      <span style="color:var(--ink);font-weight:700"><b style="color:var(--gold-dk)">02</b> 주문서 · 결제</span><span class="arw">›</span>
+      <span style="color:#fff;font-weight:700"><b style="color:var(--gold)">02</b> 주문서 · 결제</span><span class="arw">›</span>
       <span><b>03</b> 사이즈 확인</span><span class="arw">›</span>
       <span><b>04</b> 제작 · 배송</span></div></div>
     <div class="grid g2" style="align-items:start;gap:26px">
@@ -2091,7 +2093,7 @@ function pageCheckout(){
             <label class="field"><span>우편번호</span><input id="ck_zip" placeholder="000-0000"></label></div>
           <label class="field"><span>주소 *</span><input id="ck_addr" value="${esc(c?(c.addr||''):'')}" placeholder="상세 주소까지 입력해 주세요"></label>
           <label class="field"><span>배송 메모</span><input id="ck_memo" placeholder="부재 시 경비실 · 예식일 전 도착 희망 등"></label>
-          <label class="field"><span>예식 예정일</span><input id="ck_wedding" type="date" value="${esc(c?c.wedding:addD(TODAY,90))}"></label>
+          <label class="field"><span>예식 예정일</span><input id="ck_wedding" type="date" value="${esc(c&&c.wedding>NOW_D?c.wedding:addD(NOW_D,90))}"></label>
         </div></div>
 
         <div class="panel"><div class="panel-hd"><h3>결제 수단</h3></div><div class="panel-bd">
@@ -6825,14 +6827,14 @@ document.addEventListener('click',async e=>{
     const sub=rows.reduce((a,r)=>a+r.p.krw*r.qty,0), total=sub+45000;
     let cust=DB.customers.find(x=>x.email.toLowerCase()===em.toLowerCase());
     if(!cust){cust={id:uid('cu'),name:nm,email:em,tel,city:val('ck_city'),country:val('ck_country')||'Korea',
-      addr,since:TODAY,wedding:val('ck_wedding')||addD(TODAY,90)};DB.customers.push(cust);}
+      addr,since:NOW_D,wedding:val('ck_wedding')||addD(NOW_D,90)};DB.customers.push(cust);}
     let first=null;
     rows.forEach(r=>{const o={id:uid('o'),no:'YP-C-'+Math.floor(1000+Math.random()*8999),pid:r.pid,kind:'b2c',
       cid:cust.id,shop:nm+' (개인)',country:cust.country,qty:r.qty,size:r.size,color:r.color,
-      status:m==='bank'?'inquiry':'deposit',date:TODAY,due:addD(TODAY,(pr(r.pid).plan||{}).makeDays?
+      status:m==='bank'?'inquiry':'deposit',date:NOW_D,due:addD(NOW_D,(pr(r.pid).plan||{}).makeDays?
         ((pr(r.pid).plan.matDays+pr(r.pid).plan.makeDays+pr(r.pid).plan.qcDays+pr(r.pid).plan.packDays+pr(r.pid).plan.shipDays)||40):40),
       dep:m!=='bank',bal:false,note:`B2C 주문 · ${r.size} · ${r.color}`,
-      payment:{method:m,status:m==='bank'?'pending':'paid',paidAt:m==='bank'?'':TODAY,
+      payment:{method:m,status:m==='bank'?'pending':'paid',paidAt:m==='bank'?'':NOW_D,
         amount:Math.round(total*(r.p.krw*r.qty)/sub),currency:'KRW',
         inst:val('ck_inst')||'일시불',receipt:'RC-'+Date.now().toString().slice(-8)},
       shipTo:{name:nm,tel,email:em,country:cust.country,city:val('ck_city'),zip:val('ck_zip'),addr,memo:val('ck_memo')},

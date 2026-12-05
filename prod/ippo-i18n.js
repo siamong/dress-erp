@@ -40,9 +40,12 @@
       if(T0){ var x = conv(T0, c); if(x && document.title !== x) document.title = x; }
     }catch(e){} busy = false; }
   var pend = false;
-  function later(){ if(pend) return; pend = true; (window.requestAnimationFrame || setTimeout)(function(){ pend = false; apply(document.body); }); }
+  function later(){ if(pend) return; pend = true; var f = function(){ if(!pend) return; pend = false; apply(document.body); };
+    /* 화면 그릴 때 바로, 백그라운드 탭처럼 그리기가 멈춘 경우에도 타이머로 */
+    if(window.requestAnimationFrame) requestAnimationFrame(f); setTimeout(f, 80); }
   try{ new MutationObserver(function(){ if(!busy) later(); }).observe(document.body, {childList:true, subtree:true, characterData:true}); }catch(e){}
   window.addEventListener('load', function(){ later(); });
+  window.IPPO_APPLY = function(){ apply(document.body); };
   window.IPPO_TR = function(s){ var c = on(); return c ? (conv(s, c) || s) : s; };
   later();
 })();

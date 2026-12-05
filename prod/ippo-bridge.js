@@ -40,6 +40,8 @@
       var usd = 0; try{ usd = typeof amt === 'function' ? amt(o) : 0; }catch(e){}
       var krw = o.kind === 'b2c' ? (p.krw || 0) * (o.qty || 0) : Math.round(usd * fx), rate = a.rate[b], fee = Math.round(krw * rate / 100);
       var st = ''; try{ st = typeof ORDER_ST !== 'undefined' && ORDER_ST[o.status] ? ORDER_ST[o.status][0] : ''; }catch(e){}
+      /* 개인(B2C) 주문은 한 번에 결제: 선금 단계 대신 결제 상태로 */
+      var ps = (o.payment || {}).status; if(o.kind === 'b2c' && o.status === 'deposit' && ps === 'paid') st = '결제 완료 · 제작 대기'; else if(o.kind === 'b2c' && o.status === 'inquiry' && ps === 'pending') st = '입금 대기';
       out[b].push({no:o.no || o.id, kind:o.kind || 'b2b', pid:o.pid, pname:p.name + ' (' + p.code + ')', erpId:p.erpId || '', shop:o.shop || '', country:o.country || '', qty:o.qty || 0,
         status:o.status || '', stLabel:st, date:o.date || '', note:o.note || '', usd:usd, krw:krw, rate:rate, fee:fee, pay:krw - fee}); });
     C.BR.forEach(function(b){ out[b].sort(function(x, y){ return String(y.date).localeCompare(String(x.date)); }); });

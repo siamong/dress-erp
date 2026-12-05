@@ -11236,7 +11236,13 @@ function mfrAdd(id, files){ var r = mfReq(id); if(!r) return; mfrUp(files, funct
       ipDB().last = pack.at; if(!quiet) toast(ok ? '글로벌 사이트에 반영했어요 · 상품 '+P.length+'개' : '반영하지 못했어요 (브라우저 저장 칸 부족)', !ok);
       var el = document.getElementById('ipst'); if(el) el.innerHTML = ipStatus(); return ok; });
     return pushing; };
-  var tm = null; function later(){ clearTimeout(tm); tm = setTimeout(function(){ ipPush(true); }, 1500); }
+  /* 바꾼 뒤 1.5초 모아서 글로벌로 보내고, 다른 칸을 입력 중이 아니면 표(수수료 · 반영 상태)를 새로 그림 */
+  var tm = null; function later(){ clearTimeout(tm); tm = setTimeout(function(){ ipPush(true).then(function(){
+    var a = document.activeElement; if(/ippo/.test(location.hash) && !(a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))) render(); }); }, 1500); }
+  /* 금액 칸: 입력하는 동안 천 단위 콤마 */
+  window.ipNum = function(el){ var raw = el.value, pos = el.selectionStart, before = raw.slice(0, pos).replace(/[^\d]/g, '').length;
+    var d = raw.replace(/[^\d]/g, ''); var out = d ? Number(d).toLocaleString('ko-KR') : ''; if(out === raw) return; el.value = out;
+    var i = 0, c = 0; while(i < out.length && c < before){ if(/\d/.test(out[i])) c++; i++; } try{ el.setSelectionRange(i, i); }catch(e){} };
   function inbox(){ var x = readJ(INBOX)[brand()]; return Array.isArray(x) ? x : []; }
   window.ipInbox = inbox;
 
@@ -11264,16 +11270,20 @@ function mfrAdd(id, files){ var r = mfReq(id); if(!r) return; mfrUp(files, funct
       cats:$$('.ipcat').filter(function(x){ return x.checked; }).map(function(x){ return x.value; })});
     if(!p.cats.length) p.cats = ['bridal'];
     dlog('IPPO 디자이너 프로필 저장'); Store.save('ippo'); ipPush(); render(); };
+  /* 목록 사진: 글로벌로 보낸 사진(사진 · 릴스 표지)과 같게, 아직 안 보냈으면 드레스 그림 */
+  function thumbOf(d){ var pid = 'erp-'+brand()+'-'+d.id, fp = ((readJ(FEED)[brand()]||{}).products||[]).filter(function(p){ return p.id===pid; })[0], im = fp && fp.images && fp.images[0] && fp.images[0].src;
+    if(im) return '<img src="'+esc(im)+'" alt="" loading="lazy">';
+    return typeof dressSVG==='function' ? dressSVG(d) : ''; }
   function vItems(){ var z = ipDB(), L = (DB.dresses||[]).filter(live), on = L.filter(function(d){ return (z.items[d.id]||{}).pub; }).length;
     var R = rate(), cnt = {ok:0, wait:0, rej:0};
     var rows = L.map(function(d){ var it = z.items[d.id] || {}, pub = !!it.pub, st = pub ? stOf(d.id) : null;
       if(st){ if(st[0]==='ok') cnt.ok++; else if(st[0]==='rej') cnt.rej++; else if(st[0]!=='off') cnt.wait++; }
-      return '<tr class="'+(pub?'':'mut')+'"><td style="width:54px"><span class="ipth">'+(typeof dressSVG==='function' ? dressSVG(d) : '')+'</span></td>'+
+      return '<tr class="'+(pub?'':'mut')+'"><td style="width:54px"><span class="ipth">'+thumbOf(d)+'</span></td>'+
         '<td><b>'+esc(d.name)+'</b><br><small class="mut">'+esc(d.id)+' · '+esc(d.sil||'')+(d.reel?' · 릴스':'')+'</small></td>'+
         '<td><label class="ipsw"><input type="checkbox"'+(pub?' checked':'')+' onchange="ipSet(\''+d.id+'\',\'pub\',this.checked)"> '+(pub?'공개':'비공개')+'</label></td>'+
         '<td><select class="inp sm" onchange="ipSet(\''+d.id+'\',\'cat\',this.value)">'+CATS.map(function(c){ return '<option value="'+c[0]+'"'+((it.cat||'bridal')===c[0]?' selected':'')+'>'+c[1]+'</option>'; }).join('')+'</select></td>'+
-        '<td><input class="inp sm num" style="width:118px" value="'+money(krwOf(it))+'" onchange="ipSet(\''+d.id+'\',\'krw\',this.value)" oninput="mfNumIn&&mfNumIn(this)"></td>'+
-        '<td><input class="inp sm num" style="width:86px" value="'+money(usdOf(it))+'" onchange="ipSet(\''+d.id+'\',\'usd\',this.value)" oninput="mfNumIn&&mfNumIn(this)"></td>'+
+        '<td><input class="inp sm num" style="width:118px" value="'+money(krwOf(it))+'" onchange="ipSet(\''+d.id+'\',\'krw\',this.value)" oninput="ipNum(this)"></td>'+
+        '<td><input class="inp sm num" style="width:86px" value="'+money(usdOf(it))+'" onchange="ipSet(\''+d.id+'\',\'usd\',this.value)" oninput="ipNum(this)"></td>'+
         '<td class="r"><b>'+money(Math.round(krwOf(it)*R/100))+'</b><br><small class="mut">'+R+'%</small></td>'+
         '<td>'+(pub && st ? '<span class="b ip'+st[0]+'">'+esc(st[1])+'</span>' : '<span class="mut">—</span>')+'</td>'+
         '<td><input class="inp sm" style="width:120px" value="'+esc(it.colors||d.tone||'Ivory')+'" onchange="ipSet(\''+d.id+'\',\'colors\',this.value)"></td>'+
