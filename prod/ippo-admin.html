@@ -42,12 +42,13 @@ td{padding:10px 12px;border-bottom:1px solid #f0ebe2;vertical-align:middle;white
 <body>
 <div id="app"></div>
 <script>
-/* 이뽀 관리자: 디자이너 하우스(드레스샵 ERP)가 올린 상품을 검토해 글로벌 사이트에 반영 · 하우스별 수수료율 · 주문 정산
+/* 이뽀 관리자: 디자이너 하우스(드레스샵 ERP)가 올린 상품을 검토해 글로벌 사이트에 반영 · 하우스별 디자이너 수수료율 · 주문 정산
+   * 제작과 판매는 이뽀가 하고, 디자이너에게 판매가의 10~15%를 수수료로 지급
    * 데이터는 ippo-core.js(IPPOC) 저장 칸을 그대로 씀 · 서버 전송 없음(제안용 데모) */
 (function(){
   'use strict';
   var C = window.IPPOC, LOGO = '<svg viewBox="0 0 390 270" aria-label="IPPO"><g transform="translate(10,4)"><g fill="none" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M40 119v68" stroke="#3D7FE0"/><path d="M90 119v122" stroke="#43C08C"/><circle cx="126" cy="153" r="34" stroke="#43C08C"/><path d="M190 119v122" stroke="#F5C63A"/><circle cx="226" cy="153" r="34" stroke="#F5C63A"/><circle cx="322" cy="153" r="34" stroke="#F26B45"/></g><circle cx="40" cy="88" r="10" fill="#3D7FE0"/></g></svg>';
-  var SK = 'ippo_admin_user', T = {review:'상품 반영', houses:'디자이너 하우스 · 수수료', orders:'주문 · 정산', log:'처리 기록'};
+  var SK = 'ippo_admin_user', T = {review:'상품 반영', houses:'디자이너 하우스 · 수수료율', orders:'주문 · 정산', log:'처리 기록'};
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]; }); }
   function won(n){ return '₩' + Math.round(n || 0).toLocaleString('ko-KR'); }
   function usd(n){ return '$' + Math.round(n || 0).toLocaleString('en-US'); }
@@ -69,7 +70,7 @@ td{padding:10px 12px;border-bottom:1px solid #f0ebe2;vertical-align:middle;white
       return '<tr><td style="width:60px">' + img(p) + '</td><td>' + house(x.b, f) + '</td><td><b>' + esc(p.name) + '</b> <small class="mut">' + esc(p.code) + '</small>' +
         (x.s ? ' <span class="b ' + x.s + '">' + (x.s === 'new' ? '신규' : '변경') + '</span>' + (x.s === 'chg' ? diff((a.ok[p.id] || {}).snap, p) : '') : '') + '</td>' +
         '<td class="r">' + won(p.krw) + '<br><small class="mut">' + usd(p.t1) + '</small></td><td class="r">' + r + '%<br><small class="mut">' + won(p.krw * r / 100) + '</small></td><td class="r">' + won(p.krw * (100 - r) / 100) + '</td><td class="r" style="white-space:nowrap">' + btn + '</td></tr>'; };
-    var th = '<thead><tr><th></th><th>하우스</th><th>상품</th><th class="r">판매가</th><th class="r">수수료</th><th class="r">디자이너 정산</th><th></th></tr></thead>';
+    var th = '<thead><tr><th></th><th>하우스</th><th>상품</th><th class="r">판매가</th><th class="r">디자이너 수수료</th><th class="r">이뽀 몫</th><th></th></tr></thead>';
     return '<h1>상품 반영</h1><p class="sub">디자이너 하우스(드레스샵 ERP)가 올린 상품이에요. 이뽀 관리자가 반영해야 글로벌 사이트에 보여요. 반영한 뒤 ERP에서 바꾸면 다시 "변경"으로 올라와요.</p>' +
       '<div class="kpi"><div><small>검토 대기</small><b>' + P.length + '</b></div><div><small>반영된 상품</small><b>' + ok.length + '</b></div><div><small>반려</small><b>' + rej.length + '</b></div><div><small>입점 하우스</small><b>' + C.BR.filter(function(b){ return f[b]; }).length + '</b></div></div>' +
       '<div class="box"><h3><span>검토 대기 ' + P.length + '</span>' + (P.length ? '<button class="btn sm" onclick="IA.okAll()">모두 반영</button>' : '') + '</h3><table>' + th + '<tbody>' +
@@ -80,30 +81,30 @@ td{padding:10px 12px;border-bottom:1px solid #f0ebe2;vertical-align:middle;white
         return row(x, (live ? '' : '<span class="b off">ERP 비공개</span> ') + '<small class="mut">' + esc(x.o.at) + '</small> <button class="btn g sm" onclick="IA.off(\'' + x.p.id + '\')">내리기</button>'); }).join('') : '<tr><td colspan="7" class="empty">아직 반영된 상품이 없어요</td></tr>') + '</tbody></table></div>'; }
 
   function vHouses(a, f){ var I = C.readJ(C.INBOX);
-    return '<h1>디자이너 하우스 · 수수료</h1><p class="sub">글로벌 사이트는 판매가에서 수수료를 받는 방식이에요. 하우스별 수수료율을 정하면 ERP와 주문 정산에 바로 반영돼요.</p>' +
-      '<div class="box"><table><thead><tr><th>하우스</th><th>ERP</th><th class="r">올린 상품</th><th class="r">반영</th><th class="r">대기</th><th class="r">주문</th><th class="r">수수료율</th><th>글로벌 노출</th><th></th></tr></thead><tbody>' +
+    return '<h1>디자이너 하우스 · 수수료율</h1><p class="sub">제작과 판매는 이뽀가 하고, 디자이너에게는 판매가의 ' + C.MIN + '~' + C.MAX + '%를 수수료로 지급해요. 하우스별 수수료율을 정하면 ERP와 주문 정산에 바로 반영돼요.</p>' +
+      '<div class="box"><table><thead><tr><th>하우스</th><th>ERP</th><th class="r">올린 상품</th><th class="r">반영</th><th class="r">대기</th><th class="r">주문</th><th class="r">디자이너 수수료율</th><th>글로벌 노출</th><th></th></tr></thead><tbody>' +
       C.BR.map(function(b){ var x = f[b] || {}, L = x.products || [], okN = Object.keys(a.ok).filter(function(id){ return ((a.ok[id].snap || {}).did) === 'erp-' + b; }).length,
           pend = L.filter(function(p){ var s = C.state(a, p); return s === 'new' || s === 'chg'; }).length;
         return '<tr><td>' + house(b, f) + '</td><td><small class="mut">' + (x.at ? '마지막 연동 ' + esc(x.at) : '기본값') + '</small></td><td class="r">' + L.length + '</td><td class="r">' + okN + '</td><td class="r">' + (pend ? '<b style="color:var(--red)">' + pend + '</b>' : 0) + '</td><td class="r">' + ((I[b] || []).length) + '</td>' +
           '<td class="r"><input class="inp" value="' + a.rate[b] + '" onchange="IA.rate(\'' + b + '\',this.value)"> %</td>' +
           '<td><select class="inp" style="width:auto;text-align:left" onchange="IA.house(\'' + b + '\',this.value)"><option value="active"' + (a.house[b] !== 'hidden' ? ' selected' : '') + '>노출</option><option value="hidden"' + (a.house[b] === 'hidden' ? ' selected' : '') + '>숨김</option></select></td>' +
           '<td><a class="btn g sm" href="../#designer=erp-' + b + '" target="_blank" rel="noopener">글로벌 ↗</a></td></tr>'; }).join('') + '</tbody></table></div>' +
-      '<p class="note">수수료 = 판매가 × 수수료율 · 디자이너 정산 = 판매가 − 수수료. 하우스 프로필(소개 · 로고 색 등)은 ERP에서 바로 반영되고, 상품은 이 화면의 "상품 반영"을 거쳐요.</p>'; }
+      '<p class="note">디자이너 수수료 = 판매가 × 수수료율(' + C.MIN + '~' + C.MAX + '%) · 이뽀 몫 = 판매가 − 디자이너 수수료(제작 · 판매 비용 포함). 하우스 프로필(소개 · 로고 색 등)은 ERP에서 바로 반영되고, 상품은 이 화면의 "상품 반영"을 거쳐요.</p>'; }
 
   function vOrders(a, f){ var I = C.readJ(C.INBOX), L = [], tot = {krw:0, fee:0, pay:0};
     C.BR.forEach(function(b){ (I[b] || []).forEach(function(o){ if(o.status === 'cancelled') return; L.push({b:b, o:o}); tot.krw += o.krw || 0; tot.fee += o.fee || 0; tot.pay += o.pay || 0; }); });
     L.sort(function(x, y){ return String(y.o.date).localeCompare(String(x.o.date)); });
     var K = {b2b:'B2B', b2c:'개인', rfq:'단가 요청'};
-    return '<h1>주문 · 정산</h1><p class="sub">글로벌 사이트에서 디자이너 하우스 상품으로 들어온 주문이에요(취소 제외). 판매가 기준으로 수수료와 디자이너 정산액을 계산해요.</p>' +
-      '<div class="kpi"><div><small>주문</small><b>' + L.length + '</b></div><div><small>판매 금액</small><b>' + won(tot.krw) + '</b></div><div><small>이뽀 수수료</small><b>' + won(tot.fee) + '</b></div><div><small>디자이너 정산</small><b>' + won(tot.pay) + '</b></div></div>' +
-      '<div class="box"><table><thead><tr><th>번호</th><th>하우스</th><th>상품</th><th>종류</th><th>거래처 · 고객</th><th class="r">수량</th><th class="r">판매 금액</th><th class="r">수수료</th><th class="r">정산</th><th>상태</th><th>날짜</th></tr></thead><tbody>' +
-      (L.length ? L.map(function(x){ var o = x.o; return '<tr><td>' + esc(o.no) + '</td><td>' + esc(((f[x.b] || {}).designer || {}).name || x.b) + '</td><td>' + esc(o.pname) + '</td><td>' + esc(K[o.kind] || o.kind) + '</td><td>' + esc(o.shop) + (o.country ? ' <small class="mut">' + esc(o.country) + '</small>' : '') + '</td><td class="r">' + (o.qty || 0).toLocaleString('ko-KR') + '</td><td class="r">' + won(o.krw) + '</td><td class="r">' + won(o.fee) + ' <small class="mut">' + o.rate + '%</small></td><td class="r"><b>' + won(o.pay) + '</b></td><td><span class="b">' + esc(o.stLabel || o.status) + '</span></td><td>' + esc(o.date) + '</td></tr>'; }).join('')
+    return '<h1>주문 · 정산</h1><p class="sub">글로벌 사이트에서 디자이너 하우스 상품으로 들어온 주문이에요(취소 제외). 판매가 기준으로 디자이너에게 줄 수수료와 이뽀 몫을 계산해요.</p>' +
+      '<div class="kpi"><div><small>주문</small><b>' + L.length + '</b></div><div><small>판매 금액</small><b>' + won(tot.krw) + '</b></div><div><small>디자이너 수수료 지급</small><b>' + won(tot.fee) + '</b></div><div><small>이뽀 몫</small><b>' + won(tot.pay) + '</b></div></div>' +
+      '<div class="box"><table><thead><tr><th>번호</th><th>하우스</th><th>상품</th><th>종류</th><th>거래처 · 고객</th><th class="r">수량</th><th class="r">판매 금액</th><th class="r">디자이너 수수료</th><th class="r">이뽀 몫</th><th>상태</th><th>날짜</th></tr></thead><tbody>' +
+      (L.length ? L.map(function(x){ var o = x.o; return '<tr><td>' + esc(o.no) + '</td><td>' + esc(((f[x.b] || {}).designer || {}).name || x.b) + '</td><td>' + esc(o.pname) + '</td><td>' + esc(K[o.kind] || o.kind) + '</td><td>' + esc(o.shop) + (o.country ? ' <small class="mut">' + esc(o.country) + '</small>' : '') + '</td><td class="r">' + (o.qty || 0).toLocaleString('ko-KR') + '</td><td class="r">' + won(o.krw) + '</td><td class="r">' + won(o.fee) + ' <small class="mut">' + (o.rate == null ? '' : o.rate + '%') + '</small></td><td class="r"><b>' + won(o.pay) + '</b></td><td><span class="b">' + esc(o.stLabel || o.status) + '</span></td><td>' + esc(o.date) + '</td></tr>'; }).join('')
         : '<tr><td colspan="11" class="empty">아직 들어온 주문이 없어요. 글로벌 사이트를 한 번 열면 주문이 이곳으로 모여요.</td></tr>') + '</tbody></table></div>'; }
 
   function vLog(a){ return '<h1>처리 기록</h1><p class="sub">상품 반영 · 반려 · 수수료 변경 기록이에요.</p><div class="box"><table><thead><tr><th>시각</th><th>관리자</th><th>내용</th></tr></thead><tbody>' +
       (a.log.length ? a.log.map(function(l){ return '<tr><td style="white-space:nowrap">' + esc(l.at) + '</td><td>' + esc(l.who) + '</td><td>' + esc(l.t) + '</td></tr>'; }).join('') : '<tr><td colspan="3" class="empty">기록이 없어요</td></tr>') + '</tbody></table></div>'; }
 
-  function vLogin(){ return '<div class="login"><form onsubmit="return IA.login(event)">' + LOGO + '<h2>이뽀 관리자</h2><p>디자이너 하우스 상품 반영 · 수수료 · 정산</p>' +
+  function vLogin(){ return '<div class="login"><form onsubmit="return IA.login(event)">' + LOGO + '<h2>이뽀 관리자</h2><p>디자이너 하우스 상품 반영 · 수수료율 · 정산</p>' +
       '<input id="lid" placeholder="관리자 아이디" autocomplete="username"><input id="lpw" type="password" placeholder="비밀번호" autocomplete="current-password"><button class="btn">로그인</button>' +
       '<button type="button" class="btn demo" onclick="IA.demo()">데모 관리자로 바로 들어가기</button><p class="note">제안용 데모라 어떤 아이디 · 비밀번호로도 들어가요.</p></form></div>'; }
 
@@ -125,7 +126,7 @@ td{padding:10px 12px;border-bottom:1px solid #f0ebe2;vertical-align:middle;white
     rej:function(b, id){ var p = find(b, id); if(!p) return; var why = prompt('반려 사유 (디자이너 ERP에 보여요)', '사진 · 설명 보완 필요'); if(why == null) return;
       var a = C.admin(); a.rej[id] = {v:C.ver(p), why:why, at:C.now()}; log(a, '반려 · ' + p.name + ' (' + p.code + ') · ' + why); C.writeJ(C.ADMIN, a); paint(); },
     off:function(id){ var a = C.admin(), o = a.ok[id]; if(!o || !confirm((o.snap || {}).name + ' 상품을 글로벌 사이트에서 내릴까요?')) return; delete a.ok[id]; log(a, '내림 · ' + (o.snap || {}).name); C.writeJ(C.ADMIN, a); paint(); },
-    rate:function(b, v){ var a = C.admin(), n = Math.max(0, Math.min(90, Number(String(v).replace(/[^\d.]/g, '')) || 0)); a.rate[b] = n; log(a, '수수료율 · ' + C.NAME[b] + ' ' + n + '%'); C.writeJ(C.ADMIN, a); paint(); },
+    rate:function(b, v){ var a = C.admin(), n = Math.max(C.MIN, Math.min(C.MAX, Number(String(v).replace(/[^\d.]/g, '')) || C.RATE)); if(String(n) !== String(v).trim()) alert('디자이너 수수료율은 ' + C.MIN + '~' + C.MAX + '% 사이로 정해요 → ' + n + '%'); a.rate[b] = n; log(a, '수수료율 · ' + C.NAME[b] + ' ' + n + '%'); C.writeJ(C.ADMIN, a); paint(); },
     house:function(b, v){ var a = C.admin(); a.house[b] = v; log(a, '노출 · ' + C.NAME[b] + ' ' + (v === 'hidden' ? '숨김' : '노출')); C.writeJ(C.ADMIN, a); paint(); }
   };
   window.addEventListener('hashchange', paint);
